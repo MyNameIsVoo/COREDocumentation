@@ -214,13 +214,6 @@ var annotated_dup =
             [ "FmodAudioBackend", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_fmod_backend_1_1_fmod_audio_backend.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_fmod_backend_1_1_fmod_audio_backend" ],
             [ "FmodAudioBackendAsset", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_fmod_backend_1_1_fmod_audio_backend_asset.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_fmod_backend_1_1_fmod_audio_backend_asset" ]
           ] ],
-          [ "SubSystems", "namespace_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems.html", [
-            [ "BaseSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_base_sub_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_base_sub_audio_system" ],
-            [ "EffectsSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_effects_sub_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_effects_sub_audio_system" ],
-            [ "InterfaceSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_interface_sub_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_interface_sub_audio_system" ],
-            [ "MasterSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_master_sub_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_master_sub_audio_system" ],
-            [ "MusicSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_music_sub_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_music_sub_audio_system" ]
-          ] ],
           [ "UnityBackend", "namespace_c_o_r_e_1_1_shared_1_1_audio_1_1_unity_backend.html", [
             [ "UnityAudioBackend", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_unity_backend_1_1_unity_audio_backend.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_unity_backend_1_1_unity_audio_backend" ],
             [ "UnityAudioBackendAsset", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_unity_backend_1_1_unity_audio_backend_asset.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_unity_backend_1_1_unity_audio_backend_asset" ]
@@ -233,18 +226,14 @@ var annotated_dup =
           [ "AudioHandle", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_handle.html", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_handle" ],
           [ "AudioIdJsonConverter", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_id_json_converter.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_id_json_converter" ],
           [ "AudioKey", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_key.html", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_key" ],
-          [ "AudioLibrary", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_library.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_library" ],
           [ "AudioMath", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_math.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_math" ],
           [ "AudioPlayOptions", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_play_options.html", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_play_options" ],
           [ "AudioProjectSettings", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_project_settings.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_project_settings" ],
           [ "AudioService", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_service.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_service" ],
-          [ "AudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_system.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_system" ],
           [ "AudioVoiceInfo", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_voice_info.html", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_voice_info" ],
           [ "IAudioBackend", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_audio_backend.html", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_audio_backend" ],
           [ "IAudioService", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_audio_service.html", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_audio_service" ],
-          [ "ILegacyAudioUpgrade", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_legacy_audio_upgrade.html", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_legacy_audio_upgrade" ],
           [ "IMusicPlayer", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_music_player.html", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_music_player" ],
-          [ "LegacyAudio", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_legacy_audio.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_legacy_audio" ],
           [ "MusicPlayer", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_music_player.html", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_music_player" ]
         ] ],
         [ "Colors", "namespace_c_o_r_e_1_1_shared_1_1_colors.html", [
@@ -308,7 +297,6 @@ var annotated_dup =
           [ "CommonConsoleCommands", "class_c_o_r_e_1_1_shared_1_1_console_1_1_common_console_commands.html", "class_c_o_r_e_1_1_shared_1_1_console_1_1_common_console_commands" ],
           [ "ConsoleUniTaskConverter", "class_c_o_r_e_1_1_shared_1_1_console_1_1_console_uni_task_converter.html", "class_c_o_r_e_1_1_shared_1_1_console_1_1_console_uni_task_converter" ],
           [ "InputConsoleCommands", "class_c_o_r_e_1_1_shared_1_1_console_1_1_input_console_commands.html", "class_c_o_r_e_1_1_shared_1_1_console_1_1_input_console_commands" ],
-          [ "LegacyConsole", "class_c_o_r_e_1_1_shared_1_1_console_1_1_legacy_console.html", "class_c_o_r_e_1_1_shared_1_1_console_1_1_legacy_console" ],
           [ "SteamItemsConsoleCommands", "class_c_o_r_e_1_1_shared_1_1_console_1_1_steam_items_console_commands.html", null ]
         ] ],
         [ "Data", "namespace_c_o_r_e_1_1_shared_1_1_data.html", [
@@ -343,7 +331,6 @@ var annotated_dup =
           ] ],
           [ "Localization", "namespace_c_o_r_e_1_1_shared_1_1_generated_1_1_localization.html", [
             [ "LocalizationTablesGenerated", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_tables_generated.html", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_tables_generated" ],
-            [ "LocalizationTextGenerated", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_text_generated.html", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_text_generated" ],
             [ "LocAssets", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_loc_assets.html", null ],
             [ "LocKeys", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_loc_keys.html", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_loc_keys" ]
           ] ],
@@ -478,12 +465,9 @@ var annotated_dup =
           [ "VirtualCursorSpriteEntry", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_virtual_cursor_sprite_entry.html", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_virtual_cursor_sprite_entry" ]
         ] ],
         [ "Localize", "namespace_c_o_r_e_1_1_shared_1_1_localize.html", [
-          [ "ILegacyLocalizationUpgrade", "interface_c_o_r_e_1_1_shared_1_1_localize_1_1_i_legacy_localization_upgrade.html", "interface_c_o_r_e_1_1_shared_1_1_localize_1_1_i_legacy_localization_upgrade" ],
           [ "LanguageInfo", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_language_info.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_language_info" ],
           [ "Languages", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_languages.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_languages" ],
           [ "LanguageSettings", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_language_settings.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_language_settings" ],
-          [ "LegacyLocalization", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization" ],
-          [ "LegacyLocalizationManifest", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization_manifest.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization_manifest" ],
           [ "LocaleText", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_text.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_text" ],
           [ "LocaleTexts", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_texts.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_texts" ],
           [ "LocalizationAssetSource", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_asset_source.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_asset_source" ],

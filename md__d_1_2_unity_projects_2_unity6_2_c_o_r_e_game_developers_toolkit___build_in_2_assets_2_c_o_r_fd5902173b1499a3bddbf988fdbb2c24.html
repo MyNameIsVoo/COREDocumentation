@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,9 +106,9 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Gamepad support (since v1.3)</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md875"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md846"></a></p>
 <p>Input modes and device detection, UI navigation by layers, groups and elements, prompts and button icons, a virtual cursor, haptics, rebinding, Steam Deck readability, local multiplayer, debugging and the editor tooling — on top of <code><a class="el" href="class_c_o_r_e_1_1_shared_1_1_inputs_1_1_input_system.html" title="The game&#39;s action assets next to CORE&#39;s: every InputActionAsset of every InputProjectSettings is serv...">CORE.Shared.Inputs.InputSystem</a></code>, which keeps its API (see <a class="el" href="systems_8md.html">systems.md</a> for actions, providers and polling). Everything starts from <b><code>InputHost</code></b>, injected.</p>
-<h1><a class="anchor" id="autotoc_md876"></a>
+<h1><a class="anchor" id="autotoc_md847"></a>
 Quick start: a menu a gamepad can drive</h1>
 <ol type="1">
 <li><b>Settings.</b> <em>Tools/CORE/Settings → Input → Create the game's settings</em> writes <code>Assets/Resources/CoreInputSettings</code> (the package defaults are overwritten by an update). The rest is edited in <em>Tools/CORE/Input Editor</em>.</li>
@@ -128,7 +128,7 @@ Quick start: a menu a gamepad can drive</h1>
 <div class="line">    _input.Haptics.Play(0.4f, 0.8f, 0.15f);                 <span class="comment">// low, high, seconds</span></div>
 <div class="line">});</div>
 <div class="line">myLayer.BackRequested += _ =&gt; CloseWindow();                   <span class="comment">// the layer asks, the game closes</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md877"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md848"></a>
 Reference</h1>
 <ul>
 <li><b><code>InputGamepadSettings</code></b> (<code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_inputs.html">CORE.Shared.Inputs</a></code>) — a <code>ScriptableObject</code> with the settings of every gamepad feature: <code>DefaultInputMode</code>, <code>AutoSwitchInputMode</code>, <code>GamepadFamilies</code> (ordered keyword lists, first match wins, else <code>Generic</code>), the use thresholds (<code>GamepadStickThreshold</code>, <code>MouseDeltaThreshold</code>, <code>TriggerThreshold</code>), and the sub-settings <code>Cursor</code> (<code>InputCursorSettings</code>), <code>VirtualCursor</code> (<code>VirtualCursorSettings</code>), <code>Navigation</code> (<code>InputNavigationSettings</code>), <code>Haptics</code> (<code>InputHapticsSettings</code>), <code>SteamDeck</code> (<code>SteamDeckSettings</code>), <code>ActionIcons</code> (<code>InputActionIconSet[]</code>) and <code>ControlIcons</code> (<code>InputControlIcon[]</code>). <code>InputGamepadSettings.Load()</code> returns the game's <code>Resources/CoreInputSettings</code>, else <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>Resources/CoreInputDefaults</code> (a package update may overwrite it; a warning in the editor and development builds says to create the override), else a fresh instance. The override is created in <em>Tools/CORE/Settings → Input</em>. <code>InputActionReference</code> fields left empty fall back to <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>UI</code> and <code>VirtualCursor</code> maps by name — a game sets them only to use its own actions.</li>

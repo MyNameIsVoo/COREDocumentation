@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,9 +106,9 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Project setup: what a CORE project needs before any game code runs</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md905"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md876"></a></p>
 <p>Read this when the project is new, a scene "does nothing", <code>DiContainerRef.Container</code> is null, or <code>[Zenject.Inject]</code> fields stay null. Everything below is what the shipped <code>ExamplesScene</code> already has; a new scene must replicate it.</p>
-<h1><a class="anchor" id="autotoc_md906"></a>
+<h1><a class="anchor" id="autotoc_md877"></a>
 Player / build settings</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -124,9 +124,9 @@ Player / build settings</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Build Settings → Scenes   </td><td class="markdownTableBodyNone">all scenes <a class="el" href="namespace_c_o_r_e.html">CORE</a> loads, <b>named exactly as <code>SceneLoader.Scenes</code></b> — <code>SceneLoader</code> loads by <code>scene.ToString()</code>, see below   </td></tr>
 </table>
-<p>Required packages: <code>com.unity.nuget.newtonsoft-json</code>, TextMeshPro (+ <em>TMP Essential Resources</em> imported), Input System <code>1.6.3</code>+. Zenject, UniTask, Steamworks.NET (and, until 1.4.0, the legacy GameToolkit-Localization) are vendored under <code>Assets/COREToolkit/ThirdParty/</code> — do not install them again from the Package Manager or the Asset Store, you will get duplicate-type errors.</p>
+<p>Required packages: <code>com.unity.nuget.newtonsoft-json</code>, TextMeshPro (+ <em>TMP Essential Resources</em> imported), Input System <code>1.6.3</code>+. Zenject, UniTask and Steamworks.NET are vendored under <code>Assets/COREToolkit/ThirdParty/</code> — do not install them again from the Package Manager or the Asset Store, you will get duplicate-type errors.</p>
 <p>Render pipeline: <code>Game_Shared_AD.asmdef</code> references <code>Unity.RenderPipelines.Universal.Runtime</code> and <code>Unity.RenderPipelines.Core.Runtime</code> (missing ones are ignored without URP) and declares <b><code>ENABLED_URP</code></b> / <b><code>ENABLED_HDRP</code></b> as asmdef <b>version defines</b> — they exist only inside <code>Game_Shared_AD</code> and only while the package is installed. They are <b>not</b> Player Settings defines: your own assemblies do not see them; give an assembly of yours its own <code>versionDefines</code> entry if it needs one. Code that touches <code>UniversalRenderPipelineAsset</code> must sit behind <code>#if ENABLED_URP</code> (<code>QualityPresetSetting</code>, <code>UnityGraphics</code> do). Nothing has to be configured by hand. If the project shows CS0234/CS0246 on <code>UnityEngine.Rendering.Universal</code>, <code>MsaaQuality</code> or <code>ScriptableRendererData</code> in <code>Game_Shared_AD</code>, the asmdef lost those entries or Player Settings still carry an old <code>ENABLED_URP</code> without URP installed: <b>Setup Wizard → Render pipeline → Fix</b> (also offered in a dialog on the compile error) restores both. The check lives in its own assembly <code>Game_PipelineEditor_AD</code> (<code>Scripts/Editor/Pipeline/</code>), referencing only the Editor Kit.</p>
-<h1><a class="anchor" id="autotoc_md907"></a>
+<h1><a class="anchor" id="autotoc_md878"></a>
 The project-wide prefab: <code>Resources/ProjectContext.prefab</code></h1>
 <p>Zenject loads <code>Resources/ProjectContext.prefab</code> automatically before the first scene. It is the only place <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s singletons live; there is no "CORE manager" object to drop into a scene. Components on it:</p>
 <table class="markdownTable">
@@ -139,7 +139,7 @@ The project-wide prefab: <code>Resources/ProjectContext.prefab</code></h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>GameApplication</code>   </td><td class="markdownTableBodyNone">boot sequence (see <a class="el" href="vvm_8md.html">vvm.md</a> → "Boot sequence"), <code>HasBeenInitted</code>, <code>OnInitted</code>, <code>OnAppQuit</code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>GlobalUpdater</code>, <code>GlobalVisual</code>, <code>AudioSystem</code>, <code>SaveSystem</code>, <code>SaveComponentsManager</code>, <code>CustomCursor</code>, <code>Dispatcher</code>, <code>UIScaler</code>   </td><td class="markdownTableBodyNone">the injectable singletons — these are the fields of <code>ProjectInstaller</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>GlobalUpdater</code>, <code>GlobalVisual</code>, <code>SaveSystem</code>, <code>SaveComponentsManager</code>, <code>CustomCursor</code>, <code>Dispatcher</code>, <code>UIScaler</code>   </td><td class="markdownTableBodyNone">the injectable singletons — these are the fields of <code>ProjectInstaller</code>    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>SteamManager</code>, <code>SteamLoader</code>   </td><td class="markdownTableBodyNone">Steam init on standalone; in the editor only with <em>Enable Steam</em> on, in a build unless <code>CORE_DISABLE_STEAM</code> is defined (<code>SteamManager.IsEnabled</code>)    </td></tr>
 <tr class="markdownTableRowEven">
@@ -153,7 +153,7 @@ The project-wide prefab: <code>Resources/ProjectContext.prefab</code></h1>
 <li>To add your own project-wide system: put it into <b>your</b> <code>PlayerProjectContext</code> prefab (next section), or bind from a scene installer (below) if it is scene-scoped.</li>
 </ul>
 <p>Never edit <code>ProjectContext.prefab</code> in <code>Assets/COREToolkit/Resources/</code> — an update overwrites it with everything added to it — and never make a second <code>Resources/ProjectContext</code> prefab (a copy or a variant): Zenject refuses to start with two (<code>Resources.LoadAll</code> asserts at most one).</p>
-<h1><a class="anchor" id="autotoc_md908"></a>
+<h1><a class="anchor" id="autotoc_md879"></a>
 The game's project-wide prefab: <code>Resources/PlayerProjectContext.prefab</code></h1>
 <p>Since v1.2 the game's own project-wide services live in a prefab of their own, never in <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s. Create it with <code>Assets/Create/CORE/Player Project Context</code> (or the Setup Wizard fix) — it lands at <code>Assets/Resources/PlayerProjectContext.prefab</code>; any <code>Resources</code> folder works, the file must be named <code>PlayerProjectContext</code> (<code>PlayerProjectContext.ResourcePath</code>), and only one may exist.</p>
 <p>How it is attached (<code>PlayerProjectContextLoader</code>, <code>Scripts/Shared/DI/</code>): on Zenject's <code>ProjectContext.PreInstall</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a> instantiates the prefab as a child of its own context root — still inactive, before the container collects its injectables — and appends the game's installers after <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s. So:</p>
@@ -168,7 +168,7 @@ The game's project-wide prefab: <code>Resources/PlayerProjectContext.prefab</cod
 <li>Without the prefab nothing happens; <a class="el" href="namespace_c_o_r_e.html">CORE</a> works as before.</li>
 </ul>
 <p><b>Setup Wizard → Optional → ProjectContext</b> warns while <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>ProjectContext.prefab</code> holds a script that is not <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s or a Unity package's (or a missing script), offers to create <code>PlayerProjectContext</code>, and fails on a second <code>Resources/ProjectContext</code> prefab. Moving the components is manual: recreate them in <code>PlayerProjectContext</code>, re-link their references, remove them from <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s prefab.</p>
-<h1><a class="anchor" id="autotoc_md909"></a>
+<h1><a class="anchor" id="autotoc_md880"></a>
 A scene that works</h1>
 <p>Minimum hierarchy (this is <code>Examples/ExamplesScene.unity</code>):</p>
 <div class="fragment"><div class="line">SceneContext            (Zenject.SceneContext)</div>
@@ -204,7 +204,7 @@ A scene that works</h1>
 <div class="line">    }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>Before <code>OnInitted</code> configs, resources, <code>Model</code>, <code>Settings</code> and Steam are not guaranteed to exist. <code><a class="el" href="_boot_8cs.html">Examples/Scripts/Boot.cs</a></code> + <code><a class="el" href="_boot_installer_d_i_8cs.html">BootInstallerDI.cs</a></code> are the reference pair.</p>
-<h1><a class="anchor" id="autotoc_md910"></a>
+<h1><a class="anchor" id="autotoc_md881"></a>
 Scenes and <code>SceneLoader.Scenes</code></h1>
 <p><code>SceneLoader.Scenes</code> is a <b>hand-written enum in the framework</b> (<code><a class="el" href="_scene_loader_8cs.html">Scripts/Shared/ScenesLoader/SceneLoader.cs</a></code>): <code>Boot</code>, <code>Meta</code>, <code>Loading</code>, <code>Location</code>, <code>None</code>. <code>SceneLoader.Load</code> calls <code>SceneManager.LoadSceneAsync(scene.ToString(), mode)</code>, and <code>ScenesExtensions.ToSceneType(scene.name)</code> does <code>Enum.Parse</code> on unload. Therefore:</p>
 <ul>
@@ -214,7 +214,7 @@ Scenes and <code>SceneLoader.Scenes</code></h1>
 </ul>
 <p><code>CurrentScene</code> starts as <code>Boot</code> — the first scene in Build Settings is assumed to be the boot scene. <code>Load</code> is a no-op when <code>scene == CurrentScene</code> unless <code>forceLoad: true</code>.</p>
 <p><code>LoaderCallback</code> (<code><a class="el" href="_loader_callback_8cs.html">ScenesLoader/LoaderCallback.cs</a></code>) is a MonoBehaviour for a loading screen: on its first <code>Update</code> it calls <code>SceneLoader.LoaderCallback()</code>, which runs the deferred additive load <code>Load</code> registered for the target scene when the previous scene was not <code>Boot</code>. Put it on an object in the <code>Loading</code> scene and read <code>SceneLoader.GetLoadingProgress()</code> for the bar.</p>
-<h1><a class="anchor" id="autotoc_md911"></a>
+<h1><a class="anchor" id="autotoc_md882"></a>
 Editor entry points</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -245,7 +245,7 @@ Editor entry points</h1>
 <td class="markdownTableBodyNone"><code>Create/CORE/...</code>   </td><td class="markdownTableBodyNone"><code>Resources</code>, <code>PlayerResources</code>, <code>SteamInventory</code>, <code>Localization/Google Sheets Config</code>; <code>Create/Colors/...</code> for color libraries   </td></tr>
 </table>
 <p><em>Refresh Instances</em> is the fix when a singleton asset is missing or stale after an update (<code>SingletonScriptableObject&lt;T&gt;.EnsureInstance()</code> is what <code>GameApplication</code> calls at boot).</p>
-<h1><a class="anchor" id="autotoc_md912"></a>
+<h1><a class="anchor" id="autotoc_md883"></a>
 Checklist for a new scene</h1>
 <ol type="1">
 <li><code>SceneContext</code> with <code>DiContainerInstaller</code> (+ your <code>MonoInstaller</code>) in its installers list.</li>

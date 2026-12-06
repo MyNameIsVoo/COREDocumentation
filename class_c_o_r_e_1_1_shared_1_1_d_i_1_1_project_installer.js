@@ -1,7 +1,6 @@
 var class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer =
 [
     [ "InstallBindings", "class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer.html#ae3fef3ae227bd4d37ff10a66d512f2e2", null ],
-    [ "AudioSystem", "class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer.html#afd40cd0430df9294ebe8f7f8d87b094f", null ],
     [ "CustomCursor", "class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer.html#ab4d7220bd172415546c595b659c899b6", null ],
     [ "Dispatcher", "class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer.html#a013a47fea4352346d2093f1742313383", null ],
     [ "GlobalUpdater", "class_c_o_r_e_1_1_shared_1_1_d_i_1_1_project_installer.html#a5893b2f9e1d9cf5fd72ecd685d8bb17a", null ],

@@ -8,8 +8,7 @@ var class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_a
       [ "Visual", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248a4557e77491fe3dbd9a6055aeb0ed00d7", null ],
       [ "GameObject", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248a3d164a4fbbdd103bddb596268f741bae", null ],
       [ "AudioClip", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248aa8a27cf2fdd442d8dcde6fc373d9152a", null ],
-      [ "ScriptableObject", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248a91ebab5d94e259dfde45b7d4f052e0a6", null ],
-      [ "LocalizedText", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248a26889eee67d7ccc649f6188d0c20ad2b", null ]
+      [ "ScriptableObject", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ade3aa5670f0d2ddb20399a769812a248a91ebab5d94e259dfde45b7d4f052e0a6", null ]
     ] ],
     [ "Combine", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#ac1b68e6bc628e9c1c8138128a69d4521", null ],
     [ "IsEqual", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html#af5b2ae7e5fb7ecc7246025094c981af9", null ],

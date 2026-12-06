@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -146,6 +146,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ad71c2267e73cb83791767b8a5d2ffa69" id="r_ad71c2267e73cb83791767b8a5d2ffa69"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad71c2267e73cb83791767b8a5d2ffa69">OpenOnStartup&lt; T &gt;</a> (bool isHost=false)</td></tr>
+<tr class="memdesc:ad71c2267e73cb83791767b8a5d2ffa69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a wizard by itself at editor start — one per editor session for every package together, so two packages on the kit never both open one. Nothing opens while any wizard is already on screen. The host (the wizard that lists every package's checks) takes the place of one a package opened this way, never the other way round. Returns the window, or null when another one stays.  <br /></td></tr>
+<tr class="separator:ad71c2267e73cb83791767b8a5d2ffa69"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3aef3787e8790a54f7cbf6af7c2386a" id="r_ad3aef3787e8790a54f7cbf6af7c2386a"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3aef3787e8790a54f7cbf6af7c2386a">OpenModule&lt; T &gt;</a> (string moduleId)</td></tr>
 <tr class="memdesc:ad3aef3787e8790a54f7cbf6af7c2386a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the window with the checks of a module open and marked — the package just added.  <br /></td></tr>
 <tr class="separator:ad3aef3787e8790a54f7cbf6af7c2386a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -158,6 +161,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a0b94551ab32b46ae3bdb1306283a1c00" id="r_a0b94551ab32b46ae3bdb1306283a1c00"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b94551ab32b46ae3bdb1306283a1c00">BuildFooter</a> (VisualElement page)</td></tr>
 <tr class="memdesc:a0b94551ab32b46ae3bdb1306283a1c00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anything under the checks — a "show at start" toggle.  <br /></td></tr>
 <tr class="separator:a0b94551ab32b46ae3bdb1306283a1c00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af75c8310016e25919bcea18b12f0a34b" id="r_af75c8310016e25919bcea18b12f0a34b"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af75c8310016e25919bcea18b12f0a34b">BuildStatusBar</a> (VisualElement right)</td></tr>
+<tr class="memdesc:af75c8310016e25919bcea18b12f0a34b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The right of the status bar, built once with the window — where a "show at start" toggle is always in sight.  <br /></td></tr>
+<tr class="separator:af75c8310016e25919bcea18b12f0a34b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38c6fa645e5b7abeaf8efb79b230da93" id="r_a38c6fa645e5b7abeaf8efb79b230da93"><td class="memItemLeft" align="right" valign="top">override void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38c6fa645e5b7abeaf8efb79b230da93">BuildHeaderActions</a> (VisualElement actions)</td></tr>
 <tr class="memdesc:a38c6fa645e5b7abeaf8efb79b230da93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buttons at the right of the header, before help.  <br /></td></tr>
 <tr class="separator:a38c6fa645e5b7abeaf8efb79b230da93"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -235,6 +241,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a30c9bee8d7bf7e6d49569da79f8ac371"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a653996e6d97be6d1e6ab1fc5e7bb001a" id="r_a653996e6d97be6d1e6ab1fc5e7bb001a"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a653996e6d97be6d1e6ab1fc5e7bb001a">_highlightModule</a></td></tr>
 <tr class="separator:a653996e6d97be6d1e6ab1fc5e7bb001a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac89c30e73201dd4317f49ab86cc80ca2" id="r_ac89c30e73201dd4317f49ab86cc80ca2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac89c30e73201dd4317f49ab86cc80ca2">_openedOnStartup</a></td></tr>
+<tr class="separator:ac89c30e73201dd4317f49ab86cc80ca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a921e569a95f0d2047e376e0be787249a" id="r_a921e569a95f0d2047e376e0be787249a"><td class="memItemLeft" align="right" valign="top">ScrollView&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a921e569a95f0d2047e376e0be787249a">_view</a></td></tr>
 <tr class="separator:a921e569a95f0d2047e376e0be787249a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -250,6 +258,10 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a1d42044398f40ff7852936805c6825a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5bf5b657adba8f60315ad260aeb236c" id="r_ab5bf5b657adba8f60315ad260aeb236c"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5bf5b657adba8f60315ad260aeb236c">FoldClosed</a> = &quot;:closed&quot;</td></tr>
 <tr class="separator:ab5bf5b657adba8f60315ad260aeb236c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5709f5cd4ecd3bbcd5aec3b05095f20e" id="r_a5709f5cd4ecd3bbcd5aec3b05095f20e"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5709f5cd4ecd3bbcd5aec3b05095f20e">StartupKey</a> = &quot;CORE.EditorKit.Wizard.StartupShown&quot;</td></tr>
+<tr class="separator:a5709f5cd4ecd3bbcd5aec3b05095f20e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa64bdc8baa1825b41223225e4fcf44b" id="r_afa64bdc8baa1825b41223225e4fcf44b"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa64bdc8baa1825b41223225e4fcf44b">StartupHost</a> = &quot;host&quot;</td></tr>
+<tr class="separator:afa64bdc8baa1825b41223225e4fcf44b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The frame of a Setup Wizard: what the project still needs for every included module — each check with a fix or a place to go, grouped by module. The required checks come first, then the optional ones, then the migrations off an obsolete API, each part under a summary of its own with its progress and "Fix all". A package derives it, adds a menu item and, if it wants, a footer; the checks are <a class="el" href="class_c_o_r_e_1_1_editor_kit_1_1_kit_setup_check.html" title="One thing a Setup Wizard checks about the project. A check reads the project, changes nothing,...">KitSetupCheck</a> subclasses found by themselves. </p>
@@ -423,6 +435,33 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af75c8310016e25919bcea18b12f0a34b" name="af75c8310016e25919bcea18b12f0a34b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af75c8310016e25919bcea18b12f0a34b">&#9670;&#160;</a></span>BuildStatusBar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void CORE.EditorKit.KitSetupWizardWindow.BuildStatusBar </td>
+          <td>(</td>
+          <td class="paramtype">VisualElement</td>          <td class="paramname"><span class="paramname"><em>right</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The right of the status bar, built once with the window — where a "show at start" toggle is always in sight. </p>
+
+</div>
+</div>
 <a id="a90d0bfab7a2e1590a8ffb893bd0c604b" name="a90d0bfab7a2e1590a8ffb893bd0c604b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90d0bfab7a2e1590a8ffb893bd0c604b">&#9670;&#160;</a></span>BuildSummary()</h2>
 
@@ -528,6 +567,41 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Opens the window with the checks of a module open and marked — the package just added. </p>
+<div class="typeconstraint">
+<dl><dt><b>Type Constraints</b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em>T</em></td><td>&#160;:</td><td valign="top"><em>KitSetupWizardWindow</em></td><td>&#160;</td></tr>
+</table>
+</dd>
+</dl>
+</div>
+
+</div>
+</div>
+<a id="ad71c2267e73cb83791767b8a5d2ffa69" name="ad71c2267e73cb83791767b8a5d2ffa69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad71c2267e73cb83791767b8a5d2ffa69">&#9670;&#160;</a></span>OpenOnStartup&lt; T &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static T CORE.EditorKit.KitSetupWizardWindow.OpenOnStartup&lt; T &gt; </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>isHost</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Opens a wizard by itself at editor start — one per editor session for every package together, so two packages on the kit never both open one. Nothing opens while any wizard is already on screen. The host (the wizard that lists every package's checks) takes the place of one a package opened this way, never the other way round. Returns the window, or null when another one stays. </p>
 <div class="typeconstraint">
 <dl><dt><b>Type Constraints</b></dt><dd>
 <table border="0" cellspacing="2" cellpadding="0">
@@ -688,6 +762,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ac89c30e73201dd4317f49ab86cc80ca2" name="ac89c30e73201dd4317f49ab86cc80ca2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac89c30e73201dd4317f49ab86cc80ca2">&#9670;&#160;</a></span>_openedOnStartup</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CORE.EditorKit.KitSetupWizardWindow._openedOnStartup</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a921e569a95f0d2047e376e0be787249a" name="a921e569a95f0d2047e376e0be787249a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a921e569a95f0d2047e376e0be787249a">&#9670;&#160;</a></span>_view</h2>
 
@@ -809,6 +905,50 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const string CORE.EditorKit.KitSetupWizardWindow.RequiredSection = &quot;required&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa64bdc8baa1825b41223225e4fcf44b" name="afa64bdc8baa1825b41223225e4fcf44b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa64bdc8baa1825b41223225e4fcf44b">&#9670;&#160;</a></span>StartupHost</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string CORE.EditorKit.KitSetupWizardWindow.StartupHost = &quot;host&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5709f5cd4ecd3bbcd5aec3b05095f20e" name="a5709f5cd4ecd3bbcd5aec3b05095f20e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5709f5cd4ecd3bbcd5aec3b05095f20e">&#9670;&#160;</a></span>StartupKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string CORE.EditorKit.KitSetupWizardWindow.StartupKey = &quot;CORE.EditorKit.Wizard.StartupShown&quot;</td>
         </tr>
       </table>
   </td>

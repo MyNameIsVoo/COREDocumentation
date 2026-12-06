@@ -1,11 +1,11 @@
 var class_c_o_r_e_1_1_console_1_1_console_command =
 [
     [ "FieldParameter", "class_c_o_r_e_1_1_console_1_1_console_command_1_1_field_parameter.html", "class_c_o_r_e_1_1_console_1_1_console_command_1_1_field_parameter" ],
-    [ "ConsoleCommand", "class_c_o_r_e_1_1_console_1_1_console_command.html#af1cc99242d0b0064aa80a253f6ce5ce4", null ],
+    [ "ConsoleCommand", "class_c_o_r_e_1_1_console_1_1_console_command.html#a72cf1c960960e78ed1e4d9e4767ba872", null ],
     [ "AcceptsArgumentCount", "class_c_o_r_e_1_1_console_1_1_console_command.html#acee1bef84e9abcf441b23189e09c802b", null ],
     [ "FromGetter", "class_c_o_r_e_1_1_console_1_1_console_command.html#a9d4012ae69693dfb6b09e8d5735ef63c", null ],
     [ "FromGetter", "class_c_o_r_e_1_1_console_1_1_console_command.html#a0da0a81a032245bab98a97ca40d2d312", null ],
-    [ "FromMethod", "class_c_o_r_e_1_1_console_1_1_console_command.html#a3f0edaf7361d97079610ca21f687b5db", null ],
+    [ "FromMethod", "class_c_o_r_e_1_1_console_1_1_console_command.html#a2c2d3a96f1350022b109623f69023118", null ],
     [ "FromSetter", "class_c_o_r_e_1_1_console_1_1_console_command.html#ab6d347d518489eb7a3c1c4a18c92d5bb", null ],
     [ "FromSetter", "class_c_o_r_e_1_1_console_1_1_console_command.html#a5eb7c151bc940dff4ccf404968e4a343", null ],
     [ "Invoke", "class_c_o_r_e_1_1_console_1_1_console_command.html#a382ba7d2b192fb10051000ff4ad16d5d", null ],
@@ -14,7 +14,6 @@ var class_c_o_r_e_1_1_console_1_1_console_command =
     [ "Assembly", "class_c_o_r_e_1_1_console_1_1_console_command.html#a26cfe5e3203ee28de1fa420fd16fa278", null ],
     [ "Defaults", "class_c_o_r_e_1_1_console_1_1_console_command.html#a53a2dccd335d5e0ddbf2bd996e2c31f5", null ],
     [ "Description", "class_c_o_r_e_1_1_console_1_1_console_command.html#a421a7500a08d58d8b778cb2c319b2516", null ],
-    [ "IsLegacy", "class_c_o_r_e_1_1_console_1_1_console_command.html#a39b4014decf141edba21ed080f389ddf", null ],
     [ "IsVariadic", "class_c_o_r_e_1_1_console_1_1_console_command.html#a3cbec769f2023edd71787eb8f7a99231", null ],
     [ "MaxArguments", "class_c_o_r_e_1_1_console_1_1_console_command.html#a014356820c7e449ef8ea145f97504603", null ],
     [ "Member", "class_c_o_r_e_1_1_console_1_1_console_command.html#af2a28fbcbc49ac48e643995bead26a74", null ],

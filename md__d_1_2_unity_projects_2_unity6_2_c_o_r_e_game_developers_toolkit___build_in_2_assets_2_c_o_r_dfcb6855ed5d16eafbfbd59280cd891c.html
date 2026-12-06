@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,7 +106,7 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">CORE Editor Kit (&lt;tt&gt;CORE.EditorKit&lt;/tt&gt;, asmdef &lt;tt&gt;EditorKit_AD&lt;/tt&gt;)</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md864"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md835"></a></p>
 <p>Source: <code>Assets/COREToolkit/EditorKit/</code>. The UI Toolkit base every <a class="el" href="namespace_c_o_r_e.html">CORE</a> editor window — and every window of a plugin built on <a class="el" href="namespace_c_o_r_e.html">CORE</a> — is made from. Open <b>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a> → Editor Kit Gallery</b> to see each component live; <code><a class="el" href="_kit_gallery_window_8cs.html">Gallery/KitGalleryWindow.cs</a></code> is the reference use of all of them.</p>
 <p>Facts that shape how you use it:</p>
 <ul>
@@ -114,7 +114,7 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
 <li><b>Editor only, no DI.</b> Windows are created by Unity (<code>GetWindow&lt;T&gt;()</code>), components with <code>new</code>. The runtime "instantiate through the container" rule does not apply here.</li>
 <li><b>Logging:</b> the kit uses its internal <code>KitLog</code> (prefix <code>[EditorKit]</code>) because it cannot see <code>DebugHelper</code>. Code <em>using</em> the kit from a <a class="el" href="namespace_c_o_r_e.html">CORE</a> assembly still logs through <code>DebugHelper</code>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md865"></a>
+<h1><a class="anchor" id="autotoc_md836"></a>
 Window</h1>
 <p><code>KitWindow : EditorWindow</code> (abstract)</p>
 <table class="markdownTable">
@@ -146,10 +146,10 @@ Window</h1>
 <td class="markdownTableBodyNone"><code>OnEnable</code>/<code>OnDisable</code>   </td><td class="markdownTableBodyNone">override with a <code>base.</code> call — they subscribe to <code>KitText.Changed</code>   </td></tr>
 </table>
 <p>State that must survive a rebuild or a domain reload lives in <code>[SerializeField]</code> fields and is applied at the end of <code>BuildContent</code>.</p>
-<h1><a class="anchor" id="autotoc_md866"></a>
+<h1><a class="anchor" id="autotoc_md837"></a>
 Module identity</h1>
 <p><a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own is <code>CoreEditorModule</code> (<code>Scripts/Editor/Game/Module</code>, id <code>core</code>, prefix <code>Game_</code>, <code>ToolkitVersion</code>). <code>KitModule</code> (abstract): <code>Id</code> (prefix of keys and glyphs), <code>Title</code> (translated), <code>AssemblyPrefix</code>, <code>Description</code>, <code>Version</code>, <code>Accent</code>, <code>Glyph</code>, <code>Order</code>, <code>RootFolder</code>, <code>Parts</code> (<code>KitModulePart</code>: <code>Id</code>, <code>Title</code>, <code>Color</code>, <code>Version</code>, <code>Glyph</code>, <code>Description</code>, <code>Features</code> (one per line, the tile's tooltip), <code>ManualPage</code> (a click on the tile opens it) — the parts of a package with versions of their own; <code>FindPart(id)</code>). Static <code>All</code>, <code>AllOf&lt;T&gt;()</code> (one family), <code>Find(id)</code>, <code>Of(Type)</code>, <code>Of(Assembly)</code> (longest prefix wins); <code>CreateBadge()</code>. Exactly one per package, in its editor assembly, found by <code>TypeCache</code> — nothing is registered by hand.</p>
-<h1><a class="anchor" id="autotoc_md867"></a>
+<h1><a class="anchor" id="autotoc_md838"></a>
 Contributions and the ready-made window frames</h1>
 <p>A package <em>contributes</em> to shared windows by deriving a <code>KitContribution</code> in its editor assembly — found by <code>KitContributions.All&lt;T&gt;()</code> (TypeCache, sorted by module order then <code>Order</code> then <code>Id</code>), owned by the <code>KitModule</code> of its assembly, never registered by hand. Every frame below adds <code>COREEditorKitFrames.uss</code> (<code>KitWindowFrames.Apply</code>) and shows a <code>KitEmptyState</code> when nothing contributes. <a class="el" href="namespace_c_o_r_e.html">CORE</a> hosts everyone's contributions; a plugin's own window overrides <code>Includes(...)</code> to show only its family.</p>
 <table class="markdownTable">
@@ -158,7 +158,7 @@ Contributions and the ready-made window frames</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Settings   </td><td class="markdownTableBodyNone"><code>KitSettingsWindow</code> (<code>ProjectAssetPath</code>, <code>UserAssetPath</code>, <code>Includes</code>)   </td><td class="markdownTableBodyNone"><code>KitSettingsSection</code> (<code>Scope</code> User/Project, <code>Description</code>, <code>Glyph</code>, <code>Keywords</code>, <code>CanReset</code>, <code>Build(page)</code>, <code>Reset</code>, <code>RequestRebuild</code>)   </td><td class="markdownTableBodyNone">rows via <code>KitSettingsFields</code> (<code>Card</code> — collapsible, folds remembered per section + <code>foldId</code>; <code>Toggle</code>, <code>Float</code>, <code>Int</code>, <code>Text</code>, <code>Choice</code>, <code>Button</code>, <code>Info</code>); values in a <code>KitSettingsAsset&lt;T&gt;</code> (<code>ScriptableSingleton</code> + <code>[FilePath]</code>, <code>Get/Set{String,Bool,Int,Float}</code>, <code>Reset(prefix)</code>, <code>Apply</code>, static <code>Changed</code>); <code>KitSettingsPage.Build</code> and <code>CreateProvider</code> put the same pages under Project Settings / Preferences; <code>OpenSection&lt;T&gt;(id)</code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Setup Wizard   </td><td class="markdownTableBodyNone"><code>KitSetupWizardWindow</code> (<code>Includes</code>, <code>BuildFooter</code>, <code>RunChecks()</code>, <code>OpenModule&lt;T&gt;(id)</code>)   </td><td class="markdownTableBodyNone"><code>KitSetupCheck</code> (<code>HelpPage</code>, <code>IsOptional</code>, <code>IsMigration</code>, <code>IsRequired</code>, <code>Evaluate()</code> → <code>KitSetupResult.Passed/Info/Warning/Failed(message).WithFix(label, action).WithAction(label, action)</code>)   </td><td class="markdownTableBodyNone">Required, then Optional (<code>IsOptional</code> — the package works without it), then Migrations (<code>IsMigration</code> — off an obsolete API), each with its summary, progress and "Fix all", grouped by module, folds remembered; <code>KitSetupCheck.Run(includes)</code> runs them headless    </td></tr>
+<td class="markdownTableBodyNone">Setup Wizard   </td><td class="markdownTableBodyNone"><code>KitSetupWizardWindow</code> (<code>Includes</code>, <code>BuildFooter</code>, <code>BuildStatusBar</code> — the "show at start" toggle goes here, <code>RunChecks()</code>, <code>OpenModule&lt;T&gt;(id)</code>, <code>OpenOnStartup&lt;T&gt;(isHost)</code> — open from an editor-start hook only through this: one wizard per editor session for all packages, the host's replaces a package's)   </td><td class="markdownTableBodyNone"><code>KitSetupCheck</code> (<code>HelpPage</code>, <code>IsOptional</code>, <code>IsMigration</code>, <code>IsRequired</code>, <code>Evaluate()</code> → <code>KitSetupResult.Passed/Info/Warning/Failed(message).WithFix(label, action).WithAction(label, action)</code>)   </td><td class="markdownTableBodyNone">Required, then Optional (<code>IsOptional</code> — the package works without it), then Migrations (<code>IsMigration</code> — off an obsolete API), each with its summary, progress and "Fix all", grouped by module, folds remembered; <code>KitSetupCheck.Run(includes)</code> runs them headless    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Debugger   </td><td class="markdownTableBodyNone"><code>KitDebuggerWindow</code> (<code>Includes</code>, <code>IsRunning</code>, <code>StatusText</code>, static <code>OpenPanel&lt;T&gt;(id)</code>)   </td><td class="markdownTableBodyNone"><code>KitDebugPanel</code> (<code>Glyph</code>, <code>WorksInEditMode</code>, <code>Version</code>, <code>Count</code>, <code>CountTone</code>, <code>Build(page, KitDebugContext)</code>)   </td><td class="markdownTableBodyNone">rebuilt at ≤ 4 Hz when <code>Version</code> moves; scroll/focus restored; <code>KitDebugContext.Toast/Rebuild</code>    </td></tr>
 <tr class="markdownTableRowEven">
@@ -167,7 +167,7 @@ Contributions and the ready-made window frames</h1>
 <td class="markdownTableBodyNone">Welcome   </td><td class="markdownTableBodyNone"><code>KitWelcomeWindow</code> (<code>Product</code> → <code>KitProductInfo</code>, <code>ShowAtStart</code>, <code>BuildOverview(page)</code>, <code>Includes(entry)</code>, <code>OpenTab&lt;T&gt;(tab)</code>)   </td><td class="markdownTableBodyNone"><code>KitChangelog</code> reads <code>&lt;KitModule.RootFolder&gt;/CHANGELOG.md</code> (a translation <code>CHANGELOG.&lt;lang&gt;.md</code> beside it, same headings, is shown in the editor language, else the English text — <code>Entry.GetText(language)</code>; <code>## version — date</code> headings, a folding group per version; a bullet <code>- {part} …</code> shows the dot of the module's part, <code>KitManualMarkdown.Parts</code>; unseen state in EditorPrefs)   </td><td class="markdownTableBodyNone">helpers <code>Hero</code>, <code>Section</code>, <code>Grid</code>, <code>Tile</code>, <code>PackageCard</code>, <code>PartTile</code>, <code>PartLegend</code> (the legend is drawn above the versions by itself); tabs Overview / Changelog; footer from the product   </td></tr>
 </table>
 <p><code>KitModule.RootFolder</code> (e.g. <code>Assets/COREToolkit</code>) tells the kit where a package's changelog and manual live; <code>Owns(path)</code> tests a path against it.</p>
-<h1><a class="anchor" id="autotoc_md868"></a>
+<h1><a class="anchor" id="autotoc_md839"></a>
 Components</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -217,18 +217,18 @@ Components</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>KitDialog</code>   </td><td class="markdownTableBodyNone">static   </td><td class="markdownTableBodyNone"><code>Confirm(title, message, ok?, cancel?)</code>, <code>ConfirmDelete(title, message)</code>, <code>Info(title, message)</code> — translated buttons   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md869"></a>
+<h1><a class="anchor" id="autotoc_md840"></a>
 Theme</h1>
 <ul>
 <li><code>COREEditorKit.uss</code> (<code>EditorKit/Theme</code>), found by name. <code>KitTheme.Apply(root)</code> adds it with <code>kit-root</code> and <code>kit--dark</code>/<code>kit--light</code>. Variables: <code>--kit-bg</code>, <code>--kit-surface</code>, <code>--kit-surface-2</code>, <code>--kit-surface-3</code>, <code>--kit-border</code>, <code>--kit-border-soft</code>, <code>--kit-text</code>, <code>--kit-text-muted</code>, <code>--kit-text-faint</code>, <code>--kit-accent</code> (+<code>-hover</code>, <code>-soft</code>), <code>--kit-on-accent</code>, <code>--kit-success|warning|error|info</code> (+<code>-soft</code>), <code>--kit-shadow</code>.</li>
 <li>A window's own sheet: <code>KitTheme.AddSheet(rootVisualElement, "&lt;FileName&gt;")</code> (cached); it uses only the variables above; classes are BEM (<code>block__element--modifier</code>). <code>KitTheme.ApplyMono(element)</code> for code/json.</li>
 <li><code>KitTone</code>: <code>Neutral, Accent, Info, Success, Warning, Error</code>. <code>KitTheme.SetTone(element, block, tone)</code> toggles <code>block--tone</code> classes. <code>KitPalette</code>: <code>Accent</code>, <code>Neutral</code>, tone colors, <code>Of(tone)</code>, <code>WithAlpha</code>, <code>Hex(0xRRGGBB)</code>. Module colors are <b>not</b> in the palette — they are each <code>KitModule.Accent</code>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md870"></a>
+<h1><a class="anchor" id="autotoc_md841"></a>
 Glyphs</h1>
 <p><code>KitGlyphs</code> constants — packages/windows: <code>Package</code>, <code>Window</code>, <code>Core</code>, <code>Bundle</code>, <code>Mod</code>, <code>Cloud</code>, <code>Scene</code>, <code>Home</code>, <code>Wizard</code>, <code>Settings</code>, <code>Gear</code>, <code>Debug</code>, <code>Manual</code>, <code>Language</code>, <code>Key</code>, <code>Sparkle</code>, <code>Palette</code>, <code>Image</code>, <code>Diff</code>, <code>Attention</code>, <code>Hammer</code>, <code>Star</code>, <code>Bell</code>, <code>Pin</code>, <code>Lock</code>, <code>Unlock</code>, <code>Link</code>; content: <code>Item</code>, <code>Config</code>, <code>Layout</code>, <code>Loot</code>, <code>Sound</code>, <code>Action</code>, <code>Filter</code>, <code>Layers</code>, <code>Folder</code>, <code>User</code>, <code>Clock</code>, <code>Calendar</code>, <code>Tag</code>, <code>Grid</code>, <code>Script</code>, <code>Code</code>, <code>Terminal</code>, <code>Monitor</code>, <code>Gamepad</code>, <code>Chart</code>, <code>Text</code>, <code>Flag</code>, <code>Rocket</code>; commands: <code>Search</code>, <code>Plus</code>, <code>Minus</code>, <code>Close</code>, <code>Check</code>, <code>Duplicate</code>, <code>Trash</code>, <code>Edit</code>, <code>Save</code>, <code>Undo</code>, <code>Redo</code>, <code>Reload</code>, <code>External</code>, <code>Import</code>, <code>Download</code>, <code>Upload</code>, <code>Eye</code>, <code>EyeOff</code>, <code>More</code>, <code>List</code>, <code>Play</code>, <code>Pause</code>, <code>Stop</code>; states: <code>Success</code>, <code>Info</code>, <code>Warning</code>, <code>Error</code>, <code>Help</code>; arrows: <code>Chevron*</code>, <code>Arrow*</code>. <code>KitGlyphs.Of(tone)</code>, <code>Has(name)</code>, <code>Find(name)</code>.</p>
 <p>A package adds its own: <code>KitGlyphs.Register("&lt;module&gt;.&lt;name&gt;", "M4 18 H20; R 6 8 12 6 2")</code> from an <code>[InitializeOnLoadMethod]</code>. Grammar (24×24 grid, absolute): parts split by <code>;</code>, <code>*</code> prefix = filled; <code>M x y</code>, <code>L x y</code>, <code>H x</code>, <code>V y</code>, <code>C x1 y1 x2 y2 x y</code>, <code>Q x1 y1 x y</code>, <code>Z</code>, <code>O cx cy r</code> (circle), <code>R x y w h r</code> (rounded rect). Stroke 1.8 units, round caps. Check it on the Gallery's Glyphs page.</p>
-<h1><a class="anchor" id="autotoc_md871"></a>
+<h1><a class="anchor" id="autotoc_md842"></a>
 Texts</h1>
 <ul>
 <li><code>KitText.Tr(key)</code>, <code>Tr(key, params object[] args)</code> — chosen language → English → <code>[key]</code> (recorded in <code>MissingKeys</code>; the Gallery's Feedback page lists them). <code>using static <a class="el" href="class_c_o_r_e_1_1_editor_kit_1_1_kit_text.html" title="The texts of the editor windows. Code holds keys only — Tr(&quot;configs.toolbar.save&quot;); the words live in...">CORE.EditorKit.KitText</a>;</code> in windows.</li>
@@ -236,15 +236,15 @@ Texts</h1>
 <li>Tables: <code>&lt;Scope&gt;.EditorText.&lt;lang&gt;.json</code> in an Editor folder; nested objects flatten to dotted keys. Found by <code>AssetDatabase.FindAssets("EditorText t:TextAsset")</code>, reloaded by <code>KitTextPostprocessor</code> on any change. Keys start with the module id (<code>core.</code>, <code>inventory.</code>); the kit's own with <code>kit.</code>. One key per sentence, <code>{0}</code> placeholders; never concatenate translated pieces. A key defined twice logs a warning.</li>
 <li>Not the game's localization (CSV tables, <code>LocalizationManager</code>): editor assets only, never in a build.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md872"></a>
+<h1><a class="anchor" id="autotoc_md843"></a>
 Help</h1>
 <p><code>KitHelp.Handler</code> (set by a manual window), <code>KitHelp.CanOpen</code>, <code>KitHelp.Open(page)</code>. A <code>HelpPage</code> is <code>chapter-id</code> or <code>chapter-id#anchor</code>; anchors are slugged from the heading text, so a translated chapter writes the anchor explicitly — <code>## Сцены {#scenes}</code> (<code>KitManualChapter.Anchor(heading, out text)</code>; the tag is stripped from the rendered title and the search text). Setup checks: <code>KitSetupCheck.Rescan</code> / <code>RequestRescan()</code> (raised by <em>Check again</em> and after a fix — cache expensive scans until then) and <code>EvaluateSafely()</code> (the try/catch around <code>Evaluate</code>).</p>
-<h1><a class="anchor" id="autotoc_md873"></a>
+<h1><a class="anchor" id="autotoc_md844"></a>
 CORE's own windows (the reference use)</h1>
 <p><code>Scripts/Editor/Game/</code>: <code>Welcome/CoreWelcomeWindow</code> + <code>CoreEditorStartup</code> (what opens at load), <code>Wizard/CoreSetupWizardWindow</code></p><ul>
 <li><code>Wizard/Checks/*</code> (player settings, scenes, PlayerResourceSettings), <code>Debugger/CoreDebuggerWindow</code> + <code>Panels/OverviewDebugPanel</code>, <code>Settings/CoreSettingsWindow</code> + <code>CoreEditorSettings</code> / <code>CoreEditorUserSettings</code> + <code>CoreSettingsProviders</code> + <code>Sections/*</code>, <code>Manual/CoreManualWindow</code> (+ <code>CoreManualLinks</code> sets <code>KitHelp.Handler</code> and the <code>open:</code> actions; chapters in <code>Manual/&lt;lang&gt;/</code>), <code>ConfigEditor/CoreConfigEditorWindow</code> (the Config Editor, see <a class="el" href="configs_8md.html">configs.md</a>), <code>Localize/CoreLocalizationWindow</code> (Localization Editor), and <code>GameWindow/CoreGameWindow*.cs</code> (one partial per page: Settings, Resources, Bundles, ModTool, AI). Patterns there: a <code>KitSidebar</code> + <code>KitPage.Column</code> + <code>KitPage.Scrolled</code> frame; an <em>unavailable</em> <code>KitCallout</code> toggled by a 500 ms <code>schedule</code> poll while Unity compiles/plays/exports; <code>Run(action, doneKey)</code> for tools (greys the window, runs on <code>delayCall</code>, toasts); <code>KitSettingRow</code> with a button or a <code>Toggle</code> for every switch; an IMGUI tool hosted in an <code>IMGUIContainer</code>; a settings asset shown through an <code>InspectorElement</code>; texts in <code>Localization/Core.EditorText.&lt;lang&gt;.json</code>, own sheet <code>COREEditor.uss</code>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md874"></a>
+<h1><a class="anchor" id="autotoc_md845"></a>
 Rules when writing a kit window</h1>
 <ol type="1">
 <li>Derive from <code>KitWindow</code>; build everything in <code>BuildContent</code>; state in <code>[SerializeField]</code> fields.</li>

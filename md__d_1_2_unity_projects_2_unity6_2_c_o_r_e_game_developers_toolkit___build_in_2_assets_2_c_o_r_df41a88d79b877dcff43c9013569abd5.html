@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,10 +106,10 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Config System</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md842"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md813"></a></p>
 <p>Namespace <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_configs.html">CORE.Shared.Configs</a></code>. Source: <code>Assets/COREToolkit/Scripts/Shared/Configs/</code>. Serialization is Newtonsoft (<code>com.unity.nuget.newtonsoft-json</code>).</p>
 <p>Configs are read-only game data authored as <code>.json</code> and loaded once at boot, before anything else runs (<code>ConfigSystem.Init()</code> is step 4 of <code>GameApplication.Awake</code>).</p>
-<h1><a class="anchor" id="autotoc_md843"></a>
+<h1><a class="anchor" id="autotoc_md814"></a>
 Where files live</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -120,7 +120,7 @@ Where files live</h1>
 <td class="markdownTableBodyNone">Dynamic configs   </td><td class="markdownTableBodyNone"><code>{persistentDataPath}/Game/Configs/*.json</code>   </td><td class="markdownTableBodyNone"><code>FileManager.TryReadJsonsFromPath(ConfigSystem.DynamicConfigsDataPath, PersistentDataPath, ...)</code>   </td></tr>
 </table>
 <p>The file name is the config's identity — it is matched against your <code>FileName</code> constant.</p>
-<h1><a class="anchor" id="autotoc_md844"></a>
+<h1><a class="anchor" id="autotoc_md815"></a>
 Two base types</h1>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>MyConfig  : ConfigSingle&lt;MyConfig&gt;  { }   <span class="comment">// one object   -&gt; MyConfig.Config</span></div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">class </span>MyItem    : ConfigList&lt;MyItem&gt;      { }   <span class="comment">// keyed array  -&gt; MyItem.List / .Dictionary / .Get(id)</span></div>
@@ -132,7 +132,7 @@ Two base types</h1>
 <div class="line">  &quot;sword_01&quot;: { &quot;Damage&quot;: 10, &quot;Speed&quot;: 1.2 },</div>
 <div class="line">  &quot;sword_02&quot;: { &quot;Damage&quot;: 14, &quot;Speed&quot;: 0.9 }</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md845"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md816"></a>
 Registering a config</h1>
 <p>Registration happens through static events, wired from a <code>[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]</code> method — this must run before <code>ConfigSystem.Init()</code>. <code>ConfigSystem</code> nulls each event after firing it, so a config registered later is simply never loaded.</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>ItemConfig : ConfigList&lt;ItemConfig&gt;</div>
@@ -180,7 +180,7 @@ Registering a config</h1>
 <div class="line">    }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>The full working pair (single + list) is <code><a class="el" href="_configs_example_8cs.html">Examples/Scripts/ConfigsExample.cs</a></code>.</p>
-<h2><a class="anchor" id="autotoc_md846"></a>
+<h2><a class="anchor" id="autotoc_md817"></a>
 Events, in firing order</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -195,7 +195,7 @@ Events, in firing order</h2>
 <td class="markdownTableBodyNone"><code>ValidateConfigs</code>   </td><td class="markdownTableBodyNone"><code>Action</code>   </td><td class="markdownTableBodyNone">integrity checks; log with <code>DebugHelper.LogError</code>   </td></tr>
 </table>
 <p><a class="el" href="namespace_c_o_r_e.html">CORE</a> itself inserts <code>GlobalConfig</code> and <code>SettingsConfig</code> (with their fragments) before your handlers run, so those two are always available inside <code>InsertConfigs</code>. (<code>InputConfig</code> no longer exists — input bindings come from the <code>.inputactions</code> asset, see <a class="el" href="systems_8md.html">systems.md</a>.)</p>
-<h1><a class="anchor" id="autotoc_md847"></a>
+<h1><a class="anchor" id="autotoc_md818"></a>
 References between configs</h1>
 <p><code>ReferencesConfigResolver</code> (docs call it <code>ConfigReferenceResolver</code>) is Newtonsoft's <code>IReferenceResolver</code>, so a config can hold a real object reference instead of a string id. Use the converters in <code>Configs/Converters/</code>:</p>
 <table class="markdownTable">
@@ -212,12 +212,12 @@ References between configs</h1>
 </table>
 <p>Unresolved references are collected in <code>resolver.Unresolved</code> and reported by <code>context.Validate()</code> at the very end of <code>ConfigSystem.Init()</code>. If a boot log complains about a missing reference, that is where it comes from.</p>
 <p><code>ConfigVisual&lt;T&gt;</code> wraps a visual/resource tag stored in a config so mods and the game resolve it by the same rules; it exposes <code>VisualTag</code> and <code>VisualEnumData</code> and implements <code>IEquatable</code>.</p>
-<h1><a class="anchor" id="autotoc_md848"></a>
+<h1><a class="anchor" id="autotoc_md819"></a>
 EnumData&lt;T&gt;</h1>
 <p><code>EnumData&lt;T&gt;</code> (struct, <code>T : struct, Enum</code>) is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s "enum or free string" value, used everywhere a config or a mod may name something that has no generated enum member yet.</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">struct </span>EnumData&lt;T&gt; { <span class="keyword">public</span> T? Enum; <span class="keyword">public</span> <span class="keywordtype">string</span> String; <span class="keyword">public</span> <span class="keywordtype">string</span> Value { <span class="keyword">get</span>; } }</div>
 </div><!-- fragment --><p><code>Value</code> prefers <code>Enum</code> over <code>String</code>. Generated resource loaders take <code>EnumData&lt;T&gt;</code> overloads precisely so mods can pass a string. Construct with <code>new EnumData&lt;T&gt;(SomeEnum.Value, null)</code>.</p>
-<h1><a class="anchor" id="autotoc_md849"></a>
+<h1><a class="anchor" id="autotoc_md820"></a>
 Dynamic (writable) configs</h1>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>LiveTuningConfig : DynamicConfigSingle&lt;LiveTuningConfig&gt;</div>
 <div class="line">{</div>
@@ -227,13 +227,13 @@ Dynamic (writable) configs</h1>
 <div class="line"> </div>
 <div class="line">await LiveTuningConfig.Config.SaveAsync();   <span class="comment">// writes to {persistentDataPath}/Game/Configs/</span></div>
 </div><!-- fragment --><p>Register these on <code>ConfigSystem.InsertDynamicConfigs</code>, not <code>InsertConfigs</code>. <code>SaveAsync()</code> throws if a save is already in flight.</p>
-<h1><a class="anchor" id="autotoc_md850"></a>
+<h1><a class="anchor" id="autotoc_md821"></a>
 Fragments (<code>ConfigFragments</code>)</h1>
 <p>A package, a DLC or a mod changes a config without editing its file: next to <code>items.json</code> (any <code>Resources/Configs</code>) it ships <code>items.&lt;part&gt;.json</code>. Applied after the base file, by file name, ordinal: objects merge recursively, scalars and arrays replace, <code>"Name+": [...]</code> appends to the array <code>Name</code>, <code>{ "$remove": true }</code> removes the entry or property. An entry that only appends is a patch: it waits for its entry and is dropped when no file declares it (data for a package that may not be installed). Use it instead of <code>Insert</code>:</p>
 <div class="fragment"><div class="line"><span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">void</span> InsertConfig(Dictionary&lt;<span class="keywordtype">string</span>, Func&lt;JObject&gt;&gt; jsons, ReferencesConfigResolver context) =&gt;</div>
 <div class="line">    ConfigFragments.InsertList&lt;ItemConfig&gt;(jsons, FileName, context);      <span class="comment">// InsertSingle&lt;T&gt; for a ConfigSingle</span></div>
 </div><!-- fragment --><p><code>ConfigFragments.Merge(target, patch)</code>, <code>IsPatchOnly</code>, <code>IsRemoval</code>, <code>Collect</code> serve tools that rebuild the merged view. <code>global.json</code> and <code>settings.json</code> are loaded this way; <code>Settings.DefaultSettings</code> is a copy of the merged <code>SettingsConfig.Config</code>, so a <code>settings.&lt;part&gt;.json</code> fragment also sets what a new player starts with and what Reset restores.</p>
-<h1><a class="anchor" id="autotoc_md851"></a>
+<h1><a class="anchor" id="autotoc_md822"></a>
 Config Editor (editor)</h1>
 <p><code>Tools/CORE/Config Editor</code> (<code>CORE.Editor.Configs.CoreConfigEditorWindow</code>, <code>Scripts/Editor/Game/ConfigEditor/</code>): every <code>ConfigList&lt;T&gt;</code> / <code>ConfigSingle&lt;T&gt;</code> with a <code>const string FileName</code>, in any assembly, edited as entries with fields, merged from all its files and written back into the file each value belongs to. Sidebar groups: one per package (<code>KitModule</code> of the class's assembly, else of its folder), the game's own last — packages never mix. A package's menu opens its group: <code>CoreConfigEditorWindow.OpenModule("inventory")</code>; an entry: <code>CoreConfigEditorWindow.Open(typeof(ItemConfig), "sword")</code>.</p>
 <p>Runtime hints the editor reads (namespace <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_configs.html">CORE.Shared.Configs</a></code>, no effect at runtime):</p>
@@ -255,7 +255,7 @@ Config Editor (editor)</h1>
 idOf, unique)</code> — json naming its class in a field), <code>GetFamilyGlyph</code>, <code>GetEntryIcon</code>, <code>GetEntryCaption</code>, <code>GetFieldAttention</code>, <code>ClearCaches</code>. A list of names: subclass <code>ConfigChoiceSource</code> (<code>Id</code>, <code>Title</code>, <code>GetChoices</code>); a list of another config's ids: <code>ConfigIdChoiceSource</code> (<code>RootType</code>). Labels: <code>&lt;module&gt;.configs.families.&lt;stem&gt;</code>, <code>&lt;module&gt;.configs.fields.&lt;Class&gt;.&lt;Field&gt;</code> (+<code>Tip</code>), <code>&lt;module&gt;.configs.types.&lt;id&gt;</code> in the package's editor texts. Team settings (json line width, muted checks) are in <code>CoreEditorSettings</code>, personal ones (auto check, delay, confirm delete) in <code>CoreEditorUserSettings</code> — Settings → Config files / Config editor.</p>
 <p>Overrides of <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s configs: <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own files (<code>ConfigPackage.IsCore</code> — <code>global.json</code>, <code>settings.json</code>, <code>audio.json</code>) are replaced by a package update, so never keep the game's values in them — put them in a fragment of the game, <code>global.game.json</code> in its <code>Resources/Configs</code>. The header's <em>Override file</em> button creates one at a path the user picks (must be in a <code>Resources/Configs</code> outside <a class="el" href="namespace_c_o_r_e.html">CORE</a>, named <code>&lt;stem&gt;.&lt;part&gt;.json</code>, unique) and makes it the entry's target. Saving a changed <a class="el" href="namespace_c_o_r_e.html">CORE</a> file asks to move the changes into the game's fragment (the target picked, else the game's last file of the config, else a new file at a picked path) or to write <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s file anyway. API: <code>ConfigOverride.Diff(before, after)</code> (the fragment turning one into the other, <code>$remove</code> for gone properties), <code>Apply(fragment, patch)</code>, <code>Check(workspace, family, path)</code> → <code>ConfigOverridePathError</code>; <code>ConfigWorkspace.GetOrCreateOverride(family, path)</code>, <code>MoveIntoOverride(source, target)</code> (one undo step).</p>
 <p>Saving: a file counts as changed when it differs from the file on disk, so undo works across a save (stepping back past Save marks the file changed again); a rename, a delete or an applied draft is one undo step even across several files (<code>ConfigWorkspace.BeginGroup</code> / <code>EndGroup</code>). Files changed on disk while the window is open (git, the Audio Editor) are re-read on focus when unchanged in the editor; for a file with unsaved changes Save asks <em>Keep mine</em> / <em>Take from disk</em>. Each file is written through a temporary file; a failed write is reported and the file stays unsaved (<code>ConfigWorkspace.SaveAll</code> returns the failures). Two config files of one name in different <code>Resources/Configs</code> folders: the first one found is loaded, the other is logged (<code>ConfigFileNames.ReportDuplicate</code>) and ignored — the Problems page reports it (<code>core.configs.issues.duplicateFile</code>); <code>global</code>, <code>settings</code> and <code>audio</code> are <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s names.</p>
-<h1><a class="anchor" id="autotoc_md852"></a>
+<h1><a class="anchor" id="autotoc_md823"></a>
 Built-in configs worth knowing</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -266,7 +266,7 @@ Built-in configs worth knowing</h1>
 <td class="markdownTableBodyNone"><code>SettingsConfig</code>   </td><td class="markdownTableBodyNone">—   </td><td class="markdownTableBodyNone">default <code>Game</code> / <code>Graphics</code> / <code>Audio</code> / <code>Controls</code> settings blocks   </td></tr>
 </table>
 <p>Read them as <code>GlobalConfig.Config.GameVersion</code> etc. They are populated before your <code>InsertConfigs</code> handler is invoked.</p>
-<h1><a class="anchor" id="autotoc_md853"></a>
+<h1><a class="anchor" id="autotoc_md824"></a>
 Gotchas</h1>
 <ul>
 <li><code>ConfigSystem.Init()</code> bails out entirely if <code>Resources/Configs</code> cannot be read — no configs, no error other than the missing data.</li>

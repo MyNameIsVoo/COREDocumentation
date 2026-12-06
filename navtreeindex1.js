@@ -142,6 +142,7 @@ var NAVTREEINDEX1 =
 "_mod_search_directory_8cs.html":[20,0,0,0,4,2,7],
 "_mod_tool_2_shared_2_assembly_info_8cs.html":[20,0,0,0,4,1,1],
 "_mod_tool_2_tool_2_assembly_info_8cs.html":[20,0,0,0,4,2,2],
+"_mod_tool_editor_assets_8cs.html":[20,0,0,0,4,0,7],
 "_mod_tool_settings_8cs.html":[20,0,0,0,4,1,8],
 "_mod_tool_settings_8cs.html#aef19bab18b9814edeef255c43e4f6bbc":[20,0,0,0,4,1,8,1],
 "_mod_utils_8cs.html":[20,0,0,0,4,1,9],
@@ -151,7 +152,7 @@ var NAVTREEINDEX1 =
 "_music_sub_audio_system_8cs.html":[20,0,0,0,5,0,0,3,4],
 "_object_manager_8cs.html":[20,0,0,0,4,2,8],
 "_object_pool_8cs.html":[20,0,0,0,5,0,13,0,7,3],
-"_package_installer_8cs.html":[20,0,0,0,4,0,7],
+"_package_installer_8cs.html":[20,0,0,0,4,0,8],
 "_pause_system_8cs.html":[20,0,0,0,5,0,20],
 "_player_color_library_data_8cs.html":[20,0,0,0,5,0,2,3],
 "_player_pairing_8cs.html":[20,0,0,0,5,0,7,6,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "_text_component_8_legacy_8cs.html":[20,0,0,0,5,0,13,0,0,5],
 "_text_component_8cs.html":[20,0,0,0,5,0,13,0,0,4],
 "_text_config_data_8cs.html":[20,0,0,0,5,0,3,2,0],
-"_timer_data_8cs.html":[20,0,0,0,5,0,14,6,1],
-"_timer_default_view_8cs.html":[20,0,0,0,5,0,13,2,0,0]
+"_timer_data_8cs.html":[20,0,0,0,5,0,14,6,1]
 };

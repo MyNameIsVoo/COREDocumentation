@@ -1,12 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#ae75a1231a994fed5d671dc36a950506e":[19,0,0,1,14,19],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aecc827d9b5a16e9407220a2865c3bbe8":[18,0,0,1,14,78],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aecc827d9b5a16e9407220a2865c3bbe8":[19,0,0,1,14,78],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aed0043f6a87ac27d995ef44959615747":[18,0,0,1,14,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aed0043f6a87ac27d995ef44959615747":[19,0,0,1,14,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aef1e50a591a25ca94f2fa77cb5900dd9":[18,0,0,1,14,64],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#aef1e50a591a25ca94f2fa77cb5900dd9":[19,0,0,1,14,64],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#af009460415bb722b57b1f302a27d9d35":[18,0,0,1,14,67],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#af009460415bb722b57b1f302a27d9d35":[19,0,0,1,14,67],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_glyphs.html#af0e1294199398b78a36ae81834596117":[18,0,0,1,14,32],
@@ -249,5 +242,12 @@ var NAVTREEINDEX7 =
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_library.html#afd986dc01709c758ea7836806ad8f8e3":[19,0,0,1,23,1],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html":[18,0,0,1,24],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html":[19,0,0,1,24],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a6eb71ed50a938342545becd34e3a2845":[18,0,0,1,24,6]
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a6eb71ed50a938342545becd34e3a2845":[18,0,0,1,24,6],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a6eb71ed50a938342545becd34e3a2845":[19,0,0,1,24,6],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a7188ebc69f106659823dd92879bc9cf9":[18,0,0,1,24,4],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a7188ebc69f106659823dd92879bc9cf9":[19,0,0,1,24,4],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a846a8846a7dccb75c8697f5dedebdfba":[18,0,0,1,24,5],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a846a8846a7dccb75c8697f5dedebdfba":[19,0,0,1,24,5],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a87cbb0ac51e09e5ad2b7aeb5115f3779":[18,0,0,1,24,0],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a87cbb0ac51e09e5ad2b7aeb5115f3779":[19,0,0,1,24,0]
 };

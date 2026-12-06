@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -143,7 +143,7 @@ Directories</h2></td></tr>
 <li>Logging goes through the internal <code>KitLog</code> (prefixed <code>[EditorKit]</code>), the one place in <a class="el" href="namespace_c_o_r_e.html">CORE</a> that does not use <code>DebugHelper</code> — the kit cannot reference it.</li>
 </ul>
 <p>Open <b>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a> → Editor Kit Gallery</b> to see every component in the current skin and language.</p>
-<h1><a class="anchor" id="autotoc_md1043"></a>
+<h1><a class="anchor" id="autotoc_md1054"></a>
 Layout</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -173,7 +173,7 @@ Layout</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>Gallery/</code>   </td><td class="markdownTableBodyNone"><code>KitGalleryWindow</code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md1044"></a>
+<h1><a class="anchor" id="autotoc_md1055"></a>
 A window in ten lines</h1>
 <div class="fragment"><div class="line"><span class="keyword">using </span><a class="code hl_namespace" href="namespace_c_o_r_e_1_1_editor_kit.html">CORE.EditorKit</a>;</div>
 <div class="line"><span class="keyword">using </span>static <a class="code hl_namespace" href="namespace_c_o_r_e.html">CORE</a>.<a class="code hl_namespace" href="namespace_c_o_r_e_1_1_editor_kit.html">EditorKit</a>.<a class="code hl_class" href="class_c_o_r_e_1_1_editor_kit_1_1_kit_text.html">KitText</a>;</div>
@@ -217,7 +217,7 @@ A window in ten lines</h1>
 <div class="ttc" id="anamespace_c_o_r_e_1_1_editor_kit_html"><div class="ttname"><a href="namespace_c_o_r_e_1_1_editor_kit.html">CORE.EditorKit</a></div><div class="ttdef"><b>Definition</b> KitBadge.cs:8</div></div>
 <div class="ttc" id="anamespace_c_o_r_e_html"><div class="ttname"><a href="namespace_c_o_r_e.html">CORE</a></div><div class="ttdef"><b>Definition</b> ConsoleCommandAttribute.cs:7</div></div>
 </div><!-- fragment --><p>The header tile takes its glyph and color from the <code>KitModule</code> of the window's assembly; override <code>Glyph</code> / <code>Accent</code> only to differ from it.</p>
-<h1><a class="anchor" id="autotoc_md1045"></a>
+<h1><a class="anchor" id="autotoc_md1056"></a>
 The five windows every package gets for free</h1>
 <p>Derive the frame, add a <code>[MenuItem]</code>, and the window fills itself with what the installed packages contribute:</p>
 <table class="markdownTable">
@@ -235,7 +235,7 @@ The five windows every package gets for free</h1>
 <td class="markdownTableBodyNone">Manual   </td><td class="markdownTableBodyNone"><code>KitManualWindow</code> (set <code>KitHelp.Handler</code>)   </td><td class="markdownTableBodyNone">Markdown chapters in <code>**/Editor/**/Manual/&lt;lang&gt;/</code>   </td></tr>
 </table>
 <p>A plugin's windows override <code>Includes(...)</code> to show only its family; a host (<a class="el" href="namespace_c_o_r_e.html">CORE</a>) shows everyone's.</p>
-<h1><a class="anchor" id="autotoc_md1046"></a>
+<h1><a class="anchor" id="autotoc_md1057"></a>
 Rules for a package built on the kit</h1>
 <ol type="1">
 <li><b>Declare one <code>KitModule</code></b> in the package's editor assembly: <code>Id</code> (prefix of its keys and glyphs), <code>Title</code>, <code>AssemblyPrefix</code>, <code>Accent</code>, <code>Glyph</code>, <code>Order</code>. Everything of the package is found through it — nothing is registered by hand. A family of packages (a base and its DLCs) shares a base class and lists itself with <code>KitModule.AllOf&lt;T&gt;()</code>.</li>
@@ -247,7 +247,7 @@ Rules for a package built on the kit</h1>
 <li><b>One primary button per view.</b> Empty views show a <code>KitEmptyState</code>; problems a <code>KitCallout</code> with a fix; destructive actions are <code>KitButtonKind.Danger</code> and confirm through <code>KitDialog</code>; toasts only confirm.</li>
 <li><b>Fast by construction.</b> Nothing per frame; rebuild on events, throttle live views, virtualize long lists with <code>ListView</code>, cache <code>TypeCache</code>/<code>AssetDatabase</code> lookups.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md1047"></a>
+<h1><a class="anchor" id="autotoc_md1058"></a>
 Coming from <code>Inventory.Editor.Kit</code></h1>
 <p>The kit is the inventory plugin's editor kit made generic. To move a package onto it:</p>
 <ul>

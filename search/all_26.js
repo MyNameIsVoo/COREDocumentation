@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['консоль_0',['Консоль',['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1017',1,'']]]
+  ['изменено_0',['Изменено',['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1041',1,'Изменено'],['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1045',1,'Изменено'],['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1049',1,'Изменено']]],
+  ['исправления_1',['Исправления',['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1032',1,'']]],
+  ['исправлено_2',['Исправлено',['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1042',1,'Исправлено'],['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1046',1,'Исправлено'],['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html#autotoc_md1050',1,'Исправлено']]],
+  ['изменений_3',['Список изменений',['../md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_63c9c0dd4c86dec86e683ce5bbf4f76f.html',1,'']]]
 ];

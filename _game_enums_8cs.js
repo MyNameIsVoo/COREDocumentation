@@ -46,7 +46,9 @@ var _game_enums_8cs =
     [ "CORE.Shared.Utils.ItemSteamTag", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563a", [
       [ "CORE.Shared.Utils.ItemSteamTag.None", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aa6adf97f83acf6453d4a6a4b1070f3754", null ],
       [ "CORE.Shared.Utils.ItemSteamTag.Summer", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aa95884b5232ea01d055768613fc84f242", null ],
-      [ "CORE.Shared.Utils.ItemSteamTag.Social", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aaf431e17ea0081a3c9e51fc240221ee21", null ]
+      [ "CORE.Shared.Utils.ItemSteamTag.Social", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aaf431e17ea0081a3c9e51fc240221ee21", null ],
+      [ "CORE.Shared.Utils.ItemSteamTag.Halloween", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aae1114432a2ac994a333544d5da17e1fb", null ],
+      [ "CORE.Shared.Utils.ItemSteamTag.Winter", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aab18e66b41efd9a3df1a7bc8758da1883", null ]
     ] ],
     [ "CORE.Shared.Utils.Priority", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a8a2dc021e3a05819ee48c32326ac52f2", [
       [ "CORE.Shared.Utils.Priority.Low", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a8a2dc021e3a05819ee48c32326ac52f2a28d0edd045e05cf5af64e35ae0c4c6ef", null ],

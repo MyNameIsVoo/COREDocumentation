@@ -1,5 +1,8 @@
 var NAVTREEINDEX13 =
 {
+"class_c_o_r_e_1_1_examples_1_1_custom_u_i_example.html#af784f81ae18d80ee7a1c994e8e4bab23":[18,0,0,2,10,1],
+"class_c_o_r_e_1_1_examples_1_1_custom_u_i_example.html#af784f81ae18d80ee7a1c994e8e4bab23":[19,0,0,2,10,1],
+"class_c_o_r_e_1_1_examples_1_1_example_building.html":[18,0,0,2,11],
 "class_c_o_r_e_1_1_examples_1_1_example_building.html":[19,0,0,2,11],
 "class_c_o_r_e_1_1_examples_1_1_example_building.html#a3c4e705114a50bc266d597d86d246f0d":[18,0,0,2,11,1],
 "class_c_o_r_e_1_1_examples_1_1_example_building.html#a3c4e705114a50bc266d597d86d246f0d":[19,0,0,2,11,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX13 =
 "class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a7e85fd826f20e5aeeb295b2de89e8db8":[18,0,0,2,0,3,1],
 "class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a7e85fd826f20e5aeeb295b2de89e8db8":[19,0,0,2,0,3,1],
 "class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a8ccced325527d135665e1f6254b437ac":[18,0,0,2,0,3,29],
-"class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a8ccced325527d135665e1f6254b437ac":[19,0,0,2,0,3,29],
-"class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a903f0680af717e3c17f4e0f2a989e0db":[18,0,0,2,0,3,12],
-"class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a903f0680af717e3c17f4e0f2a989e0db":[19,0,0,2,0,3,12],
-"class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a944b55cd63e0af1c12c0d1342fc98693":[18,0,0,2,0,3,16]
+"class_c_o_r_e_1_1_examples_1_1_gamepad_windows_1_1_gamepad_groups_window.html#a8ccced325527d135665e1f6254b437ac":[19,0,0,2,0,3,29]
 };

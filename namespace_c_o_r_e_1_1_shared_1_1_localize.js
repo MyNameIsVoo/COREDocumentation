@@ -1,11 +1,8 @@
 var namespace_c_o_r_e_1_1_shared_1_1_localize =
 [
-    [ "ILegacyLocalizationUpgrade", "interface_c_o_r_e_1_1_shared_1_1_localize_1_1_i_legacy_localization_upgrade.html", "interface_c_o_r_e_1_1_shared_1_1_localize_1_1_i_legacy_localization_upgrade" ],
     [ "LanguageInfo", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_language_info.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_language_info" ],
     [ "Languages", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_languages.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_languages" ],
     [ "LanguageSettings", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_language_settings.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_language_settings" ],
-    [ "LegacyLocalization", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization" ],
-    [ "LegacyLocalizationManifest", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization_manifest.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization_manifest" ],
     [ "LocaleText", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_text.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_text" ],
     [ "LocaleTexts", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_texts.html", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_texts" ],
     [ "LocalizationAssetSource", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_asset_source.html", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_asset_source" ],

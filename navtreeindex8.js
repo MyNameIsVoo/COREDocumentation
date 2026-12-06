@@ -1,12 +1,5 @@
 var NAVTREEINDEX8 =
 {
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a6eb71ed50a938342545becd34e3a2845":[19,0,0,1,24,6],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a7188ebc69f106659823dd92879bc9cf9":[18,0,0,1,24,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a7188ebc69f106659823dd92879bc9cf9":[19,0,0,1,24,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a846a8846a7dccb75c8697f5dedebdfba":[18,0,0,1,24,5],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a846a8846a7dccb75c8697f5dedebdfba":[19,0,0,1,24,5],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a87cbb0ac51e09e5ad2b7aeb5115f3779":[18,0,0,1,24,0],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a87cbb0ac51e09e5ad2b7aeb5115f3779":[19,0,0,1,24,0],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a98263d221b070abd2c2e5f227c29b988":[18,0,0,1,24,1],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#a98263d221b070abd2c2e5f227c29b988":[19,0,0,1,24,1],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_manual_links.html#ab38bb8b5e0fc9c0956b58438054f55d5":[18,0,0,1,24,3],
@@ -249,5 +242,12 @@ var NAVTREEINDEX8 =
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a4c4c5998a1c89348eb6000903fd995a1":[19,0,0,1,32,5],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a4fa72cb50c1c48a112c2dcd10557a28e":[18,0,0,1,32,11],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a4fa72cb50c1c48a112c2dcd10557a28e":[19,0,0,1,32,11],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a57a4111ff44c1db9ac9b0ef6b7b9f90b":[18,0,0,1,32,12]
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a57a4111ff44c1db9ac9b0ef6b7b9f90b":[18,0,0,1,32,12],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a57a4111ff44c1db9ac9b0ef6b7b9f90b":[19,0,0,1,32,12],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a5bb2d59cad7eb0b56ec9360da888996c":[18,0,0,1,32,8],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a5bb2d59cad7eb0b56ec9360da888996c":[19,0,0,1,32,8],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a7e3ee6d3edaacb0e31c44bc7bb1e16e8":[18,0,0,1,32,2],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#a7e3ee6d3edaacb0e31c44bc7bb1e16e8":[19,0,0,1,32,2],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#aa9a72b7ddf32fe4f59e2a3549d2eb2ad":[18,0,0,1,32,18],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_picker.html#aa9a72b7ddf32fe4f59e2a3549d2eb2ad":[19,0,0,1,32,18]
 };

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,10 +106,10 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Steam: init and Inventory</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md913"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md884"></a></p>
 <p>Namespaces: <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_steam.html">CORE.Shared.Steam</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_steam_1_1_debug.html">CORE.Shared.Steam.Debug</a></code>, editor <code>CORE.Editor</code> (builder). Backed by Steamworks.NET (<code>ThirdParty/com.rlabrecque.steamworks.net</code>), which is compiled only for Editor + Windows/macOS/Linux standalone. Guard Steam code with the same platform defines <a class="el" href="namespace_c_o_r_e.html">CORE</a> uses:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#if UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md914"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md885"></a>
 Enabling Steam</h1>
 <ul>
 <li>App id goes in <code>steam_appid.txt</code> at the project root and in <code>GlobalConfig.Config.AppId</code> / <code>SteamId</code> (<code>AppId_t</code>); build version in <code>SteamGameVersion</code>.</li>
@@ -128,7 +128,7 @@ Enabling Steam</h1>
 <div class="line">SteamManager.Instance.ActiveUpdatingInventory;</div>
 </div><!-- fragment --><p>There is <b>no <code>Core.Get&lt;T&gt;()</code></b> despite what the docs show — reach the manager via <code>SteamManager.Instance.Inventory</code>, or inject it if you bind it in your own installer.</p>
 <p>Steam Cloud is toggled from <code>Settings.Game.SteamClouds</code> and applied during boot.</p>
-<h1><a class="anchor" id="autotoc_md915"></a>
+<h1><a class="anchor" id="autotoc_md886"></a>
 Authoring items (editor)</h1>
 <ol type="1">
 <li><code>Create → CORE/SteamInventory</code> produces a <code>SteamInventoryBuilder</code> ScriptableObject.</li>
@@ -136,7 +136,7 @@ Authoring items (editor)</h1>
 <li><b>Build JSON</b> validates (unique ids, valid relations) and writes <code>SteamInventory.json</code>.</li>
 <li>Upload that file to the Item Store in the Steamworks partner site.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md916"></a>
+<h1><a class="anchor" id="autotoc_md887"></a>
 Runtime: SteamInventoryManager</h1>
 <div class="fragment"><div class="line">var inventory = SteamManager.Instance.Inventory;</div>
 <div class="line"> </div>
@@ -168,13 +168,13 @@ Runtime: SteamInventoryManager</h1>
 <div class="line">inventory.GetItems(steamItemDetailsArray);</div>
 </div><!-- fragment --><p>Results come back as <code>SteamInventoryManager.ResponseData { ClientWarning Result, SteamItemDetails_t[] Items }</code>. <code>ClientWarning</code> is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s friendly wrapper over <code>EResult</code> (<code>EResultExtensions.ToClientWarning()</code> in <code><a class="el" href="_game_enums_8cs.html">GameEnums.cs</a></code>) — surface that to the player rather than the raw Steam code.</p>
 <p><code>SteamInventoryManager.Update()</code> must be pumped (SteamManager does it); <code>Destroy()</code> tears down.</p>
-<h1><a class="anchor" id="autotoc_md917"></a>
+<h1><a class="anchor" id="autotoc_md888"></a>
 Data models</h1>
 <p><code>SteamItem</code> — an item <b>definition</b>: <code>Definition</code> (<code>SteamItemDef_t</code>), <code>Quality</code> (<code>Quality</code> enum), <code>SteamTag</code> (<code>ItemSteamTag</code>), <code>EventTag</code>, and <code>Attributes</code> (<code>Dictionary&lt;ItemValueType, ItemValueData&gt;</code> with <code>ValueInt</code> / <code>ValueBool</code> / <code>ValueString</code>).</p>
 <p><code>SteamInventoryManager.ItemValueType</code> mirrors the Steam item schema: <code>ItemDefId</code>, <code>Name</code>, <code>Type</code>, <code>Bundle</code>, <code>Tags</code>, <code>StoreTags</code>, <code>Marketable</code>, <code>Tradable</code>, <code>Hidden</code>, <code>NameColor</code>, <code>IconUrl</code>, <code>IconUrlLarge</code>, <code>AutoStack</code>, <code>Promo</code>, <code>PriceCategory</code>, <code>ItemSlot</code>, <code>Description</code>, <code>BackgroundColor</code>, <code>DisplayType</code>, <code>DropStartTime</code>, <code>Exchange</code>, <code>Price</code>, <code>TagGenerators</code>, <code>TagGeneratorName</code>, … . <code>SteamInventoryManager.Attributes</code> maps each to <code>(string Name, uint BufferSize)</code>.</p>
 <p><code>SteamPlayerItem</code> — an <b>owned instance</b>: <code>Item</code> (the <code>SteamItem</code>), <code>ItemDetails</code>, <code>Quantity</code>, <code>IsValid</code>, <code>event Action&lt;SteamPlayerItem&gt; OnChange</code>, <code>Update(details)</code>, <code>MarkAsDestroy()</code>.</p>
-<p><code>Quality</code> extensions (<code>CORE.Shared.Utils.GameEnums</code>): <code>ToColorTag()</code>, <code>ToColorHTML()</code>, <code>ToVLV()</code>, <code>IsExchangingAvailable()</code> — use these for rarity colouring instead of hardcoding. <code>ItemSteamTag</code> has the same colour extensions. <code>SteamInventoryManager.AmountItemsToExchangeRarity</code> is the crafting/exchange constant.</p>
-<h1><a class="anchor" id="autotoc_md918"></a>
+<p><code>Quality</code> extensions (<code>CORE.Shared.Utils.GameEnums</code>): <code>ToColorTag()</code>, <code>ToColorHTML()</code>, <code>ToVLV()</code>, <code>IsExchangingAvailable()</code> — use these for rarity colouring instead of hardcoding. <code>ItemSteamTag</code> has the same colour extensions. A game adds its own event tags to <code>ItemSteamTag</code> in <code><a class="el" href="_game_enums_8cs.html">GameEnums.cs</a></code> (the one framework file a game edits — append only, keep the edit in a patch, see <a class="el" href="_s_k_i_l_l_8md.html">SKILL.md</a> rule 1). <code>SteamInventoryManager.AmountItemsToExchangeRarity</code> is the crafting/exchange constant.</p>
+<h1><a class="anchor" id="autotoc_md889"></a>
 Debugging</h1>
 <p><code>DebugSteamInventory</code> (MonoBehaviour, custom inspector in <code>Scripts/Editor/Game/Steam/DebugSteamInventoryEditor.cs</code>) exposes buttons for every operation: <code>LoadItemDefinitions</code>, <code>GetAllItems</code>, <code>GrantItemsToPlayer</code>, <code>ConsumeFirstItem</code>, <code>ExchangeItems</code>, <code>DropRandomLoot</code>, <code>GrantPromoItems</code>, etc. Console commands live in <code><a class="el" href="_steam_items_console_commands_8cs.html">Scripts/Shared/Console/SteamItemsConsoleCommands.cs</a></code>. </p>
 </div></div><!-- contents -->

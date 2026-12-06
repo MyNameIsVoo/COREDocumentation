@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,7 +106,7 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Model, Save System, FileManager</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md893"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md864"></a></p>
 <p>Namespaces: <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_data.html">CORE.Shared.Data</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_data_1_1_user.html">CORE.Shared.Data.User</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_save.html">CORE.Shared.Save</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_save_1_1_data.html">CORE.Shared.Save.Data</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_utils.html">CORE.Shared.Utils</a></code> (<code>FileManager</code>, the save interfaces).</p>
 <p>There are <b>two separate stores</b>, and mixing them up is the usual bug:</p>
 <table class="markdownTable">
@@ -122,7 +122,7 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
 <td class="markdownTableBodyNone">Encryption   </td><td class="markdownTableBodyNone"><code>GlobalConfig.Config.EncryptUserData</code> (release builds only)   </td><td class="markdownTableBodyNone">—   </td></tr>
 </table>
 <p>The player's settings (<code>Settings</code>) are a third file, <code>{persistentDataPath}/Settings.json</code> — see <a class="el" href="systems_8md.html">systems.md</a>.</p>
-<h1><a class="anchor" id="autotoc_md894"></a>
+<h1><a class="anchor" id="autotoc_md865"></a>
 Model</h1>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class </span>Model</div>
 <div class="line">{</div>
@@ -131,11 +131,11 @@ Model</h1>
 <div class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keywordtype">void</span> Init();                     <span class="comment">// called by GameApplication</span></div>
 <div class="line">}</div>
 </div><!-- fragment --><p><code>Model</code> is static and available everywhere — but only after <code>GameApplication.OnInitted</code>: its static constructor reads <code>Settings</code>, and a failed static constructor leaves <code>Model</code> unusable for the whole session. <code>LocationData</code> is the cross-scene blackboard.</p>
-<h2><a class="anchor" id="autotoc_md895"></a>
+<h2><a class="anchor" id="autotoc_md866"></a>
 UserData</h2>
 <p><code>Version</code>, <code>FileName</code>, <code>CustomData</code> (<code>UserCustomData</code>), <code>Mods</code>, <code>RequiredEnabledAtStartMods</code>, plus <code>Clone</code>, <code>MarkModified</code>, <code>TrySave</code>, <code>TryLoad</code>, <code>SetCustomData</code>, and the mod bookkeeping (<code>OnModEnableChanged</code>, <code>OnModRemoved</code>, <code>RemoveMods</code>, <code>AddModToReboot</code>, <code>IsModInRequiredToRebootList</code>).</p>
 <p>Attach game-wide profile data by subclassing <code>UserCustomData</code> (override <code>Validate()</code>) and calling <code>Model.User.SetCustomData(new MyUserData())</code>. Call <code>Model.User.MarkModified()</code> after changes so the quit-time save actually writes.</p>
-<h2><a class="anchor" id="autotoc_md896"></a>
+<h2><a class="anchor" id="autotoc_md867"></a>
 LocationData</h2>
 <p><code>Id</code>, <code>GameState</code> (<code>New</code> / <code>Continue</code>), <code>CreationTime</code>, <code>CustomData</code> (<code>LocationCustomData</code>), <code>SaveData</code> (the main file last loaded or saved), <code>Path</code>/<code>FileName</code>, <code>IsValidData</code>, a seeded <code>System.Random Rnd</code>, and the id allocator of the slot (<code>IDs</code>, <code>FreeIDs</code>, <code>GetNewID()</code>, <code>AddID(long)</code> — returns a deleted object's id, O(1)). The id counter is one per slot, shared by every file of it, and lives in the main file.</p>
 <p><code>InitNew(customData)</code> / <code>Init(id, gameState, creationTime[, customData])</code> / <code>SetData(saveData[, customData])</code>.</p>
@@ -150,7 +150,7 @@ LocationData</h2>
 <div class="line"><span class="comment">// after GameApplication.OnInitted — Model must not be touched earlier</span></div>
 <div class="line"><span class="keywordflow">if</span> (Model.LocationData.GetSaveCustomData() == <span class="keyword">null</span>)</div>
 <div class="line">    Model.LocationData.InitNew(<span class="keyword">new</span> MySaveData());</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md897"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md868"></a>
 The slot</h1>
 <p>A slot is a folder. Its files:</p>
 <table class="markdownTable">
@@ -163,7 +163,7 @@ The slot</h1>
 </table>
 <p>Both derive from <code>SaveFileBase</code>: <code>Data</code> (list of <code>SaveGameBaseComponentData</code>), <code>GetData(Type)</code> (the <b>first</b> of the type), <code>GetDatas(Type)</code>, <code>GetData&lt;T&gt;()</code>, <code>GetDatas&lt;T&gt;()</code>, <code>GetData(saveKey)</code>, <code>AddData(components)</code>, <code>Path</code>, <code>FileName</code>, <code>FullPath</code>, <code>IsFileExist</code>, <code>GameVersion</code>, <code>GameBuildVersion</code>, <code>Version</code> (bumped by every save), <code>FormatVersion</code>. <code>SaveData</code> adds <code>IsValid</code>, <code>MarkModified()</code>, <code>TrySave()</code>, <code>TryLoad()</code>, <code>DeleteSave()</code> (deletes the whole folder).</p>
 <p>A slot with only the main file is what <a class="el" href="namespace_c_o_r_e.html">CORE</a> always had; a game that never names an additional file sees no change.</p>
-<h1><a class="anchor" id="autotoc_md898"></a>
+<h1><a class="anchor" id="autotoc_md869"></a>
 Saving a component</h1>
 <p>Anything that wants to be part of a save implements <code>ISaveGameBaseComponent</code> and registers with <code>SaveComponentsManager</code>. Two kinds:</p>
 <table class="markdownTable">
@@ -223,7 +223,7 @@ Saving a component</h1>
 <li><code>ISaveGameCallbacks.OnBeforeSave()</code> (before collecting) / <code>OnAfterLoad()</code> (after references).</li>
 </ul>
 <p><b>Views can be save components directly</b> — derive from <code>ViewSavedBase&lt;TVisual, TDataSave&gt;</code> (Visual must derive from <code>VisualSaved</code>). It injects <code>_saveComponentsManager</code> and does Add/Remove inside <code>Subscribe()</code>/<code>Unsubscribe()</code>; you implement <code>ProgressMessage</code>, <code>CollectData()</code>, <code>LoadData(...)</code> and <code>UniTask Init()</code>. It is a plain component — load it from <code>OnLoadingComplete</code>.</p>
-<h1><a class="anchor" id="autotoc_md899"></a>
+<h1><a class="anchor" id="autotoc_md870"></a>
 Entities: <code>SaveGameCollection</code></h1>
 <p>Many things of one kind (buildings, units, items) save <b>themselves</b>: each implements <code>ISaveGameComponent&lt;TData&gt;</code> (<code>long Id</code>, <code>Init()</code>, <code>TData CollectData()</code>, <code>LoadData(TData)</code>), its data derives from <code>SaveGameComponentData</code> (<code>Id</code>, <code>Clone</code>). A <code>SaveGameCollection&lt;TComponent, TData&gt;</code> gathers them into one <code>SaveGameCollectionData&lt;TData&gt;</code> (<code>List&lt;TData&gt; Items</code>) and is the one <code>ISaveGameFileComponent</code> you register.</p>
 <div class="fragment"><div class="line">var buildings = <span class="keyword">new</span> SaveGameCollection&lt;Building, Building.Data&gt;(</div>
@@ -241,7 +241,7 @@ Entities: <code>SaveGameCollection</code></h1>
 <li><code>Items</code>, <code>Count</code>, <code>TryGet(id, out c)</code>, <code>Get(id)</code>, <code>Clear()</code>.</li>
 <li>Load what others reference with a lower priority — or just resolve in <code>ResolveReferences</code>, which runs after all.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md900"></a>
+<h1><a class="anchor" id="autotoc_md871"></a>
 SaveSystem</h1>
 <p>Injected (<code>[Zenject.Inject] private SaveSystem _saveSystem;</code>), bound in <code>ProjectInstaller</code>.</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">event</span> Action&lt;SaveData&gt; OnLoadingComplete;</div>
@@ -269,7 +269,7 @@ SaveSystem</h1>
 <li><b>LoadFile</b> does the same for one additional file and the components that write to it — typically after a location scene is loaded and its components registered. <code>null</code> (nothing touched) when the file was never saved: initialize the location fresh.</li>
 <li><b>SaveAuto</b> picks a missing slot of <code>0..GlobalConfig.MaxAutoSaveSlots-1</code>, else the oldest; <code>0</code> disables it. <code>Save(cb, autoSaveId)</code> still writes a given slot.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md901"></a>
+<h1><a class="anchor" id="autotoc_md872"></a>
 Files: atomic, async, versioned</h1>
 <p><code>SaveFileIO</code> reads and writes every slot file:</p>
 <ul>
@@ -284,7 +284,7 @@ Files: atomic, async, versioned</h1>
 <li><code>IsValid</code> / <code>MinSupportedSaveGameBuildVersion</code> still reject saves of too old a build.</li>
 </ul>
 <p>Design the game so it works in two states: fresh (<code>GameState.New</code>, <code>InitNew</code>) and loaded (<code>GameState.Continue</code>), and never assume a save exists.</p>
-<h1><a class="anchor" id="autotoc_md902"></a>
+<h1><a class="anchor" id="autotoc_md873"></a>
 Recipe: a world slot with a file per location</h1>
 <p>The world is the slot; each location has its own file; buildings and units save themselves. Runnable version: <code><a class="el" href="_save_slot_files_example_8cs.html">Examples/Scripts/SaveSlotFilesExample.cs</a></code>, console command <code>example.save_slot_files</code>.</p>
 <div class="fragment"><div class="line"><span class="comment">// World-level data: the main file</span></div>
@@ -341,7 +341,7 @@ Recipe: a world slot with a file per location</h1>
 <div class="line"><span class="comment">// Entering a location:    locationSave.Register(); await _saveSystem.LoadFile($&quot;Location_{n}&quot;);  // null → new location</span></div>
 <div class="line"><span class="comment">// Saving:                 await _saveSystem.Save(null);   // main + the loaded location only; other locations untouched</span></div>
 <div class="line"><span class="comment">// Leaving a location:     await _saveSystem.Save(null); locationSave.Unregister();</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md903"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md874"></a>
 FileManager</h1>
 <p><code><a class="el" href="class_c_o_r_e_1_1_shared_1_1_utils_1_1_file_manager.html" title="Assistant for working with files. Reading, writing files.">CORE.Shared.Utils.FileManager</a></code> — general file IO (configs, settings, user data). Highlights:</p>
 <div class="fragment"><div class="line">FileManager.FILE_JSON / FILE_PNG / FILE_TXT           <span class="comment">// extension constants used in FileName consts</span></div>
@@ -364,7 +364,7 @@ FileManager</h1>
 <div class="line">FileManager.DirectoryCopy / CopyFiles / MoveFiles / GetFoldersAtPath / GetDirectories</div>
 </div><!-- fragment --><p><code>FileManager</code>'s writes are not atomic — slot files go through <code>SaveFileIO</code>, use it for your own critical files too (<code>SaveFileIO.Write(fileBase, fullPath)</code> takes a <code>SaveFileBase</code>).</p>
 <p>Path constants: <code>BASE_SAVES_DIRECTORY = "/Saves"</code>, <code>BASE_SAVE_X_DIRECTORY = "/Saves/Save_"</code>, <code>BASE_AUTOSAVE_DIRECTORY = "/AutoSaves"</code>, <code>BASE_AUTOSAVE_X_DIRECTORY = "/AutoSaves/Save_"</code>, <code>BASE_GAME_PATH = "/Game"</code>, <code>GAME_SETTINGS_PATH = GAME_PLAYER_DATA_PATH = "/Game/Settings"</code> (legacy constants — no <a class="el" href="namespace_c_o_r_e.html">CORE</a> file is written there), <code>PathGenerated</code> (generated-code output).</p>
-<h1><a class="anchor" id="autotoc_md904"></a>
+<h1><a class="anchor" id="autotoc_md875"></a>
 Gotchas</h1>
 <ul>
 <li><code>Visual.OnDestroy</code> skips View teardown when <code>GameApplication.AppQuit</code> is set, so a save that relies on <code>View.Destroy()</code> will not run at quit. Hook <code>GameApplication.OnAppQuit</code> instead.</li>

@@ -31,20 +31,12 @@ var hierarchy =
     [ "CORE.Shared.Audio.Data.AudioClipSettings", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_data_1_1_audio_clip_settings.html", null ],
     [ "CORE.Shared.Audio.Data.AudioClipSource", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_data_1_1_audio_clip_source.html", null ],
     [ "CORE.Shared.Audio.Data.AudioCue", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_data_1_1_audio_cue.html", null ],
-    [ "CORE.Shared.Audio.AudioSystem.AudioGroupSetting", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_system_1_1_audio_group_setting.html", null ],
     [ "CORE.Shared.Generated.Audio.AudioKeys", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_audio_1_1_audio_keys.html", null ],
-    [ "CORE.Shared.Audio.AudioLibrary", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_library.html", null ],
     [ "CORE.Shared.Audio.AudioMath", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_math.html", null ],
     [ "CORE.Shared.Audio.AudioPlayOptions", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_play_options.html", null ],
     [ "CORE.Shared.Audio.AudioVoiceInfo", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_voice_info.html", null ],
     [ "BaseMeshEffect", null, [
       [ "CORE.Shared.Inputs.Widgets.UIInputFrameRectSize", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_widgets_1_1_u_i_input_frame_rect_size.html", null ]
-    ] ],
-    [ "CORE.Shared.Audio.SubSystems.BaseSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_base_sub_audio_system.html", [
-      [ "CORE.Shared.Audio.SubSystems.EffectsSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_effects_sub_audio_system.html", null ],
-      [ "CORE.Shared.Audio.SubSystems.InterfaceSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_interface_sub_audio_system.html", null ],
-      [ "CORE.Shared.Audio.SubSystems.MasterSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_master_sub_audio_system.html", null ],
-      [ "CORE.Shared.Audio.SubSystems.MusicSubAudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_sub_systems_1_1_music_sub_audio_system.html", null ]
     ] ],
     [ "CORE.Shared.Utils.Resources.ResourceSettings.BundleData", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_bundle_data.html", null ],
     [ "CORE.Shared.Audio.FmodBackend.FmodAudioBackendAsset.BusMapping", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_fmod_backend_1_1_fmod_audio_backend_asset_1_1_bus_mapping.html", null ],
@@ -196,12 +188,12 @@ var hierarchy =
       [ "CORE.Shared.UI.Custom.CustomInputField", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_input_field.html", null ],
       [ "CORE.Shared.UI.Custom.CustomScrollbar", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_scrollbar.html", null ],
       [ "CORE.Shared.UI.Custom.CustomSelectable", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_selectable.html", null ],
+      [ "CORE.Shared.UI.Custom.CustomSlider", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_slider.html", null ],
       [ "CORE.Shared.UI.Custom.CustomToggle", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_toggle.html", null ],
       [ "CORE.Shared.UI.Custom.State.StateMachine", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_state_1_1_state_machine.html", null ]
     ] ],
     [ "ICustomTransitionUiElement", null, [
-      [ "CORE.Shared.UI.Custom.CustomDropdown", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_dropdown.html", null ],
-      [ "CORE.Shared.UI.Custom.CustomSlider", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_slider.html", null ]
+      [ "CORE.Shared.UI.Custom.CustomDropdown", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_dropdown.html", null ]
     ] ],
     [ "CORE.Shared.Inputs.GameInputActions.IDebugActions", "interface_c_o_r_e_1_1_shared_1_1_inputs_1_1_game_input_actions_1_1_i_debug_actions.html", [
       [ "CORE.Shared.Inputs.DebugInputProvider", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_debug_input_provider.html", null ]
@@ -244,7 +236,6 @@ var hierarchy =
       [ "CORE.Shared.Audio.AudioBus", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_bus.html", null ],
       [ "CORE.Shared.Audio.AudioHandle", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_handle.html", null ],
       [ "CORE.Shared.Audio.AudioKey", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_key.html", null ],
-      [ "CORE.Shared.Audio.AudioLibrary.AudioClipData", "struct_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_library_1_1_audio_clip_data.html", null ],
       [ "CORE.Shared.Configs.ConfigVisual< T >", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_config_visual-1-g.html", null ],
       [ "CORE.Shared.Configs.Data.Settings.Data.RefreshRateHelper", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_data_1_1_settings_1_1_data_1_1_refresh_rate_helper.html", null ],
       [ "CORE.Shared.Configs.Data.Settings.Data.ResolutionHelper", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_data_1_1_settings_1_1_data_1_1_resolution_helper.html", null ],
@@ -271,13 +262,6 @@ var hierarchy =
     [ "CORE.Shared.Utils.ILateUpdateListiner", "interface_c_o_r_e_1_1_shared_1_1_utils_1_1_i_late_update_listiner.html", [
       [ "CORE.Shared.Inputs.InputHost", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_input_host.html", null ]
     ] ],
-    [ "CORE.Shared.Audio.ILegacyAudioUpgrade", "interface_c_o_r_e_1_1_shared_1_1_audio_1_1_i_legacy_audio_upgrade.html", [
-      [ "CORE.Shared.Audio.AudioComponent", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_component.html", null ]
-    ] ],
-    [ "CORE.Shared.Localize.ILegacyLocalizationUpgrade", "interface_c_o_r_e_1_1_shared_1_1_localize_1_1_i_legacy_localization_upgrade.html", [
-      [ "CORE.Shared.UI.Custom.Components.TextComponent", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_components_1_1_text_component.html", null ],
-      [ "CORE.Shared.UI.Custom.CustomSlider", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_slider.html", null ]
-    ] ],
     [ "Image", null, [
       [ "CORE.Shared.UI.Custom.CustomImage", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_image.html", null ]
     ] ],
@@ -286,12 +270,12 @@ var hierarchy =
     [ "CORE.Shared.UI.Custom.Interfaces.IMaskableHelper", "interface_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_interfaces_1_1_i_maskable_helper.html", [
       [ "CORE.Shared.UI.Custom.CustomButton", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_button.html", null ],
       [ "CORE.Shared.UI.Custom.CustomInputField", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_input_field.html", null ],
+      [ "CORE.Shared.UI.Custom.CustomSlider", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_slider.html", null ],
       [ "CORE.Shared.UI.Custom.CustomToggle", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_toggle.html", null ],
       [ "CORE.Shared.UI.MaskableSwitchHelper", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_maskable_switch_helper.html", null ]
     ] ],
     [ "IMaskableHelper", null, [
-      [ "CORE.Shared.UI.Custom.CustomDropdown", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_dropdown.html", null ],
-      [ "CORE.Shared.UI.Custom.CustomSlider", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_slider.html", null ]
+      [ "CORE.Shared.UI.Custom.CustomDropdown", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_custom_dropdown.html", null ]
     ] ],
     [ "IMaterialModifier", null, [
       [ "CORE.Shared.Inputs.Widgets.UIInputFrameRectSize", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_widgets_1_1_u_i_input_frame_rect_size.html", null ]
@@ -385,9 +369,6 @@ var hierarchy =
     [ "ISerializationBinder", null, [
       [ "CORE.Shared.Save.SaveTypes.SaveTypeBinder", "class_c_o_r_e_1_1_shared_1_1_save_1_1_save_types_1_1_save_type_binder.html", null ]
     ] ],
-    [ "ISerializationCallbackReceiver", null, [
-      [ "CORE.ModTool.Shared.Data.ModData", "class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_data_1_1_mod_data.html", null ]
-    ] ],
     [ "CORE.Shared.Inputs.SteamDeck.ISteamDeckReadabilityTarget", "interface_c_o_r_e_1_1_shared_1_1_inputs_1_1_steam_deck_1_1_i_steam_deck_readability_target.html", [
       [ "CORE.Shared.Inputs.SteamDeck.SteamDeckAdapterBase", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_steam_deck_1_1_steam_deck_adapter_base.html", [
         [ "CORE.Shared.Inputs.SteamDeck.SteamDeckLayoutGroupAdapter", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_steam_deck_1_1_steam_deck_layout_group_adapter.html", null ],
@@ -451,7 +432,6 @@ var hierarchy =
       [ "CORE.Shared.Inputs.Navigation.UINavigationService", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_navigation_1_1_u_i_navigation_service.html", null ]
     ] ],
     [ "CORE.Shared.Utils.IUpdateListiner", "interface_c_o_r_e_1_1_shared_1_1_utils_1_1_i_update_listiner.html", [
-      [ "CORE.Shared.Audio.AudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_system.html", null ],
       [ "CORE.Shared.Inputs.InputHost", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_input_host.html", null ],
       [ "CORE.Shared.UI.VisualView.GlobalVisual", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_visual_view_1_1_global_visual.html", null ],
       [ "CORE.Shared.Utils.Mouse.CustomCursor", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_mouse_1_1_custom_cursor.html", null ]
@@ -461,14 +441,12 @@ var hierarchy =
       [ "CORE.Shared.Inputs.InputSystem", "class_c_o_r_e_1_1_shared_1_1_inputs_1_1_input_system.html", null ]
     ] ],
     [ "CORE.Shared.Utils.ValidationUtility.IValidator", "interface_c_o_r_e_1_1_shared_1_1_utils_1_1_validation_utility_1_1_i_validator.html", [
-      [ "CORE.Shared.Utils.Resources.ResourceSettings.AssetData", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html", null ]
-    ] ],
-    [ "ValidationUtility.IValidator", null, [
       [ "CORE.Shared.Audio.Data.AudioSelectionData", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_data_1_1_audio_selection_data.html", null ],
       [ "CORE.Shared.Colors.PaletteData", "class_c_o_r_e_1_1_shared_1_1_colors_1_1_palette_data.html", null ],
       [ "CORE.Shared.Colors.PaletteData.ColorData", "class_c_o_r_e_1_1_shared_1_1_colors_1_1_palette_data_1_1_color_data.html", null ],
       [ "CORE.Shared.UI.Custom.Components.CustomComponentBase", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_components_1_1_custom_component_base.html", null ],
-      [ "CORE.Shared.UI.Custom.Data.TabsItemData", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_data_1_1_tabs_item_data.html", null ]
+      [ "CORE.Shared.UI.Custom.Data.TabsItemData", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_data_1_1_tabs_item_data.html", null ],
+      [ "CORE.Shared.Utils.Resources.ResourceSettings.AssetData", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_resources_1_1_resource_settings_1_1_asset_data.html", null ]
     ] ],
     [ "CORE.Shared.UI.VisualView.IView", "interface_c_o_r_e_1_1_shared_1_1_u_i_1_1_visual_view_1_1_i_view.html", [
       [ "CORE.Shared.UI.VisualView.IView< T >", "interface_c_o_r_e_1_1_shared_1_1_u_i_1_1_visual_view_1_1_i_view-1-g.html", [
@@ -549,10 +527,6 @@ var hierarchy =
     [ "CORE.Shared.Localize.LanguageInfo", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_language_info.html", null ],
     [ "CORE.Shared.Localize.Languages", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_languages.html", null ],
     [ "CORE.Shared.Utils.SceneLayers.Layer", "struct_c_o_r_e_1_1_shared_1_1_utils_1_1_scene_layers_1_1_layer.html", null ],
-    [ "CORE.Shared.Audio.LegacyAudio", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_legacy_audio.html", null ],
-    [ "CORE.Shared.Console.LegacyConsole", "class_c_o_r_e_1_1_shared_1_1_console_1_1_legacy_console.html", null ],
-    [ "CORE.Shared.Localize.LegacyLocalization", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization.html", null ],
-    [ "CORE.Shared.Localize.LegacyLocalizationManifest", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_legacy_localization_manifest.html", null ],
     [ "CORE.Shared.Utils.MathHelper.Lines", "struct_c_o_r_e_1_1_shared_1_1_utils_1_1_math_helper_1_1_lines.html", null ],
     [ "CORE.Shared.UI.Custom.ListPool< T >", "class_c_o_r_e_1_1_shared_1_1_u_i_1_1_custom_1_1_list_pool-1-g.html", null ],
     [ "CORE.Shared.Localize.LocaleText", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_locale_text.html", null ],
@@ -563,7 +537,6 @@ var hierarchy =
     [ "CORE.Shared.Localize.LocalizationManager", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_manager.html", null ],
     [ "CORE.Shared.Generated.Localization.LocalizationTablesGenerated", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_tables_generated.html", null ],
     [ "CORE.Shared.Localize.LocalizationTableSource", "struct_c_o_r_e_1_1_shared_1_1_localize_1_1_localization_table_source.html", null ],
-    [ "CORE.Shared.Generated.Localization.LocalizationTextGenerated", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_localization_text_generated.html", null ],
     [ "CORE.Shared.Localize.Localizator", "class_c_o_r_e_1_1_shared_1_1_localize_1_1_localizator.html", null ],
     [ "CORE.Shared.Generated.Localization.LocAssets", "class_c_o_r_e_1_1_shared_1_1_generated_1_1_localization_1_1_loc_assets.html", null ],
     [ "CORE.Shared.Data.LocationCustomData", "class_c_o_r_e_1_1_shared_1_1_data_1_1_location_custom_data.html", [
@@ -574,6 +547,7 @@ var hierarchy =
     [ "CORE.ModTool.Shared.LogUtility", "class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_log_utility.html", null ],
     [ "CORE.Shared.Utils.MathHelper", "class_c_o_r_e_1_1_shared_1_1_utils_1_1_math_helper.html", null ],
     [ "CORE.ModTool.Shared.ModContentExtensions", "class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_mod_content_extensions.html", null ],
+    [ "CORE.ModTool.Shared.Data.ModData", "class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_data_1_1_mod_data.html", null ],
     [ "CORE.Shared.Data.Model", "class_c_o_r_e_1_1_shared_1_1_data_1_1_model.html", null ],
     [ "CORE.ModTool.Shared.Data.ModInfo", "class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_data_1_1_mod_info.html", null ],
     [ "CORE.ModTool.ModManager", "class_c_o_r_e_1_1_mod_tool_1_1_mod_manager.html", null ],
@@ -609,7 +583,6 @@ var hierarchy =
       [ "CORE.ModTool.ModHandler", "class_c_o_r_e_1_1_mod_tool_1_1_mod_handler.html", null ],
       [ "CORE.ModTool.ObjectManager.ModObject", "class_c_o_r_e_1_1_mod_tool_1_1_object_manager_1_1_mod_object.html", null ],
       [ "CORE.Shared.Audio.AudioComponent", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_component.html", null ],
-      [ "CORE.Shared.Audio.AudioSystem", "class_c_o_r_e_1_1_shared_1_1_audio_1_1_audio_system.html", null ],
       [ "CORE.Shared.BootBase", "class_c_o_r_e_1_1_shared_1_1_boot_base.html", [
         [ "CORE.Examples.Boot", "class_c_o_r_e_1_1_examples_1_1_boot.html", null ]
       ] ],

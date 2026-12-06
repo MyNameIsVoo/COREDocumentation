@@ -20,9 +20,6 @@ var class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input
     [ "DescriptionKey", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#a5167d5b47434fd445c12f4d0e3a95e61", null ],
     [ "Group", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#af9dc6123d6b9462972143e3bd44c750f", null ],
     [ "HasBindingOverrides", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#a0eaa3e80d7a620ffeb381481920051b3", null ],
-    [ "LocalizeDescriptionTag", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#acf9190681a6cf67cbc05387ddf499eac", null ],
-    [ "LocalizeNameTag", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#af48d5a24a454877c336061e05214da00", null ],
-    [ "LocalizeTooltipTag", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#a50e489240d5f932cf10919149737678b", null ],
     [ "NameKey", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#a122f232958c97c713d56b77198e4292b", null ],
     [ "TooltipKey", "class_c_o_r_e_1_1_shared_1_1_configs_1_1_settings_1_1_data_1_1_control_input_setting.html#a8fba10147dcb205e245a563cbe6cd615", null ]
 ];

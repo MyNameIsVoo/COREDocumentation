@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,10 +106,10 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Mod support (ModTool)</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md878"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md849"></a></p>
 <p>Source: <code>Assets/COREToolkit/ModTool/</code> — a heavily reworked ModTool. Namespaces: <code><a class="el" href="namespace_c_o_r_e_1_1_mod_tool.html">CORE.ModTool</a></code> (runtime), <code><a class="el" href="namespace_c_o_r_e_1_1_mod_tool_1_1_shared.html">CORE.ModTool.Shared</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_mod_tool_1_1_editor_1_1_exporting.html">CORE.ModTool.Editor.Exporting</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_mod_tool_1_1_tool_1_1_mod.html">CORE.ModTool.Tool.Mod</a></code> (startup attributes).</p>
 <p>A mod is an Assembly Definition compiled to a DLL plus asset bundles, dropped into <code>&lt;GameRoot&gt;/Mods/&lt;ModName&gt;/</code>. The game side never references the mod; the mod references the game's public API.</p>
-<h1><a class="anchor" id="autotoc_md879"></a>
+<h1><a class="anchor" id="autotoc_md850"></a>
 Game-side runtime API</h1>
 <div class="fragment"><div class="line">ModManager.Mods;                                  <span class="comment">// Mod[]</span></div>
 <div class="line">ModManager.DefaultSearchDirectory;</div>
@@ -122,7 +122,7 @@ Game-side runtime API</h1>
 <div class="line">ModManager.OnModUnload  += mod =&gt; { };</div>
 <div class="line">ModManager.OnModsChange += () =&gt; { };</div>
 <div class="line">ModManager.OnRefreshComplete += () =&gt; { };</div>
-</div><!-- fragment --><p><code>Mod</code> (<code>Resource&lt;Mod&gt;</code>): <code>Info</code> (<code>ModInfo</code>), <code>ContentType</code>, <code>IsValid</code>, <code>IsEnabled</code>, <code>CanLoad</code>, <code>ConflictingMods</code> / <code>UpdateConflicts(...)</code> / <code>ConflictingModsLoaded()</code> / <code>ConflictingModsEnabled()</code>, <code>Scenes</code>, <code>Prefabs</code>, <code>Assets</code>, <code>Sprites</code>, <code>Texts</code>, <code>Audio</code>, <code>LocalizedTexts</code> (legacy), <code>GetAsset&lt;T&gt;(name)</code>, <code>GetAssets&lt;T&gt;()</code>, <code>GetAssetAsync&lt;T&gt;(name)</code>, <code>GetTextAsset(name)</code>, <code>GetAudioClip(name)</code>, <code>GetAudioClips()</code>, <code>GetNewComponent&lt;T&gt;(name)</code>, <code>GetAssetComponents&lt;T&gt;()</code>, <code>GetSceneComponents&lt;T&gt;()</code>, <code>GetAssetBundle(type, assetName)</code>.</p>
+</div><!-- fragment --><p><code>Mod</code> (<code>Resource&lt;Mod&gt;</code>): <code>Info</code> (<code>ModInfo</code>), <code>ContentType</code>, <code>IsValid</code>, <code>IsEnabled</code>, <code>CanLoad</code>, <code>ConflictingMods</code> / <code>UpdateConflicts(...)</code> / <code>ConflictingModsLoaded()</code> / <code>ConflictingModsEnabled()</code>, <code>Scenes</code>, <code>Prefabs</code>, <code>Assets</code>, <code>Sprites</code>, <code>Texts</code>, <code>Audio</code>, <code>GetAsset&lt;T&gt;(name)</code>, <code>GetAssets&lt;T&gt;()</code>, <code>GetAssetAsync&lt;T&gt;(name)</code>, <code>GetTextAsset(name)</code>, <code>GetAudioClip(name)</code>, <code>GetAudioClips()</code>, <code>GetNewComponent&lt;T&gt;(name)</code>, <code>GetAssetComponents&lt;T&gt;()</code>, <code>GetSceneComponents&lt;T&gt;()</code>, <code>GetAssetBundle(type, assetName)</code>.</p>
 <p><code>ModScene</code>: <code>Scene</code>, <code>SetActive()</code>, <code>GetComponentInScene&lt;T&gt;()</code>, <code>GetComponentsInScene&lt;T&gt;()</code>.</p>
 <p>Enabled/disabled state and "needs restart" bookkeeping live on <code>Model.User</code> (<code>Mods</code>, <code>RequiredEnabledAtStartMods</code>, <code>OnModEnableChanged</code>, <code>OnModRemoved</code>, <code>RemoveMods</code>, <code>AddModToReboot</code>, <code>IsModInRequiredToRebootList</code>). <code>GlobalConfig.Config.ResfreshModsCooldownTime</code> throttles rescans.</p>
 <p>Mods hook into the rest of <a class="el" href="namespace_c_o_r_e.html">CORE</a> through the same public seams the game uses: <code>ConfigSystem.InsertConfigs</code> (extra config files), localization tables (every <code>.csv</code> in a mod's bundle is registered by <code>ModLocalization</code> through <code>LocalizationManager.RegisterTable</code> with priority <code>RuntimeTablePriority + LoadOrder</code> and overrides the game's keys; unregistered on unload), the audio catalog (the clips of a mod's audio bundle are registered by name through <code>AudioCatalog.Register</code> with priority <code>AudioCatalog.RuntimePriority + LoadOrder</code>, so a mod clip named like a game clip replaces it; unregistered on unload), <code>AssetBundlesManager.OnTryLoadAsset</code>, and <code>GlobalVisual</code>'s <code>IModSupportVisual</code> surface:</p>
@@ -132,7 +132,7 @@ Game-side runtime API</h1>
 <div class="line">_globalVisual.UpdateModVisualsList();</div>
 <div class="line">_globalVisual.ModScreenContent;   <span class="comment">// parent transform for mod visuals</span></div>
 </div><!-- fragment --><p>Implement <code>IModSupportVisual</code> on one of your own screens to give mods a docking point; without one, mod visuals attach to <code>GlobalVisual</code>. <code>ConfigVisual&lt;T&gt;</code> exists so a mod can name a visual/resource in a config by the same rules the game uses.</p>
-<h1><a class="anchor" id="autotoc_md880"></a>
+<h1><a class="anchor" id="autotoc_md851"></a>
 Mod entry point (the modder's side)</h1>
 <div class="fragment"><div class="line"><span class="keyword">using </span><a class="code hl_namespace" href="namespace_c_o_r_e_1_1_mod_tool.html">CORE.ModTool</a>;</div>
 <div class="line"><span class="keyword">using </span><a class="code hl_namespace" href="namespace_c_o_r_e_1_1_mod_tool_1_1_tool_1_1_mod.html">CORE.ModTool.Tool.Mod</a>;</div>
@@ -163,7 +163,7 @@ Mod entry point (the modder's side)</h1>
 <div class="line">    }</div>
 <div class="line">}</div>
 <div class="ttc" id="aclass_c_o_r_e_1_1_mod_tool_1_1_mod_handler_html"><div class="ttname"><a href="class_c_o_r_e_1_1_mod_tool_1_1_mod_handler.html">CORE.ModTool.ModHandler</a></div><div class="ttdef"><b>Definition</b> ModHandler.cs:9</div></div>
-<div class="ttc" id="aclass_c_o_r_e_1_1_mod_tool_1_1_mod_html"><div class="ttname"><a href="class_c_o_r_e_1_1_mod_tool_1_1_mod.html">CORE.ModTool.Mod</a></div><div class="ttdef"><b>Definition</b> Mod.cs:23</div></div>
+<div class="ttc" id="aclass_c_o_r_e_1_1_mod_tool_1_1_mod_html"><div class="ttname"><a href="class_c_o_r_e_1_1_mod_tool_1_1_mod.html">CORE.ModTool.Mod</a></div><div class="ttdef"><b>Definition</b> Mod.cs:22</div></div>
 <div class="ttc" id="anamespace_c_o_r_e_1_1_mod_tool_1_1_tool_1_1_mod_html"><div class="ttname"><a href="namespace_c_o_r_e_1_1_mod_tool_1_1_tool_1_1_mod.html">CORE.ModTool.Tool.Mod</a></div><div class="ttdef"><b>Definition</b> StartupAttributes.cs:7</div></div>
 <div class="ttc" id="anamespace_c_o_r_e_1_1_mod_tool_html"><div class="ttname"><a href="namespace_c_o_r_e_1_1_mod_tool.html">CORE.ModTool</a></div><div class="ttdef"><b>Definition</b> Asset.cs:10</div></div>
 </div><!-- fragment --><p><code>ModHandler</code> is a MonoBehaviour with <code>Mod</code>, the usual Unity callbacks, <code>SetData(Mod)</code> and the static factory <code>Create&lt;T&gt;(mod)</code>. <code>[ModOnLoaded]</code> / <code>[ModOnUnloaded]</code> mark the static entry points; free everything in the unload path.</p>
@@ -174,8 +174,8 @@ Mod entry point (the modder's side)</h1>
 <div class="line">├── MyFirstMod.json         # manifest</div>
 <div class="line">└── MyFirstMod_AD.dll       # logic</div>
 </div><!-- fragment --><p>Manifest fields: <code>IsEnabled</code>, <code>Data { Names, Authors, Descriptions, Version, Platforms, Content, RequiredReboot, LoadOrder, OutputDirectory, Assets, ScriptsDirectory, Images, IconPath, UnityVersion }</code>. <code>Platforms</code> is <code>ModPlatform</code>, <code>Content</code> is the <code>ModContent</code> flags enum (<code>HazFlag</code>, <code>GetFilter</code> extensions).</p>
-<p>Mod texts are <code>LocaleText[] { Language, Value }</code>: <code>Data.GetName()</code>, <code>GetAuthor()</code>, <code>GetDescription()</code>, <code>Images[i].GetDescription()</code> pick the current language with fallbacks. The pre-1.2 <code>Name</code> / <code>Author</code> / <code>Description</code> (<code>LocaleItem&lt;string&gt;[]</code>) and <code>NameLocalized</code> &amp; co. are obsolete (removed in 1.4.0): old manifests and export settings are converted on load, and saving writes both formats so games on an older <a class="el" href="namespace_c_o_r_e.html">CORE</a> still read the mod. A mod localizes its own content with <code>.csv</code> tables and <code>&lt;Group&gt;/&lt;language&gt;/&lt;Key&gt;.*</code> asset folders in its bundle (same format as the game's).</p>
-<h1><a class="anchor" id="autotoc_md881"></a>
+<p>Mod texts are <code>LocaleText[] { Language, Value }</code>: <code>Data.GetName()</code>, <code>GetAuthor()</code>, <code>GetDescription()</code>, <code>Images[i].GetDescription()</code> pick the current language with fallbacks. Since v1.4 the pre-1.2 <code>Name</code> / <code>Author</code> / <code>Description</code> (<code>LocaleItem&lt;string&gt;[]</code>) are gone: a manifest written only in that format (a mod exported on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.1) loads without texts, and its <code>LocalizedText</code> assets are not read — re-export the mod. A mod localizes its own content with <code>.csv</code> tables and <code>&lt;Group&gt;/&lt;language&gt;/&lt;Key&gt;.*</code> asset folders in its bundle (same format as the game's).</p>
+<h1><a class="anchor" id="autotoc_md852"></a>
 Exporting the toolkit for modders (developer side)</h1>
 <ol type="1">
 <li><code>Tools/CORE/Game Window</code> → <b>Mod Tool → Create Exporter</b>.</li>
@@ -184,18 +184,18 @@ Exporting the toolkit for modders (developer side)</h1>
 </ol>
 <p><code>ModToolSettings</code> (singleton ScriptableObject) holds what is exported: <code>State</code> (<code>ModToolStates</code>, keep <code>Debug</code> while developing so the tool is not shipped with every build), <code>Version</code>, <code>SupportedPlatforms</code>, <code>SupportedContent</code>, <code>LogLevel</code>, <code>SharedDLLs</code> (from <code>Library/ScriptAssemblies/</code>), <code>SharedSettings</code>, <code>SharedAssets</code>, <code>SharedPackages</code>, <code>OutputDirectory</code>.</p>
 <p>Restrictions (<code><a class="el" href="class_c_o_r_e_1_1_mod_tool_1_1_shared_1_1_verification_1_1_restriction.html">CORE.ModTool.Shared.Verification.Restriction</a></code> + <code>CodeSettings</code>) are enforced at verify time: inheritance, member, type and namespace restrictions. Use them to keep mods away from unsafe APIs.</p>
-<h1><a class="anchor" id="autotoc_md882"></a>
+<h1><a class="anchor" id="autotoc_md853"></a>
 The modder's export window</h1>
-<p><code>Tools/ModTool/Export Mod</code>:</p>
+<p><code>Tools/ModTool/Export Mod</code> (an Editor Kit window, <code>ExporterEditorWindow</code>):</p>
 <ul>
 <li><b>Prepare</b> — generates <code><a class="el" href="_boot_8cs.html">Boot.cs</a></code> and <code>{ModName}_AD.asmdef</code> in the mod project.</li>
 <li><b>Verify</b> — checks restrictions; export is blocked on failure.</li>
 <li><b>Export Mod</b> — builds and writes to the output directory.</li>
-<li><b>Mod Preset</b> / <b>Save</b> / <b>Load</b> — several mods can live in one project.</li>
+<li><b>Preset</b> (+ / Delete) / <b>Save</b> / <b>Load</b> — several mods can live in one project.</li>
 </ul>
 <p>Mods cannot be tested inside the mod project — export first, then drop into the game's <code>Mods</code> folder. <code>ModManager</code> (the docs call it <code>ModsManager</code>) picks the folder up and lists it. <code>RequiredReboot</code> forces a restart when the mod is toggled.</p>
 <p>Requirements on the mod project: same Unity version, <code>com.unity.nuget.newtonsoft-json</code> installed, the two preset text files moved from <code>Assets/Resources</code> into <code>&lt;Project&gt;/Library/</code>.</p>
-<h1><a class="anchor" id="autotoc_md883"></a>
+<h1><a class="anchor" id="autotoc_md854"></a>
 What to do in this repo</h1>
 <p>Mods are a shipping-time concern; day to day the relevant part is <b>not breaking the seams</b>: keep the game's mod-facing API public and stable, keep <code>IModSupportVisual</code> roots intact, and prefer <code>EnumData&lt;T&gt;</code> / <code>ConfigVisual&lt;T&gt;</code> in configs so mods can address resources by string. </p>
 </div></div><!-- contents -->

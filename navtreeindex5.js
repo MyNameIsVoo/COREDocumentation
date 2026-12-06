@@ -1,12 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_badge.html#afdfa347ca793ed211c35842cf7272493":[19,0,0,1,0,1],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html":[18,0,0,1,1],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html":[19,0,0,1,1],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a01afdae655544b24e0e22b49c1b90aca":[18,0,0,1,1,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a01afdae655544b24e0e22b49c1b90aca":[19,0,0,1,1,4],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a1a37541dbbdb8d63fcb6cf187bdc6637":[18,0,0,1,1,8],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a1a37541dbbdb8d63fcb6cf187bdc6637":[19,0,0,1,1,8],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a290b1c58311118cde33935fde9c18f3e":[18,0,0,1,1,2],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a290b1c58311118cde33935fde9c18f3e":[19,0,0,1,1,2],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_button.html#a2fd5e709c53a2d28c6c2f2d5f746947e":[18,0,0,1,1,1],
@@ -249,5 +242,12 @@ var NAVTREEINDEX5 =
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_dialog.html#ac6c7183ab9e1394f35a26710364d7c8a":[19,0,0,1,10,0],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_dialog.html#acdc7e3fa89fc12715177f2c2eb5f6d14":[18,0,0,1,10,1],
 "class_c_o_r_e_1_1_editor_kit_1_1_kit_dialog.html#acdc7e3fa89fc12715177f2c2eb5f6d14":[19,0,0,1,10,1],
-"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html":[18,0,0,1,11]
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html":[18,0,0,1,11],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html":[19,0,0,1,11],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html#a338b004434c8cc65451ab122024f980e":[18,0,0,1,11,1],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html#a338b004434c8cc65451ab122024f980e":[19,0,0,1,11,1],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html#a51a9abddff32fdcd0f047067778e96fa":[18,0,0,1,11,0],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_empty_state.html#a51a9abddff32fdcd0f047067778e96fa":[19,0,0,1,11,0],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_gallery_window.html":[18,0,0,1,12],
+"class_c_o_r_e_1_1_editor_kit_1_1_kit_gallery_window.html":[19,0,0,1,12]
 };

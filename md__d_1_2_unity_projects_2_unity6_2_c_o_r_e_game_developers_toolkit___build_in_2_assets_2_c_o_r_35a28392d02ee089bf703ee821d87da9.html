@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,9 +106,9 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Code style for code built on CORE</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md835"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md806"></a></p>
 <p><b>Match the <a class="el" href="namespace_c_o_r_e.html">CORE</a> codebase.</b> Game code written on top of <a class="el" href="namespace_c_o_r_e.html">CORE</a> should be indistinguishable from the <a class="el" href="namespace_c_o_r_e.html">CORE</a> file next to it — <code>Assets/COREToolkit/Scripts/**</code> is ~1000 files of reference. Where a project's own <code>CLAUDE.md</code> or style guide says otherwise, the project wins; where everything is silent, follow this file.</p>
-<h1><a class="anchor" id="autotoc_md836"></a>
+<h1><a class="anchor" id="autotoc_md807"></a>
 What the CORE codebase actually does</h1>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span>MyGame.Combat</div>
 <div class="line">{</div>
@@ -201,7 +201,7 @@ What the CORE codebase actually does</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">File header   </td><td class="markdownTableBodyNone"><a class="el" href="namespace_c_o_r_e.html">CORE</a> files carry <code>// Copyright (c) Erochin Semyon. All rights reserved</code> + EULA line. That is the asset author's header — <b>do not copy it into game code</b>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md837"></a>
+<h1><a class="anchor" id="autotoc_md808"></a>
 General rules</h1>
 <p>These do not conflict with <a class="el" href="namespace_c_o_r_e.html">CORE</a> and should be followed:</p>
 <ul>
@@ -214,12 +214,12 @@ General rules</h1>
 <li>Attributes: one simple attribute inline, several attributes each on their own line, class-level attributes always on their own lines.</li>
 <li>Async methods that are not Unity callbacks get the <code>Async</code> suffix.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md838"></a>
+<h1><a class="anchor" id="autotoc_md809"></a>
 Class size</h1>
 <p>150 lines is a soft signal to re-check that the class has one job; <b>500 is a hard split</b>. <code>#region</code> is never the answer. Preference order is <em>extract a collaborator</em> → <em>split into <code>partial</code> files by concern</em> → never just shuffle members to get under the number.</p>
 <p><a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own precedent for the partial split is <code>GlobalVisual</code>: <code><a class="el" href="_global_visual_8cs.html">GlobalVisual.cs</a></code> (view registry + update loop) + <code><a class="el" href="_global_mod_visual_8cs.html">GlobalModVisual.cs</a></code> (<code>IModSupportVisual</code>), both <code>public partial class GlobalVisual</code>. Generated <code>ResourcesGenerated</code> / <code>ResourcesPlayerGenerated</code> are also partial, one part per <code>AssetData</code> entry.</p>
 <p>Note that <a class="el" href="namespace_c_o_r_e.html">CORE</a> itself breaks the 500-line rule in six files (<code><a class="el" href="_steam_inventory_manager_8cs.html">SteamInventoryManager.cs</a></code> 1250, <code><a class="el" href="_file_manager_8cs.html">FileManager.cs</a></code> 819, <code><a class="el" href="_custom_dropdown_8cs.html">CustomDropdown.cs</a></code> 761, <code><a class="el" href="_code_generator_helper_8cs.html">CodeGeneratorHelper.cs</a></code> 663, <code><a class="el" href="_helper_8cs.html">Helper.cs</a></code> 645, <code><a class="el" href="_math_helper_8cs.html">MathHelper.cs</a></code> 605). That is not a licence to follow suit — those are framework files you do not edit anyway.</p>
-<h2><a class="anchor" id="autotoc_md839"></a>
+<h2><a class="anchor" id="autotoc_md810"></a>
 Where the splits go in a VVM project</h2>
 <ul>
 <li><b>A fat <code>Visual</code> is a design error, not a size problem.</b> A <code>Visual</code> holds inspector references and creates its View. If it has grown, the logic belongs in the <code>View</code> — move it there before reaching for <code>partial</code>.</li>
@@ -229,11 +229,11 @@ Where the splits go in a VVM project</h2>
 <li><b>Per-frame work</b> moves to its own <code>IUpdateListiner</code> with its own <code>UpdateOrders</code> slot instead of growing one <code>Update()</code>.</li>
 <li><b>Editor-only code</b> goes into a <code>partial</code> part or a separate <code>*_Editor_AD</code> type, never behind <code>#if UNITY_EDITOR</code> sprawled through a long runtime class.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md840"></a>
+<h1><a class="anchor" id="autotoc_md811"></a>
 Names you must spell "wrong"</h1>
 <p><a class="el" href="namespace_c_o_r_e.html">CORE</a> ships several typos in public API. Copy them exactly — they are the real identifiers:</p>
 <p><code>IUpdateListiner</code>, <code>IFixedUpdateListiner</code>, <code>IInvokeKeysListiner</code>, <code>InvokeKeysListiner</code>, <code>CashedVisualValue&lt;T&gt;</code>, <code>Extentions</code>, <code>Fillters</code>, <code>ResfreshModsCooldownTime</code>, <code>DefaultAspectRation</code> / <code>AspectRation</code>, <code>RandomeMusic</code>, <code>SetActiveListiner</code>, <code>Complete_Cheat</code>, <code>HazFlag</code>, <code>Equalz</code>, <code>ConverterConfigList</code> (in <code><a class="el" href="_converter_list_config_reference_8cs.html">ConverterListConfigReference.cs</a></code>).</p>
-<h1><a class="anchor" id="autotoc_md841"></a>
+<h1><a class="anchor" id="autotoc_md812"></a>
 Performance rules that bite in CORE specifically</h1>
 <ul>
 <li>Do not call <code>GlobalVisual.GetVisual&lt;T&gt;()</code> per frame — it is a LINQ scan. Cache with <code>CashedVisualValue&lt;T&gt;</code> / <code>CachedValue&lt;T&gt;</code>.</li>

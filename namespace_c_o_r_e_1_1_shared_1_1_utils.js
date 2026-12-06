@@ -87,7 +87,9 @@ var namespace_c_o_r_e_1_1_shared_1_1_utils =
     [ "ItemSteamTag", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563a", [
       [ "None", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aa6adf97f83acf6453d4a6a4b1070f3754", null ],
       [ "Summer", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aa95884b5232ea01d055768613fc84f242", null ],
-      [ "Social", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aaf431e17ea0081a3c9e51fc240221ee21", null ]
+      [ "Social", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aaf431e17ea0081a3c9e51fc240221ee21", null ],
+      [ "Halloween", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aae1114432a2ac994a333544d5da17e1fb", null ],
+      [ "Winter", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a421c33ffd730fafea343793bc765563aab18e66b41efd9a3df1a7bc8758da1883", null ]
     ] ],
     [ "Priority", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a8a2dc021e3a05819ee48c32326ac52f2", [
       [ "Low", "namespace_c_o_r_e_1_1_shared_1_1_utils.html#a8a2dc021e3a05819ee48c32326ac52f2a28d0edd045e05cf5af64e35ae0c4c6ef", null ],

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,12 +106,12 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">SKILL</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2><a class="anchor" id="autotoc_md953"></a>
-autotoc_md953</h2>
+<div class="textblock"><h2><a class="anchor" id="autotoc_md924"></a>
+autotoc_md924</h2>
 <p>name: core-toolkit </p>
-<h2><a class="anchor" id="autotoc_md954"></a>
+<h2><a class="anchor" id="autotoc_md925"></a>
 description: Work with the C.O.R.E. Game Developer's Toolkit (CORE) Unity framework living in Assets/COREToolkit — VVM (Visual/View), Zenject DI wiring, Config System, Resource Manager + Code Generator, Save System and Model, Custom UI elements and state machines, Localization, Color Library, Input/Audio/Scene/Time systems, ModTool, Steam Inventory and the CORE Editor Kit (CORE.EditorKit — KitWindow, components, theme, glyphs, KitText, KitModule) for editor windows. Use whenever writing, reviewing or debugging C# that touches CORE.Shared.* types, when adding a screen, config, saved data, resource, localization key, mod, Steam item or editor window/tool, or when something in the project fails to initialize/load/generate.</h2>
-<h1><a class="anchor" id="autotoc_md955"></a>
+<h1><a class="anchor" id="autotoc_md926"></a>
 CORE Game Developer's Toolkit</h1>
 <p><a class="el" href="namespace_c_o_r_e.html">CORE</a> is a full game framework, not a utility library. It owns application boot, DI, the update loop, resource loading, configs, saves and UI. Code that ignores its conventions compiles and then silently does nothing (view never updates, config never loads, resource enum never exists).</p>
 <p><b>Where it lives:</b> <code>Assets/COREToolkit/</code></p><ul>
@@ -120,16 +120,16 @@ CORE Game Developer's Toolkit</h1>
 <li><code>EditorKit/</code> — the <a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit (<code>EditorKit_AD</code>, namespace <code><a class="el" href="namespace_c_o_r_e_1_1_editor_kit.html">CORE.EditorKit</a></code>): the UI Toolkit base of every editor window — theme, glyphs, components, texts, <code>KitModule</code>, <code>KitWindow</code>. Portable: references nothing of <a class="el" href="namespace_c_o_r_e.html">CORE</a></li>
 <li><code>Scripts/Shared/CodeGenerated/</code> — generated <code>*.cg.cs</code>, <b>never hand-edit</b></li>
 <li><code>Examples/Scripts/</code> — the canonical usage examples; read these before inventing a pattern</li>
-<li><code>ModTool/</code>, <code>ThirdParty/</code> (Zenject, UniTask, Steamworks.NET; GameToolkit-Localization is legacy, removed in 1.4.0)</li>
+<li><code>ModTool/</code>, <code>ThirdParty/</code> (Zenject, UniTask, Steamworks.NET)</li>
 <li><code>Resources/Configs/</code> — <code>.json</code> configs loaded at boot</li>
 </ul>
 <p>This skill ships inside the <a class="el" href="namespace_c_o_r_e.html">CORE</a> package (<code>Assets/COREToolkit/AI/Skills/</code>) and is installed into <code>.claude/skills/</code> by <em>Tools/CORE/Settings → AI → Install skills</em>. Do not edit the installed copy — <a class="el" href="namespace_c_o_r_e.html">CORE</a> overwrites it on update; put project-specific rules into the project's own <code>CLAUDE.md</code>.</p>
-<p>Covered version is <b>v1.3.93</b> (bundles read from <code>Assets/StreamingAssets/Bundles/&lt;Target&gt;</code>; has any number of <code>PlayerResourceSettings</code> assets merged together; palette-hash colors — <code>ColorLibrary.TryGetColor(hash)</code>, <code>_colorHash</code> on graphic components; <code>DynamicConfigSingle</code>, <code>SceneLoader.LoadDelay</code>, <code>ActivatePreloadedScene</code>, CSV-table localization with <code>LocKey</code> (since v1.2), <code>CachedValue</code>, <code>GlobalVisual.TryGetVisual</code>; the in-game console is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own (<code><a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code>, since v1.2); input is built on Unity Input System — <code>GameInputActions</code> + <code>IInputProvider</code>, see <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_8a0c7569137fbb54fb49924497d198f1.html">references/systems.md</a>).</p>
+<p>Covered version is <b>v1.4.8</b> (bundles read from <code>Assets/StreamingAssets/Bundles/&lt;Target&gt;</code>; has any number of <code>PlayerResourceSettings</code> assets merged together; palette-hash colors — <code>ColorLibrary.TryGetColor(hash)</code>, <code>_colorHash</code> on graphic components; <code>DynamicConfigSingle</code>, <code>SceneLoader.LoadDelay</code>, <code>ActivatePreloadedScene</code>, CSV-table localization with <code>LocKey</code> (since v1.2), <code>CachedValue</code>, <code>GlobalVisual.TryGetVisual</code>; the in-game console is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own (<code><a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code>, since v1.2); input is built on Unity Input System — <code>GameInputActions</code> + <code>IInputProvider</code>, see <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_8a0c7569137fbb54fb49924497d198f1.html">references/systems.md</a>).</p>
 <p>Every part of <a class="el" href="namespace_c_o_r_e.html">CORE</a> (Base, UI, Configs, Resources, Localization, Audio, Input, Console, Mods, Steam, Editor) has a <code>major.minor.patch</code> version of its own, shown as tiles in <em>Tools/CORE/Welcome</em>. <code><a class="el" href="_c_h_a_n_g_e_l_o_g_8md.html">Assets/COREToolkit/CHANGELOG.md</a></code> starts every bullet with its part (<code>- {audio} …</code>) and every version with what to do once after updating; a part's <b>major</b> means a migration or a broken API (run <em>Setup Wizard → Migrations</em>), <b>minor</b> a feature, <b>patch</b> fixes only.</p>
-<h2><a class="anchor" id="autotoc_md956"></a>
+<h2><a class="anchor" id="autotoc_md927"></a>
 Non-negotiable rules</h2>
 <ol type="1">
-<li><b>Do not modify <code>Assets/COREToolkit/Scripts/</code></b> unless the user explicitly asks to patch the framework. It is a purchased asset and gets overwritten on update. Game code goes in its own folder/asmdef that references <code>Game_Shared_AD</code>. The one known unavoidable exception is adding members to <code>SceneLoader.Scenes</code> — see <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_3279d05e36517e06dfa8e10d10b9161d.html">references/setup.md</a>.</li>
+<li><b>Do not modify <code>Assets/COREToolkit/Scripts/</code></b> unless the user explicitly asks to patch the framework. It is a purchased asset and gets overwritten on update. Game code goes in its own folder/asmdef that references <code>Game_Shared_AD</code>. There are two known exceptions: adding members to <code>SceneLoader.Scenes</code> — see <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_3279d05e36517e06dfa8e10d10b9161d.html">references/setup.md</a> — and <code><a class="el" href="_game_enums_8cs.html">Assets/COREToolkit/Scripts/Shared/Utils/GameEnums.cs</a></code>. That file holds the enums that carry a game's own data (<code>ItemSteamTag</code>, <code>ClientWarning</code>, the <code>Quality</code> price helpers, …), so a game edits it directly when it needs a new member: append at the end, never reorder or renumber (saves and Steam items use the values). A <a class="el" href="namespace_c_o_r_e.html">CORE</a> update overwrites the file, so keep every edit in a patch to re-apply.</li>
 <li><b>Never hand-edit <code>*.cg.cs</code>.</b> They are regenerated by <code>Tools/CORE/Game Window → Resources → Generate</code>. The same goes for <code><a class="el" href="_game_input_actions_8cs.html">Scripts/Shared/Inputs/GameInputActions.cs</a></code> — the Input System package generates it from <code>Resources/InputSystem_Actions.inputactions</code>.</li>
 <li><b>Custom assets go in <code>PlayerResources</code></b>, not in <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own <code>ResourceSettings</code> — that is what keeps <a class="el" href="namespace_c_o_r_e.html">CORE</a> updatable. (<code>Create/CORE/PlayerResources</code> in any <code>Resources/</code> folder; any name, one asset per game or package — <a class="el" href="namespace_c_o_r_e.html">CORE</a> loads and merges them all.)</li>
 <li><b>After adding any resource, color, localization key or input key, code generation must be re-run</b> before the corresponding enum member exists. If a generated enum member you need is missing, say so — do not invent the enum value.</li>
@@ -139,7 +139,7 @@ Non-negotiable rules</h2>
 <li><b>Instantiate through the DI container.</b> Every new object, element or prefab goes through <code>DiContainerRef.Container.*</code> — never <code>new</code> for a type with injected members, never <code>Object.Instantiate</code> / <code>GameObject.Instantiate</code> for a prefab. Raw instantiation skips injection and every <code>[Zenject.Inject]</code> field on the new object stays silently null. See the table in <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_624d268e7c1063d8a062519d78560807.html">references/vvm.md</a> → "Creating things through the container". Legitimate exceptions: pure data (configs, DTOs, structs, <code>ViewData</code>), copying a Unity asset (<code>Instantiate(material)</code>), and prefabs obtained from a generated <code>Load*</code> resource method — those already call <code>InstantiatePrefab</code> internally.</li>
 <li><b>Visual fields are non-null by contract.</b> A serialized reference on a <code>Visual</code> is wired in the prefab, so the <code>View</code> never null-checks it — no <code>if (Visual.X == null)</code>, no <code>Visual.X?.</code>, no <code>!= null</code> ternary. Mark the field <code>[CanBeNull]</code> (<code>JetBrains.Annotations</code>, bundled in <code>UnityEngine.CoreModule</code>) if and only if it is genuinely optional; that is what licenses a check. See <a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_624d268e7c1063d8a062519d78560807.html">references/vvm.md</a> → "Visual fields are a non-null contract".</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md957"></a>
+<h2><a class="anchor" id="autotoc_md928"></a>
 System map</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -173,7 +173,7 @@ System map</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Full public API surface (grep target, do not read whole)   </td><td class="markdownTableBodyNone"><a class="el" href="md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_developers_toolkit___build_in_2_assets_2_c_o_r_51bd04f0ac15e5c74e1af46fca6e3acd.html">references/api-surface.md</a>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md958"></a>
+<h2><a class="anchor" id="autotoc_md929"></a>
 Examples index (<code>Assets/COREToolkit/Examples/Scripts/</code>)</h2>
 <p>Open the example before writing a pattern from memory — it is the compiled, runtime-tested form.</p>
 <table class="markdownTable">
@@ -221,7 +221,7 @@ Examples index (<code>Assets/COREToolkit/Examples/Scripts/</code>)</h2>
 <p><code><a class="el" href="api-surface_8md.html">references/api-surface.md</a></code> is a generated dump of every public/protected signature in <code>Scripts/Shared</code>, grouped by file and namespace. Use it to find a member fast:</p>
 <div class="fragment"><div class="line">grep -n &quot;GrantItemsToPlayer\|SubscribeUpdate&quot; .claude/skills/core-toolkit/references/api-surface.md</div>
 </div><!-- fragment --><p>Then open the real source file to confirm the body before relying on behaviour.</p>
-<h2><a class="anchor" id="autotoc_md959"></a>
+<h2><a class="anchor" id="autotoc_md930"></a>
 Cheat sheet</h2>
 <div class="fragment"><div class="line"><span class="comment">// --- DI: resolve anything CORE-installed</span></div>
 <div class="line">[Zenject.Inject] <span class="keyword">private</span> InputSystem _inputSystem;        <span class="comment">// in MonoBehaviour / View / plain class</span></div>
@@ -263,7 +263,7 @@ Cheat sheet</h2>
 <div class="line"><span class="comment">// --- Logging: use DebugHelper, not UnityEngine.Debug</span></div>
 <div class="line">DebugHelper.Log($<span class="stringliteral">&quot;...&quot;</span>);  DebugHelper.LogError(...);</div>
 <div class="ttc" id="anamespace_c_o_r_e_1_1_shared_1_1_utils_html_a5c50a1447b8e30bd4ad3db5197c0305f"><div class="ttname"><a href="namespace_c_o_r_e_1_1_shared_1_1_utils.html#a5c50a1447b8e30bd4ad3db5197c0305f">CORE.Shared.Utils.UpdateOrders</a></div><div class="ttdeci">UpdateOrders</div><div class="ttdoc">Execution order priorities for update methods.</div><div class="ttdef"><b>Definition</b> GameEnums.cs:88</div></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md960"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md931"></a>
 Docs-vs-code drift (verified against local source)</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -293,17 +293,17 @@ Docs-vs-code drift (verified against local source)</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>InputSystem.StartRebinding(InputEnums, index, …)</code> rebinds any binding   </td><td class="markdownTableBodyNone">since v1.3 it refuses a binding outside the keyboard-and-mouse group (and composite headers) and returns null — check <code>IsBindingRebindable</code>; gamepad bindings are not rebound by the player    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">audio: <code>AudioSystem.PlayClip(group, AudioClipData)</code>, <code>AudioLibrary</code>, generated <code>AudioGroups</code> / <code>AudioClips</code> enums   </td><td class="markdownTableBodyNone">since v1.2 <code>IAudioService.Play(AudioKey)</code> with handles, buses and a swappable backend (<code>AudioProjectSettings.Backend</code>); the old API is obsolete and removed in 1.4.0 — see <a class="el" href="systems_8md.html">systems.md</a>    </td></tr>
+<td class="markdownTableBodyNone">audio: <code>AudioSystem.PlayClip(group, AudioClipData)</code>, <code>AudioLibrary</code>, generated <code>AudioGroups</code> / <code>AudioClips</code> enums   </td><td class="markdownTableBodyNone">since v1.2 <code>IAudioService.Play(AudioKey)</code> with handles, buses and a swappable backend (<code>AudioProjectSettings.Backend</code>); the old API and its migrator are gone since v1.4 — see <a class="el" href="systems_8md.html">systems.md</a>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">console: <code>[IngameDebugConsole.ConsoleMethod]</code>, <code>DebugLogManager</code>, <code>DebugLogConsole.AddCommand</code>, the IngameDebugConsole prefab   </td><td class="markdownTableBodyNone">since v1.2 <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own console: <code>[<a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command.html" title="One callable command: a method, or the getter or setter half of a property or field,...">CORE.Console.ConsoleCommand</a>]</code>, <code>ConsoleHub</code>; the old attribute is read until 1.4.0, the rest is gone — see <a class="el" href="console_8md.html">console.md</a>    </td></tr>
+<td class="markdownTableBodyNone">console: <code>[IngameDebugConsole.ConsoleMethod]</code>, <code>DebugLogManager</code>, <code>DebugLogConsole.AddCommand</code>, the IngameDebugConsole prefab   </td><td class="markdownTableBodyNone">since v1.2 <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own console: <code>[<a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command.html" title="One callable command: a method, or the getter or setter half of a property or field,...">CORE.Console.ConsoleCommand</a>]</code>, <code>ConsoleHub</code>; the old attribute is not read since v1.4 and the <code>Assets/Plugins/IngameDebugConsole</code> shim is gone — see <a class="el" href="console_8md.html">console.md</a>    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">add your project-wide system to <code>ProjectContext.prefab</code> / its <code>Installers</code>, or a copy of the prefab in your <code>Resources</code>   </td><td class="markdownTableBodyNone">since v1.2 a <code>Resources/PlayerProjectContext.prefab</code> of the game's own (<code>PlayerProjectContext</code>: Bindings, Installers), attached under <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s context at start; <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s prefab stays untouched and a second <code>ProjectContext</code> breaks Zenject — see <a class="el" href="setup_8md.html">setup.md</a>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">localization: <code>LocalizedText</code> assets, <code>LocalizeEnums</code>, <code>LocalizationManager.Localize</code>, <code>Localization.Instance.CurrentLanguage</code>   </td><td class="markdownTableBodyNone">since v1.2 CSV tables + <code>LocKey</code> / <code>LocKeys.&lt;Table&gt;.&lt;Key&gt;</code>, <code>LocalizationManager.Get</code> / <code>Format</code> / <code>SetLanguage</code>; the old API is obsolete and removed in 1.4.0 — see <a class="el" href="resources_8md.html">resources.md</a>    </td></tr>
+<td class="markdownTableBodyNone">localization: <code>LocalizedText</code> assets, <code>LocalizeEnums</code>, <code>LocalizationManager.Localize</code>, <code>Localization.Instance.CurrentLanguage</code>   </td><td class="markdownTableBodyNone">since v1.2 CSV tables + <code>LocKey</code> / <code>LocKeys.&lt;Table&gt;.&lt;Key&gt;</code>, <code>LocalizationManager.Get</code> / <code>Format</code> / <code>SetLanguage</code>; the old API and GameToolkit-Localization are gone since v1.4 — see <a class="el" href="resources_8md.html">resources.md</a>    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">saves: one file per slot, <code>SaveSystem.Load</code> waits and fires <code>OnLoadingComplete</code>, the user data in <code>{persistentDataPath}/Game/Settings</code>   </td><td class="markdownTableBodyNone">since v1.2 a slot is a main file plus named files (<code>ISaveGameFileComponent.SaveFile</code>, <code>SaveFiles</code>, <code>LoadFile</code>); <code>Load</code> calls <code>LoadData</code> by <code>LoadPriority</code>, then <code>ResolveReferences</code> / <code>OnAfterLoad</code>; entities save through <code>SaveGameCollection</code>; files are atomic, migrated (<code>SaveMigrations</code>, <code>DataVersion</code>) and typed by <code>SaveTypes</code>; <code>UserData</code> is <code>Saves/UserData.json</code> — see <a class="el" href="save_8md.html">save.md</a>   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md961"></a>
+<h2><a class="anchor" id="autotoc_md932"></a>
 Before you finish</h2>
 <ul>
 <li>No null-check on a <code>Visual</code> field that is not <code>[CanBeNull]</code> (rule 9).</li>

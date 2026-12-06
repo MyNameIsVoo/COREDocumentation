@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,7 +106,6 @@ $(function(){initNavTree('class_c_o_r_e_1_1_console_1_1_console_scanner.html',''
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
-<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="class_c_o_r_e_1_1_console_1_1_console_scanner-members.html">List of all members</a>  </div>
@@ -114,7 +113,7 @@ $(function(){initNavTree('class_c_o_r_e_1_1_console_1_1_console_scanner.html',''
 </div><!--header-->
 <div class="contents">
 
-<p>Reflection over assemblies and objects: finds the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command_attribute.html" title="Marks a static method, property or field as a console command. A property or field gives two commands...">ConsoleCommandAttribute</a> members, the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_parser_attribute.html" title="Marks an IConsoleParser&lt;T&gt; the console should pick up on load.">ConsoleParserAttribute</a> classes and the old <code>[IngameDebugConsole.ConsoleMethod]</code> methods. Pure reflection, so it may run on a worker thread; the result is committed to a registry on the main thread.  
+<p>Reflection over assemblies and objects: finds the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command_attribute.html" title="Marks a static method, property or field as a console command. A property or field gives two commands...">ConsoleCommandAttribute</a> members, the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_parser_attribute.html" title="Marks an IConsoleParser&lt;T&gt; the console should pick up on load.">ConsoleParserAttribute</a> classes. Pure reflection, so it may run on a worker thread; the result is committed to a registry on the main thread.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -125,7 +124,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:ae5d0aed024c5f3650943254665d75442" id="r_ae5d0aed024c5f3650943254665d75442"><td class="memItemLeft" align="right" valign="top">static List&lt; Assembly &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5d0aed024c5f3650943254665d75442">CandidateAssemblies</a> ()</td></tr>
-<tr class="memdesc:ae5d0aed024c5f3650943254665d75442"><td class="mdescLeft">&#160;</td><td class="mdescRight">The loaded assemblies that can contain commands: those referencing the API or the legacy console.  <br /></td></tr>
+<tr class="memdesc:ae5d0aed024c5f3650943254665d75442"><td class="mdescLeft">&#160;</td><td class="mdescRight">The loaded assemblies that can contain commands: the API and those referencing it.  <br /></td></tr>
 <tr class="separator:ae5d0aed024c5f3650943254665d75442"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a105c9115f9c615f6bd72f73a1e540a62" id="r_a105c9115f9c615f6bd72f73a1e540a62"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_scanner_1_1_result.html">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a105c9115f9c615f6bd72f73a1e540a62">Scan</a> (IEnumerable&lt; Assembly &gt; assemblies)</td></tr>
 <tr class="separator:a105c9115f9c615f6bd72f73a1e540a62"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -135,32 +134,22 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a159b45be293067db18656ed39d12e5a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The instance members of an object, bound to it.  <br /></td></tr>
 <tr class="separator:a159b45be293067db18656ed39d12e5a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
-Static Public Attributes</h2></td></tr>
-<tr class="memitem:a3d37985a6b498ceeee4d2d87435814d1" id="r_a3d37985a6b498ceeee4d2d87435814d1"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d37985a6b498ceeee4d2d87435814d1">LegacyAttribute</a> = &quot;IngameDebugConsole.ConsoleMethodAttribute&quot;</td></tr>
-<tr class="separator:a3d37985a6b498ceeee4d2d87435814d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:a41ddb1f4709681f56e79d19c2ecfd531" id="r_a41ddb1f4709681f56e79d19c2ecfd531"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41ddb1f4709681f56e79d19c2ecfd531">ScanType</a> (Type type, object target, BindingFlags flags, <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_scanner_1_1_result.html">Result</a> result)</td></tr>
 <tr class="separator:a41ddb1f4709681f56e79d19c2ecfd531"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad65949737fe0f54d5d24113f876265de" id="r_ad65949737fe0f54d5d24113f876265de"><td class="memItemLeft" align="right" valign="top">static IEnumerable&lt;(string name, string description, <a class="el" href="namespace_c_o_r_e_1_1_console.html#a6e32dfde965200c373f39057621d2c5b">ConsolePlatform</a> platforms, string[] parameterNames)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad65949737fe0f54d5d24113f876265de">Attributes</a> (MemberInfo member, string prefix, string memberName)</td></tr>
 <tr class="separator:ad65949737fe0f54d5d24113f876265de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad4bbe4d63c5285053c58f3967e2bf021" id="r_ad4bbe4d63c5285053c58f3967e2bf021"><td class="memItemLeft" align="right" valign="top">static IEnumerable&lt;(string name, string description, string[] parameterNames)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4bbe4d63c5285053c58f3967e2bf021">LegacyNames</a> (MethodInfo method)</td></tr>
-<tr class="memdesc:ad4bbe4d63c5285053c58f3967e2bf021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the old attribute by name so the console needs no reference to the legacy assembly.  <br /></td></tr>
-<tr class="separator:ad4bbe4d63c5285053c58f3967e2bf021"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
-<tr class="memitem:af18764b4bd1b79ee863b5d71a51e41ac" id="r_af18764b4bd1b79ee863b5d71a51e41ac"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af18764b4bd1b79ee863b5d71a51e41ac">LegacyAssembly</a> = &quot;IngameDebugConsole.Runtime&quot;</td></tr>
-<tr class="separator:af18764b4bd1b79ee863b5d71a51e41ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a483ea844d6f190fa9dbee420aefc1111" id="r_a483ea844d6f190fa9dbee420aefc1111"><td class="memItemLeft" align="right" valign="top">const BindingFlags&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a483ea844d6f190fa9dbee420aefc1111">Static</a> = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly</td></tr>
 <tr class="separator:a483ea844d6f190fa9dbee420aefc1111"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2bec434bac20c67712198dbfb60d8198" id="r_a2bec434bac20c67712198dbfb60d8198"><td class="memItemLeft" align="right" valign="top">const BindingFlags&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bec434bac20c67712198dbfb60d8198">Instance</a> = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly</td></tr>
 <tr class="separator:a2bec434bac20c67712198dbfb60d8198"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Reflection over assemblies and objects: finds the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command_attribute.html" title="Marks a static method, property or field as a console command. A property or field gives two commands...">ConsoleCommandAttribute</a> members, the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_parser_attribute.html" title="Marks an IConsoleParser&lt;T&gt; the console should pick up on load.">ConsoleParserAttribute</a> classes and the old <code>[IngameDebugConsole.ConsoleMethod]</code> methods. Pure reflection, so it may run on a worker thread; the result is committed to a registry on the main thread. </p>
+<div class="textblock"><p>Reflection over assemblies and objects: finds the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_command_attribute.html" title="Marks a static method, property or field as a console command. A property or field gives two commands...">ConsoleCommandAttribute</a> members, the <a class="el" href="class_c_o_r_e_1_1_console_1_1_console_parser_attribute.html" title="Marks an IConsoleParser&lt;T&gt; the console should pick up on load.">ConsoleParserAttribute</a> classes. Pure reflection, so it may run on a worker thread; the result is committed to a registry on the main thread. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ad65949737fe0f54d5d24113f876265de" name="ad65949737fe0f54d5d24113f876265de"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad65949737fe0f54d5d24113f876265de">&#9670;&#160;</a></span>Attributes()</h2>
@@ -219,34 +208,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The loaded assemblies that can contain commands: those referencing the API or the legacy console. </p>
-
-</div>
-</div>
-<a id="ad4bbe4d63c5285053c58f3967e2bf021" name="ad4bbe4d63c5285053c58f3967e2bf021"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4bbe4d63c5285053c58f3967e2bf021">&#9670;&#160;</a></span>LegacyNames()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static IEnumerable&lt;(string name, string description, string[] parameterNames)&gt; CORE.Console.ConsoleScanner.LegacyNames </td>
-          <td>(</td>
-          <td class="paramtype">MethodInfo</td>          <td class="paramname"><span class="paramname"><em>method</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Reads the old attribute by name so the console needs no reference to the legacy assembly. </p>
+<p>The loaded assemblies that can contain commands: the API and those referencing it. </p>
 
 </div>
 </div>
@@ -387,50 +349,6 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af18764b4bd1b79ee863b5d71a51e41ac" name="af18764b4bd1b79ee863b5d71a51e41ac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af18764b4bd1b79ee863b5d71a51e41ac">&#9670;&#160;</a></span>LegacyAssembly</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const string CORE.Console.ConsoleScanner.LegacyAssembly = &quot;IngameDebugConsole.Runtime&quot;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3d37985a6b498ceeee4d2d87435814d1" name="a3d37985a6b498ceeee4d2d87435814d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d37985a6b498ceeee4d2d87435814d1">&#9670;&#160;</a></span>LegacyAttribute</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const string CORE.Console.ConsoleScanner.LegacyAttribute = &quot;IngameDebugConsole.ConsoleMethodAttribute&quot;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

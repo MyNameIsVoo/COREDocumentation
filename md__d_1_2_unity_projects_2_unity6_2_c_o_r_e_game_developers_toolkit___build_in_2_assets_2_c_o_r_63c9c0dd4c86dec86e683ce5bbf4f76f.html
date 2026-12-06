@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,12 +106,119 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Список изменений</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md1001"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md992"></a></p>
 <p>Каждое изменение начинается с части <a class="el" href="namespace_c_o_r_e.html">CORE</a>, к которой оно относится, — здесь <code>{audio}</code>; в окне Welcome это точка цвета части. У каждой части своя версия: major — когда изменение ломает код или требует миграции, minor — для новой возможности, patch — для исправлений.</p>
-<h1><a class="anchor" id="autotoc_md1002"></a>
+<h1><a class="anchor" id="autotoc_md993"></a>
+1.4.8 — 2026-12-05</h1>
+<p><a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4 удаляет системы, устаревшие в 1.2, — шим IngameDebugConsole, GameToolkit-Localization и старый аудио-API — вместе с их миграторами: проект, который ещё на них, сначала мигрирует на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3.</p>
+<p><b>Перед обновлением на 1.4:</b></p>
+<ol type="1">
+<li>Закоммитьте проект или сделайте копию.</li>
+<li>С 1.1 сначала обновитесь до <b>1.3</b> — миграторы остались только там.</li>
+<li>На 1.3 откройте <em>Tools/CORE/Setup Wizard → Migrations</em> и пройдите все миграции (Localization, Audio, Console), пока страница не опустеет.</li>
+<li>Исправьте в своём коде все предупреждения об устаревшем API: <code>LocalizeEnums</code> → <code>LocKeys</code>, <code>AudioSystem</code> → <code>IAudioService</code> + <code>AudioKey</code>, <code>[ConsoleMethod]</code> → <code>[ConsoleCommand]</code>. На 1.4 эти вызовы не скомпилируются.</li>
+<li>Запишите, какие сервисы вы добавили в <code>ProjectContext.prefab</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a> и что правили в <code>global.json</code> / <code>settings.json</code> / <code>audio.json</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a>. Обновление их перезапишет. На 1.4 сервисы переносятся в <code>PlayerProjectContext</code>, правки — в файл-переопределение.</li>
+<li>Моды, экспортированные на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.1: переведите проект мода на 1.3, пройдите там миграции и экспортируйте мод заново.</li>
+</ol>
+<p>После обновления ещё раз откройте <em>Setup Wizard → Migrations</em>. Там будут перечислены остатки, а старые папки удаляются оттуда же.</p>
+<h2><a class="anchor" id="autotoc_md994"></a>
+Консоль</h2>
+<ul>
+<li>{console} Шим IngameDebugConsole удалён: <code>Assets/Plugins/IngameDebugConsole</code> больше нет в пакете, а <code>[IngameDebugConsole.ConsoleMethod]</code> больше не регистрирует команду (собранный мод, ссылающийся на <code>IngameDebugConsole.Runtime</code>, загружается, но его старые команды — нет). Вместе с ним ушли <code>LegacyConsole</code>, <code>ConsoleScanner.LegacyAttribute</code>, <code>ConsoleCommand.IsLegacy</code> и параметр <code>isLegacy</code> у <code>ConsoleCommand.FromMethod</code>, мигратор скриптов, бейдж <em>legacy</em> на странице консоли в Debugger и <code>IngameDebugConsole.Runtime.dll</code> в списке общих DLL модов. Обновление оставляет старую папку в проекте, поэтому проверка Setup Wizard <em>Console: IngameDebugConsole leftovers</em> (Migrations) перечисляет скрипты игры, ещё привязанные к старому пространству имён, — их надо переписать вручную, <code>[ConsoleMethod]</code> → <code>[ConsoleCommand]</code>, <code>using IngameDebugConsole</code> → <code>using <a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code>, — а когда их не остаётся, перемещает папку в корзину. Карточка «Удаляется в <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4» в окне Welcome больше не упоминает консоль.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md995"></a>
+Локализация</h2>
+<ul>
+<li>{localization} GameToolkit-Localization удалена: <code>ThirdParty/Localization</code> и <code>Resources/LocalizationSettings.asset</code> больше нет в пакете, сборки <a class="el" href="namespace_c_o_r_e.html">CORE</a> на неё больше не ссылаются, локализация читает только CSV-таблицы. Вместе с ней ушли <code>LegacyLocalization</code>, <code>LegacyLocalizationManifest</code>, <code>ILegacyLocalizationUpgrade</code>, API <code>LocalizedText</code> в <code>LocalizationManager</code> (<code>Localize</code>, <code>None</code>, <code>AddLocalizations</code>, <code>RemoveLocalizations</code>, <code>GetText</code>, <code>ToLegacyLanguage</code>), сгенерированный <code>LocalizeEnums</code> (<code><a class="el" href="_localized_enums_8cg_8cs.html">LocalizedEnums.cg.cs</a></code> поставляется пустым, генератор больше не пишет ни его, ни список <code>LegacyTexts</code>), <code>Localizator.GetControlInputSettingGroupLocalizeEnum</code>, <code>ControlInputSetting.Localize*Tag</code>, <code>GlobalConfig.HasLanguage(Language)</code>, компонент <code>LocalizationPrefs</code> в <code>ProjectContext.prefab</code> и мигратор. Обновление оставляет старую папку в проекте, поэтому проверка Setup Wizard <em>Localization: GameToolkit leftovers</em> (Migrations) перечисляет оставшиеся ассеты <code>LocalizedText</code> — <a class="el" href="namespace_c_o_r_e.html">CORE</a> их больше не читает: мигрируйте их сначала на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 или перенесите тексты в таблицы вручную, — а когда их не остаётся, перемещает папку и её ассет настроек в корзину. Карточка «Удаляется в <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4» в окне Welcome теперь упоминает только аудио.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md996"></a>
+UI</h2>
+<ul>
+<li>{ui} Удалены члены UI времён GameToolkit: поля, перегрузки и обновление в редакторе для <code>LocalizeEnums</code> / <code>LocalizedText</code> у <code>TextComponent</code>, <code>CustomSlider</code> и <code>DropdownOptionData</code>, <code>ConfirmationModalViewData.*LocalizeTag</code>, <code>InfoModalViewData.MessageLocalizeTag</code> / <code>LocalizedText</code>, конструктор с <code>LocalizeEnums</code> и <code>LocalizeText</code> у <code>CustomTableTextItemData</code> — используйте варианты с <code>LocKey</code>.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md997"></a>
+Ресурсы</h2>
+<ul>
+<li>{resources} Удалены <code>ResourceSettings.AssetData.Types.LocalizedText</code> и <code>Fillters.LocalizedText</code> (генератор больше не пишет загрузчики <code>LocalizedText</code>); запись этого типа, оставшаяся в настройках ресурсов проекта, игнорируется.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md998"></a>
+Моды</h2>
+<ul>
+<li>{mods} Моды больше не читают тексты времён GameToolkit: удалены <code>ModData.Name</code> / <code>Author</code> / <code>Description</code> (<code>LocaleItem&lt;string&gt;[]</code>), <code>NameLocalized</code> и подобные, <code>ImageData.Description</code> и <code>Mod.ModResourcesData.LocalizedTexts</code>, экспорт больше не пишет старый формат, ассеты <code>LocalizedText</code> мода не регистрируются — мод, экспортированный на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.1, загружается без текстов, пока его не мигрируют на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 и не экспортируют заново. <code>Gametoolkit.Localization.*.dll</code> убраны из общих DLL модов.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md999"></a>
+Аудио</h2>
+<ul>
+<li>{audio} Аудио-API до <code>IAudioService</code> удалён: <code>AudioSystem</code> и его подсистемы, <code>AudioLibrary</code> / <code>AudioClipData</code>, <code>LegacyAudio</code>, <code>ILegacyAudioUpgrade</code>, <code>BootBase._audioSystem</code>, поле и биндинг <code>ProjectInstaller.AudioSystem</code>, объект <code>AudioSystem</code> в <code>ProjectContext.prefab</code> (с четырьмя <code>AudioSource</code>), <code>AudioClipSettings.Group</code>, <code>AudioSelectionData.Groups</code> / <code>Clip</code> / <code>Version</code> и их обновление в режиме игры, а также мигратор вместе с кнопкой «Мигрировать старое аудио» и проблемой в Audio Editor. Проверка Setup Wizard <em>Audio: legacy leftovers</em> (Migrations, прежде <em>Audio: AudioKey</em>) перечисляет префабы и сцены, чей <code>AudioComponent</code> всё ещё называет звуки сгенерированными enum, — <a class="el" href="namespace_c_o_r_e.html">CORE</a> эти данные больше не читает, и они молчат: мигрируйте их сначала на <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 или задайте <code>Key</code> каждого состояния вручную. Enum, которые генерирует запись <code>Audio</code> в настройках ресурсов, остаются: это общие загрузчики ресурсов.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1000"></a>
+Редактор</h2>
+<ul>
+<li>{editor} Удалён устаревший пустой <code>CORE.SharedEditor.Utils.DefineSymbols</code>. Карточка окна Welcome теперь «Удалено в <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4»: она видна, пока миграция Setup Wizard находит остатки, и называет GameToolkit-Localization, шим IngameDebugConsole и старый аудио-API с тем, что заменяет каждый. Manual: <em>Обновление с 1.1</em> описывает путь через <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3, где остались миграторы.</li>
+<li>{editor} Список возможностей части Audio в окне Welcome больше не называет миграцию с <code>AudioSystem</code>; в скилле среди членов <code>Mod</code> больше нет удалённого <code>LocalizedTexts</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md1001"></a>
+1.3.105 — 2026-12-05</h1>
+<p>Исправление 1.3.95: окна редактора доведены по итогам ревью (консоль, Localization Editor, Audio Editor, Config Editor, Mod Exporter), а <code><a class="el" href="_game_enums_8cs.html">GameEnums.cs</a></code> стал единственным файлом фреймворка, который правит игра.</p>
+<h2><a class="anchor" id="autotoc_md1002"></a>
+Основа</h2>
+<ul>
+<li>{core} <code><a class="el" href="_game_enums_8cs.html">Scripts/Shared/Utils/GameEnums.cs</a></code> — единственный файл фреймворка, который игра правит напрямую: в нём enum'ы самой игры (<code>ItemSteamTag</code>, <code>ClientWarning</code>, ценовые хелперы <code>Quality</code>). Члены добавляются только в конец, без перестановки и перенумерации (значения лежат в сейвах и Steam-предметах), правки хранятся патчем, чтобы применить их заново после обновления. Это сказано в поставляемом скилле (правило 1) и в <em>Tools/CORE/Settings → About</em> рядом с папкой пакета.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1003"></a>
+Steam</h2>
+<ul>
+<li>{steam} <code>ItemSteamTag</code>: <code>Halloween</code> и <code>Winter</code> добавлены после <code>Social</code> (значения 3 и 4 — те же, что у игр, добавивших их сами, поэтому их сейвы и Steam-предметы сохраняют теги).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1004"></a>
+UI</h2>
+<ul>
+<li>{ui} В инспекторе <code>TextComponent</code> есть <em>Maskable</em> — собственная галочка TMP-текста, пишется в связанный <code>TextMeshProUGUI</code> (и при мультивыборе), чтобы не теряться внизу Extra Settings TMP.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1005"></a>
+Локализация</h2>
+<ul>
+<li>{localization} Группы таблиц в Localization Editor: таблицу кладут в группу (новую или существующую) или убирают из неё с её тулбара; в сайдбаре таблицы вне групп идут как раньше, затем по заголовку на группу; таблицы обзора упорядочены по группам. Только редактор — хранится по GUID таблицы в <code>ProjectSettings/COREEditorSettings.asset</code>, поэтому файл, его путь, ключи и игра не меняются, а все существующие таблицы просто остаются вне групп.</li>
+<li>{localization} Localization Editor: <em>Сохранить</em> — кнопка с подписью, которая становится основной, пока есть несохранённое, — уже во время набора текста, — и перед сохранением коммитит редактируемое поле.</li>
+<li>{localization} Localization Editor: поиск в тулбарах таблицы и ассетов получил нормальную ширину вместо сжатия до иконки (фильтр рядом больше не растягивается), а карточка <em>Problems</em> без проблем — одна строка по центру.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1006"></a>
+Аудио</h2>
+<ul>
+<li>{audio} Audio Editor: <em>Сохранить</em> с подписью и становится основной, пока есть несохранённое; строка <em>File</em> звука показывает имя файла, обрезанное многоточием в узкой панели, путь — в подсказке, клик показывает файл в окне Project; поиск в тулбаре держит ширину.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1007"></a>
+Конфиги</h2>
+<ul>
+<li>{configs} Config Editor: <em>Diff</em> выключается сам, когда нет несохранённого, — при открытии окна, после сохранения или отката, — а его кнопка ждёт первого изменения, так что панель сохранённой версии не открывается и кнопка не горит без изменений; панель строится только для записи, у которой действительно есть несохранённые изменения, и её колонка скрыта и при открытии окна (split ничего не сворачивает, пока не настроится, поэтому оставалось пустое поле): скрывается собственным display и сверяется после каждой разметки.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1008"></a>
+Консоль</h2>
+<ul>
+<li>{console} Подсказки над полем ввода: описание команды рисуется справа от имени или сигнатуры, никогда поверх; если не влезает — обрезается многоточием в конце (в узкой консоли обрезалось начало), а без места не рисуется вовсе.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1009"></a>
+Моды</h2>
+<ul>
+<li>{mods} <em>Tools/ModTool/Export Mod</em> построено на <a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit: настройки экспорта (их инспектор как прежде) и карточка управления — выбор пресета с добавлением и удалением (теперь с подтверждением), Save / Load, Prepare / Verify и Export Mod как основное действие; при компиляции, Play mode и экспорте окно заблокировано с предупреждением. Тот же класс, пункт меню и поведение; <code>ModTool_Editor_AD</code> ссылается на <code>EditorKit_AD</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md1010"></a>
+1.3.95 — 2026-12-02</h1>
+<p>Исправление 1.3.93: Setup Wizard открывался дважды рядом с другим пакетом на ките, а сборка писала две ошибки сериализации из-за ассетов экспортёра модов.</p>
+<h2><a class="anchor" id="autotoc_md1011"></a>
+Редактор</h2>
+<ul>
+<li>{editor} Setup Wizard: при <a class="el" href="namespace_c_o_r_e.html">CORE</a> и другом пакете на ките (Inventory) на старте открывается только один визард — <code>KitSetupWizardWindow.OpenOnStartup&lt;T&gt;(isHost)</code> пропускает один за сессию редактора, визард <a class="el" href="namespace_c_o_r_e.html">CORE</a> (в нём проверки всех пакетов) заменяет собственный визард пакета; галочка <em>Открывать при запуске, если есть ошибки</em> переехала в правую часть статус-бара (<code>BuildStatusBar</code>).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md1012"></a>
+Моды</h2>
+<ul>
+<li>{mods} Ассеты экспортёра <code>ExportSettings</code> и <code>ModExporter</code> перенесены из <code>Resources/ModTool</code> в <code>ModTool/Editor/Resources/ModTool</code>: их классы только редакторные, поэтому сборка несла два объекта без класса и при запуске писала две ошибки сериализации. Копия, оставшаяся после обновления в runtime Resources, переносится сама при старте редактора (<code>SingletonScriptableObjectAttribute.EditorFolder</code>, <code>SingletonScriptableObject&lt;T&gt;.RelocateEditorAsset</code>).</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md1013"></a>
 1.3.93 — 2026-11-02</h1>
 <p>В 1.3 появляется полная поддержка геймпада, по этапам: режимы ввода и определение устройства, навигация по UI слоями, группами и элементами, подсказки и иконки кнопок, виртуальный курсор, вибрация, читаемость на Steam Deck и локальный мультиплеер — поверх существующего <code>InputSystem</code>, API которого сохраняется. Этот раздел растёт с каждым этапом.</p>
-<h2><a class="anchor" id="autotoc_md1003"></a>
+<h2><a class="anchor" id="autotoc_md1014"></a>
 Ввод</h2>
 <ul>
 <li>{input} <code>InputGamepadSettings</code> — настройки поддержки геймпада: режимы и определение устройства, навигация, виртуальный курсор, вибрация, Steam Deck, иконки кнопок. Значения <a class="el" href="namespace_c_o_r_e.html">CORE</a> по умолчанию — <code>Resources/CoreInputDefaults</code>; собственный ассет игры <code>Resources/CoreInputSettings</code>, созданный в <em>Tools/CORE/Settings → Input</em>, имеет приоритет. Пустые ссылки на actions берут карты <code>UI</code> и <code>VirtualCursor</code> ассета <a class="el" href="namespace_c_o_r_e.html">CORE</a> по имени.</li>
@@ -182,7 +289,7 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
 <li>{input} <code>UIInputDropdownNavigation</code> ставит канвасы подсказки каждого элемента (рамку выделения) на один порядок выше канваса списка, на его слое сортировки — рамка оставалась с порядком префаба (100) и рисовалась под списком (30000).</li>
 <li>{input} Исправлено: иконки в строке подсказок налезали друг на друга («Select» поверх «Back» в окне Widgets страницы Gamepad). Layout group, который не управляет шириной детей, расставляет их по текущему размеру — раньше, чем ContentSizeFitter иконки подстроится под новую подпись; теперь <code>UIInputIcon</code> сразу пересчитывает свой размер при смене иконки или подписи и перестраивает родителя. Строки подсказок на странице Gamepad примера управляют шириной детей.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1004"></a>
+<h2><a class="anchor" id="autotoc_md1015"></a>
 UI</h2>
 <ul>
 <li>{ui} Исправлено: <code>CustomButton.EventClick</code> срабатывал только от мыши — Submit (Enter на выбранной кнопке, A геймпада, шорткат <code>UIInputButton</code>) поднимал лишь <code>onClick</code>. Теперь срабатывает и <code>EventClick</code>.</li>
@@ -192,18 +299,18 @@ UI</h2>
 <li>{ui} <code>TabsItemData.Name</code> сериализуется во всех сборках — плеер больше не предупреждает о другом layout сериализации при загрузке вкладок.</li>
 <li>{ui} Исправлено: в <code>ColorLibraryData</code> были цвета с одинаковым хэшем в разных палитрах (палитры добавлялись дублированием элемента списка), и цвет по хэшу мог найтись чужой — в библиотеке <a class="el" href="namespace_c_o_r_e.html">CORE</a> хэши уникальны, а <code>ColorLibraryData.ValidatePalettes</code> (теперь возвращает, изменил ли что-то) делает хэши палитр и цветов уникальными по всей библиотеке, оставляя хэш первому владельцу, и помечает ассет изменённым; <code>ColorLibrary</code> предупреждает о цвете, чей хэш уже занят.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1005"></a>
+<h2><a class="anchor" id="autotoc_md1016"></a>
 База</h2>
 <ul>
 <li>{core} <code>GlobalUpdater.SubscribeLateUpdate</code> / <code>UnsubscribeLateUpdate</code> и <code>ILateUpdateListiner</code>: <code>LateUpdate</code> с теми же порядками и правилом паузы, что у <code>Update</code>.</li>
 <li>{core} При выходе бандлы выгружаются без уничтожения загруженных ассетов — сцена разрушается после <code>OnApplicationQuit</code>, и её UI терял материалы и шрифты (TMP бросал исключение в <code>OnDisable</code> при каждом выходе из билда); <code>SaveSystem.DebugLoadByPress</code> сериализуется во всех сборках, и плеер больше не предупреждает о другом layout сериализации.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1006"></a>
+<h2><a class="anchor" id="autotoc_md1017"></a>
 Configs</h2>
 <ul>
 <li>{configs} Config Editor: переопределения конфигов <a class="el" href="namespace_c_o_r_e.html">CORE</a>. Обновление пакета заменяет <code>global.json</code>, <code>settings.json</code> и <code>audio.json</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a>, поэтому значения игры место во фрагменте самой игры (<code>global.game.json</code> в её <code>Resources/Configs</code>). Кнопка <em>Файл переопределения</em> рядом с <em>New values go to</em> создаёт его по выбранному пути и направляет новые значения в него; при сохранении правок файла <a class="el" href="namespace_c_o_r_e.html">CORE</a> редактор предлагает перенести их в переопределение (уже существующий фрагмент игры или новый файл по выбранному пути) — итоговый конфиг тот же, файл <a class="el" href="namespace_c_o_r_e.html">CORE</a> остаётся как в пакете; <em>Записать в файл <a class="el" href="namespace_c_o_r_e.html">CORE</a></em> сохраняет прежнее поведение. <code>ConfigOverride</code> (<code>Diff</code>, <code>Apply</code>, <code>Check</code>), <code>ConfigWorkspace.GetOrCreateOverride</code> / <code>MoveIntoOverride</code>, <code>ConfigPackage.IsCore</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1007"></a>
+<h2><a class="anchor" id="autotoc_md1018"></a>
 Редактор</h2>
 <ul>
 <li>{editor} <em>Input Editor → Иконки</em>: иконки контролов — теперь и для контролов геймпада, с семейством каждой иконки.</li>
@@ -224,10 +331,10 @@ Configs</h2>
 <li>{editor} Мануал: новая глава <b>Обновление с 1.1</b> — весь переход с 1.1.0 из Asset Store на 1.3 за один проход: что сохранить перед импортом (сгенерированные enum, контекст проекта <a class="el" href="namespace_c_o_r_e.html">CORE</a>, конфиги и умолчания аудио, которые обновление перезаписывает), импорт, возврат файлов, исправления Setup Wizard и три миграции по порядку, <em>Generate</em> и пересборка бандлов, устаревшие вызовы, необязательный геймпад и моды.</li>
 <li>{editor} Мануал: жирный или курсив вокруг кода (<b><code>Type</code></b>) показывал звёздочки; теперь разметка парится через код, а код внутри подписи ссылки не ломает ссылку.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md1008"></a>
+<h1><a class="anchor" id="autotoc_md1019"></a>
 1.2.119 — 2026-10-22</h1>
 <p>Бандлы собираются там, откуда их читает игра. После обновления один раз пересоберите бандлы. Локализация переходит с GameToolkit-Localization на CSV-таблицы: после обновления один раз запустите <em>Tools/CORE/Setup Wizard → Migrations → Localization</em> — старый API продолжает работать, помечен устаревшим и удаляется в 1.4.0. Аудио переходит на <code>IAudioService</code> и <code>AudioKey</code>: так же один раз запустите <em>Tools/CORE/Setup Wizard → Migrations → Audio</em> — <code>AudioSystem</code> продолжает работать, устарел до 1.4.0. Внутриигровая консоль теперь собственная в <a class="el" href="namespace_c_o_r_e.html">CORE</a>: команды <code>[ConsoleMethod]</code> по-прежнему выполняются, устарели до 1.4.0 — один раз запустите <em>Tools/CORE/Setup Wizard → Migrations → Console</em>. Обновление перезаписывает сгенерированные файлы в <code>Scripts/Shared/CodeGenerated</code> файлами <a class="el" href="namespace_c_o_r_e.html">CORE</a>: игра, в префабах которой лежат номера её собственных устаревших enum, восстанавливает свои <code><a class="el" href="_localized_enums_8cg_8cs.html">LocalizedEnums.cg.cs</a></code> и <code><a class="el" href="_resources_audio_audio_clip_8cg_8cs.html">ResourcesAudioAudioClip.cg.cs</a></code> из состояния до обновления, затем запускает миграции, затем <em>Generate</em>. Начиная с <b>1.4.0</b> <a class="el" href="namespace_c_o_r_e.html">CORE</a> разрабатывается на <b>Unity 6</b>; с этого релиза работа на Unity 2022.3 и старше больше не гарантируется.</p>
-<h2><a class="anchor" id="autotoc_md1009"></a>
+<h2><a class="anchor" id="autotoc_md1020"></a>
 Локализация</h2>
 <ul>
 <li>{localization} Локализация теперь собственная в <a class="el" href="namespace_c_o_r_e.html">CORE</a>: CSV-таблицы (<code>Key, Comment, en, ru, …</code>) в папках записи ресурсов <code>Localize</code>, один столбец на язык, RFC 4180 с разделителем <code>,</code> <code>;</code> или табуляцией, UTF-8 — экспорт из Excel и Google Sheets работает как есть. Текст откатывается к родительскому языку (<code>pt-BR</code> → <code>pt</code>), затем к запасному языку нового <code>Resources/LanguageSettings</code>; отсутствующий ключ логируется один раз и показывается как <code>#Key#</code>. Тексты самого <a class="el" href="namespace_c_o_r_e.html">CORE</a> лежат в <code>Bundles/Localization/Core.csv</code> и <code>Examples/Bundles/Localization/Examples.csv</code>.</li>
@@ -248,7 +355,7 @@ Configs</h2>
 <li>{localization} Переименование ключа в Localization Editor переписывает только поля <code>LocKey</code> — обход <code>SerializedObject</code> префабов, сцен и ассетов; <code>AudioKey</code> или <code>LocAssetKey</code> с тем же id больше не затрагиваются, а унаследованные значения экземпляров префабов оставляются их префабу. Кодогенерация экранирует ключевые слова C# (<code>_default</code>, <code>_class</code>) и имена, которые перекрыли бы <code>LocKey</code> / <code>LocAssetKey</code> или объемлющий класс; два ключа, дающие один идентификатор, попадают в отчёт с обоими именами, а не молча теряют второй. Заглушки <code>LocalizedText</code> устаревшего <code>LocalizationManager.Localize</code> пополняются на месте при изменении таблиц (то, что держит вызывающий код 1.1, остаётся валидным) и уничтожаются при сбросе статиков, а не утекают.</li>
 <li>{mods} <code>.csv</code> мода регистрируется как таблица локализации, только если в нём есть столбец <code>Key</code> и языковой столбец ( код из каталога, язык загруженных таблиц или код формы BCP 47); таблицы данных пропускаются с предупреждением, а их столбцы не становятся языками (<code>LocalizationCsv.IsTableHeader</code>).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1010"></a>
+<h2><a class="anchor" id="autotoc_md1021"></a>
 Config Editor</h2>
 <ul>
 <li>{configs} Новый <b>Config Editor</b> (<code>Tools/CORE/Config Editor</code>, <code>CORE.Editor.Configs</code>): каждый json-конфиг проекта — <a class="el" href="namespace_c_o_r_e.html">CORE</a>, каждого построенного на нём пакета, игры — как записи с полями, слитые из всех своих файлов и записываемые обратно в тот файл, которому принадлежит каждое значение. По одной группе в боковой панели на пакет (<code>KitModule</code>), собственная группа игры последней; пакет открывает свою группу через <code>CoreConfigEditorWindow.OpenModule(id)</code>, запись — через <code>Open(type, id)</code>. Сравнение с файлами на диске, отмена, переименование с переписыванием всех ссылок, проверка проблем после каждого изменения, несохранённые изменения сохраняются при перезагрузке скриптов. Пакеты расширяют его через <code>ConfigEditorExtension</code> (проверки, панели записей, шаблоны, мастер создания, полиморфный json, глифы, иконки), <code>ConfigChoiceSource</code> и <code>ConfigIdChoiceSource</code>. Построен из редактора плагина inventory, который переходит на него.</li>
@@ -259,7 +366,7 @@ Config Editor</h2>
 <li>{core} Два файла конфигов с одним именем в разных папках <code>Resources/Configs</code> (<code>audio.json</code> игры рядом с <code>audio.json</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a> — имя, зарезервированное с 1.2, как <code>global</code> и <code>settings</code>) больше не бросают исключение при запуске: первый загружается, второй попадает в отчёт с обоими путями (<code>ConfigFileNames.ReportDuplicate</code>) и пропускается.</li>
 <li>{configs} <code>ConfigList&lt;T&gt;.Insert</code> и <code>ConfigSingle&lt;T&gt;.Insert</code> принимают json-конвертеры конфига (<code>IList&lt;JsonConverter&gt; converters</code>, может быть null): игра читает свои типы из json без собственного resolver'а ссылок. Перегрузки без них остаются.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1011"></a>
+<h2><a class="anchor" id="autotoc_md1022"></a>
 Настройки</h2>
 <ul>
 <li>{editor} Установка навыков Claude Code переехала из меню (<em>Tools/CORE/AI/Install Claude Code Skills</em>, удалён) на новую страницу <b>AI</b> в Settings: состояние каждого поставляемого навыка (установлен, устарел, не установлен), <em>Install</em> / <em>Update</em> и Editor Kit Gallery.</li>
@@ -267,12 +374,12 @@ Config Editor</h2>
 <li>{core} <code>ControlSettingsData</code> стал <code>partial</code> с теми же <code>OnValidated</code>, <code>OnApplying</code>, <code>OnSetData</code> и <code>OnCheckIdentity</code>, а у <code>Settings</code> появился <code>static partial void OnReading(ref SettingsData settings)</code>: вызывается до чтения <code>Settings.json</code> и берёт настройки игрока из другого места — файла старой версии игры; с <code>SettingsData.RequiredReWrite</code> они сразу записываются в <code>Settings.json</code>.</li>
 <li>{core} Исправлено: <code>Settings.DefaultSettings</code> читал только базовый <code>settings.json</code>, без фрагментов <code>settings.&lt;part&gt;.json</code>, поэтому новый игрок и Reset на любой странице настроек получали образцы управления <a class="el" href="namespace_c_o_r_e.html">CORE</a> и C#-значения по умолчанию полей <code>Game</code> игры вместо значений игры. Теперь это <code>SettingsData.FromConfig(SettingsConfig.Config)</code> — объединённый конфиг с фрагментами — те же значения, по которым <code>Validate</code> мигрирует старый <code>Settings.json</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1012"></a>
+<h2><a class="anchor" id="autotoc_md1023"></a>
 Project context</h2>
 <ul>
 <li>{core} Сервисы игры на всё время работы переезжают из <code>ProjectContext.prefab</code> <a class="el" href="namespace_c_o_r_e.html">CORE</a>, который перезаписывает обновление, в собственный префаб игры: <code>Resources/PlayerProjectContext.prefab</code> с компонентом <code>PlayerProjectContext</code> на корне (<em>Assets/Create/CORE/Player Project Context</em>). <a class="el" href="namespace_c_o_r_e.html">CORE</a> создаёт его внутри своего контекста до сборки контейнера — его объекты получают инжект и <code>Awake</code> после него — и устанавливает после <code>ProjectInstaller</code>: компоненты из <b>Bindings</b> биндятся на свой тип и интерфейсы, <b>Installers</b> префаба и ассеты-инсталлеры выполняются после инсталлеров <a class="el" href="namespace_c_o_r_e.html">CORE</a>. Новая необязательная проверка Setup Wizard <b>ProjectContext</b>: предупреждает, пока в префабе <a class="el" href="namespace_c_o_r_e.html">CORE</a> есть скрипты игры (и создаёт <code>PlayerProjectContext</code>), проваливается на втором префабе <code>Resources/ProjectContext</code>, с которым Zenject не запускается.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1013"></a>
+<h2><a class="anchor" id="autotoc_md1024"></a>
 Asset bundles</h2>
 <ul>
 <li>{resources} Игра читает бандлы только из <code>Assets/StreamingAssets/Bundles/&lt;Target&gt;</code> (<code>Bundles/StandaloneWindows</code> на Windows). Путь определён в одном месте, <code>AssetBundlesManager.GetBundlesFolder(platform)</code>, им пользуются игра и сборка; добавлен <code>AssetBundlesManager.CurrentPlatform</code>.</li>
@@ -283,14 +390,14 @@ Asset bundles</h2>
 <li>{resources} Когда папки с бандлами нет или бандлы не поддерживаются на платформе (всё, кроме Windows), игра логирует одну понятную ошибку с ожидаемой папкой вместо провала загрузки на каждый бандл.</li>
 <li>{resources} Исправлено: закрытие диалога выбора папки <b>Browse</b> в сборке больше не логирует <em>EndLayoutGroup: BeginLayoutGroup must be called first</em>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1014"></a>
+<h2><a class="anchor" id="autotoc_md1025"></a>
 Render pipeline</h2>
 <ul>
 <li>{core} <a class="el" href="namespace_c_o_r_e.html">CORE</a> импортируется в проект на URP без ошибок компиляции. <code>Game_Shared_AD.asmdef</code> ссылается на <code>Unity.RenderPipelines.Universal.Runtime</code> и <code>Unity.RenderPipelines.Core.Runtime</code> (без URP Unity их игнорирует) и определяет <code>ENABLED_URP</code> / <code>ENABLED_HDRP</code> как version defines — ровно пока пакет установлен.</li>
 <li>{core} <code>DefineSymbols</code> (<code>CORE.SharedEditor.Utils</code>), который писал эти дефайны в Player Settings только выбранной целевой платформы, — пустой устаревший класс до 1.4.0: он поставляется пустым, чтобы обновление перезаписало копию 1.1.0, которая продолжала бы писать дефайны. Один раз на проект старые дефайны удаляются из Player Settings каждой целевой платформы; собственному коду, который на них опирался, нужен свой version define.</li>
 <li>{core} Новая проверка Setup Wizard <b>Render pipeline</b>: падает, когда URP/HDRP установлен, а <code>Game_Shared_AD.asmdef</code> под него не настроен, или когда Player Settings всё ещё определяют <code>ENABLED_URP</code> / <code>ENABLED_HDRP</code> без пакета; <b>Fix</b> настраивает asmdef, удаляет дефайны и перекомпилирует. Проверка живёт в собственной редакторской сборке, поэтому пока редактор загружен, ошибка компиляции пайплайна в <code>Game_Shared_AD</code> тоже предлагает исправление в диалоге.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1015"></a>
+<h2><a class="anchor" id="autotoc_md1026"></a>
 Аудио</h2>
 <ul>
 <li>{audio} Ползунки громкости следуют перцептивной кривой: <code>AudioSettingsData.GetAudioVolume</code> отображает 0–100 в <code>20·log10(value/100)</code> дБ (100 — 0 дБ, 50 — около −6 дБ, 0 — тишина) вместо прямой от −80 до +20 дБ, из-за которой нижняя половина ползунка была почти беззвучной, а верх клиппировал. Миксы, настроенные под старую кривую, звучат громче ниже 100 и тише на 100.</li>
@@ -319,7 +426,7 @@ Render pipeline</h2>
 <li>{audio} Звук, следующий за уничтоженным объектом, останавливается (раньше он продолжал играть на последней позиции — цикл навсегда): <code>AudioPlayOptions.FollowEnd</code> — <code>Stop</code> для цикла, <code>Keep</code> для одиночного звука (доигрывает на последней позиции), если не задано, — с затуханием <code>FollowEndFade</code> секунд, и <code>StopWhenFollowInactive</code> для объекта, выключенного в иерархии, как <code>AudioSource</code> на нём. Одинаково для бэкендов Unity и FMOD.</li>
 <li>{audio} Экран настроек слышен до Apply: <code>IAudioService.PreviewSettings(copy)</code> играет с громкостями копии, которую редактирует экран (вызывайте после каждого движения ползунка), пока не <code>EndPreview()</code> или пока не изменятся применённые настройки — это завершает предпрослушивание само; <code>IsPreviewing</code>. Старый <code>AudioSystem.Apply(copy)</code> перенаправляет в него вместо пустого метода. <code>IAudioService</code> получает эти три члена: собственная реализация интерфейса в игре добавляет их.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1016"></a>
+<h2><a class="anchor" id="autotoc_md1027"></a>
 Ввод</h2>
 <ul>
 <li>{input} Действия принадлежат игре: ассет <b><code>InputProjectSettings</code></b> в любой папке <code>Resources</code> перечисляет собственные <code>.inputactions</code> игры (<code>Create/CORE/Input/Input Project Settings</code>; сколько угодно — игра и каждый пакет объявляют свой, все сливаются, как <code>PlayerResourceSettings</code>; ассет <a class="el" href="namespace_c_o_r_e.html">CORE</a> включён всегда). <code>InputSystem</code> обслуживает каждую карту каждого ассета через копию на рантайме (<code>GameAssets</code>, <code>FindActionMap</code>); генерация кода пишет <code>InputGroups</code> / <code>InputEnums</code> и для карт игры, существующие члены сохраняют значения, имя карты, встреченное дважды, генерируется один раз с предупреждением. Новая проверка Setup Wizard <b>Input: project settings</b> создаёт <code>Assets/Resources/InputProjectSettings</code> с пустым <code>Assets/Settings/Input/GameInputActions.inputactions</code>, предупреждает о повторах имён карт и об ассете пакета в списке игры. <code><a class="el" href="_input_enums_8cg_8cs.html">InputEnums.cg.cs</a></code> остаётся сгенерированным файлом <a class="el" href="namespace_c_o_r_e.html">CORE</a>: после обновления пакета один раз запустите <em>Generate</em>.</li>
@@ -329,7 +436,7 @@ Render pipeline</h2>
 <li>{input} Иконки клавиш по текущему биндингу: <code>GetBindingIcon(input, bindingIndex, InputSizes)</code> — спрайт <code>Input</code> по control path биндинга с учётом переопределения игрока; <code>GetBindingPath</code>, <code>GetBindingKeyCode</code>, <code>GetControlBindingIndexes</code>. <code>InputControlPaths.ToControlPath(KeyCode)</code> / <code>ToKeyCode(path)</code> — таблица под ними и разовая миграция данных игры о <code>KeyCode</code> в биндинги.</li>
 <li>{input} Управление игры: <code>Controls.ControlSettings</code> во фрагменте <code>settings.&lt;part&gt;.json</code> заменяет примерные контролы <a class="el" href="namespace_c_o_r_e.html">CORE</a> (массив во фрагменте заменяет базовый; <code>"ControlSettings+"</code> дописывает). У примеров — ключи локализации в <code>Core.csv</code> вместо <code>Test_Name</code>. Страница <b>Inputs</b> демо-сцены получила собственную карту примеров <code>Example</code> (<code>Examples/Inputs/ExampleInputActions.inputactions</code>, перечислена в <code>Examples/Resources/InputProjectExamples</code>): Boost по нажатию / отпусканию, опрос Move и Zoom, иконка биндинга, интерактивное переназначение с сохранением в настройках.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1017"></a>
+<h2><a class="anchor" id="autotoc_md1028"></a>
 Консоль</h2>
 <ul>
 <li>{console} Внутриигровая консоль теперь собственная в <a class="el" href="namespace_c_o_r_e.html">CORE</a> (<code>Assets/COREToolkit/Console</code>, <code><a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code>): опускается сверху экрана, на всю ширину, размер меняется за нижний край; лог Unity с фильтрами Log / Warn / Err и счётчиками, поиск, схлопывание одинаковых, метки времени, стеки вызовов, копирование и <code>logs.save</code>; командная строка с автодополнением по Tab, сигнатурами вводимой команды, историей между запусками. Команды — статические методы, свойства и поля с <code>[ConsoleCommand("name", "description")]</code> — алиасы, <code>[ConsoleCommandPrefix]</code>, <code>[ConsoleDescription]</code>, <code>[ConsolePlatform]</code>, перегрузки по числу аргументов, необязательные параметры, печатаемые результаты, ожидаемые <code>Task</code> / <code>UniTask</code>, корутины <code>IEnumerator</code>; аргументы любых примитивов, enum, векторов, <code>Quaternion</code>, <code>Color</code>, <code>Type</code>, массивов и списков, <code>GameObject</code> и компонентов по имени и любой <code>[ConsoleParser]</code> <code>IConsoleParser&lt;T&gt;</code>. Рисуется через IMGUI из объекта, который создаёт сама, — без canvas, EventSystem, пакета ввода и DI, поэтому она есть, даже если игра не загрузилась, — и один <em>Scale</em> (автоматически по высоте экрана или DPI × множитель) управляет шрифтом, строками, кнопками и маркерами. Встроенные <code>help</code> / <code>help &lt;name&gt;</code> / <code>help &lt;prefix&gt;</code>, <code>clear</code>, <code>echo</code>, <code>history</code>, <code>quit</code>, <code>time.*</code>, <code>scene.*</code>, <code>prefs.*</code>, <code>logs.*</code>.</li>
@@ -341,7 +448,7 @@ Render pipeline</h2>
 <li>{console} <code>ConsoleHub</code> — точка входа игры: <code>IsOpen</code>, <code>OpenChanged</code>, <code>Open</code> / <code>Close</code> / <code>Toggle</code>, <code>Execute</code>, <code>Print</code>, <code>RegisterAssembly</code>, <code>Register(object)</code>. <code>InputSystem</code> ограничивает каждую группу ввода, пока консоль открыта, а uGUI <code>EventSystem</code> сцены отключается (находится по имени), чтобы клики по окну не доходили до UI игры; сборки модов регистрируются при загрузке и снимаются при выгрузке; результаты <code>UniTask</code> идут через <code>ConsoleUniTaskConverter</code>. Префаб IngameDebugConsole покинул <code>ProjectContext.prefab</code>.</li>
 <li>{console} Устарело, удаляется в <b>1.4.0</b> (<code>LegacyConsole.RemovedIn</code>): <code>[IngameDebugConsole.ConsoleMethod]</code> — новая консоль по-прежнему его читает, поэтому существующие команды и собранные моды продолжают работать. <code>Assets/Plugins/IngameDebugConsole</code> — прослойка (asmdef и атрибут; каждый другой скрипт — пустая заглушка, префаб и спрайты убраны): <code>DebugLogManager</code>, <code>DebugLogConsole</code> (<code>AddCommand</code> и др.), <code>DebugLogEntry</code> и <code>[ConsoleCustomTypeParser]</code> больше нет — замены: <code>ConsoleHub.Open</code> / <code>Close</code> / <code>IsOpen</code>, <code>ConsoleHub.Register(object)</code> и <code>[ConsoleParser]</code> + <code>IConsoleParser&lt;T&gt;</code>. <em>Tools/CORE/Setup Wizard → Migrations → Console</em> (и исправление мастера) переписывает скрипты игры на <code>[ConsoleCommand]</code> (имена параметров <code>[ConsoleMethod("name", "description", "x", "y")]</code> — это тоже конструктор нового атрибута, они показываются в <code>help</code>), добавляет ссылку на <code>ConsoleApi_AD</code> в их assembly definitions и перечисляет скрипты, которые всё ещё используют удалённый API; экземпляры старого префаба в сценах перечисляются для ручного удаления.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1018"></a>
+<h2><a class="anchor" id="autotoc_md1029"></a>
 Редактор</h2>
 <ul>
 <li>{editor} Welcome: карточка в жёлтой рамке внизу обзора перечисляет, что <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4.0 удаляет, — локализацию эпохи GameToolkit, старый аудио-API, прослойку IngameDebugConsole — с кнопкой перехода в Setup Wizard.</li>
@@ -360,7 +467,7 @@ Render pipeline</h2>
 <li>{editor} Setup Wizard: сканы старой локализации, аудио и консоли кэшируются до изменения проекта, <em>Check again</em> или исправления — повторное открытие мастера или окна Welcome больше не читает каждый префаб, сцену и скрипт, а скан, который не смог прочитать файл, сообщает предупреждение (<code>KitSetupCheck.Rescan</code> / <code>RequestRescan</code>, <code>EvaluateSafely</code>). У сводок Optional и Migrations свои тексты; <em>Fix all</em> и <em>Fix</em> считают только проверки, которые после этого проходят, поэтому отменённая миграция больше не показывает тост <em>Fixed</em>. Проверка <code>PlayerResourceSettings</code> находит ассет под любым именем, как игра с 1.1. Welcome: карточка <em>Removed in 1.4.0</em> показывается, только пока миграция ещё открыта. Settings: <em>Reset</em> раздела <em>Editor windows</em> больше не сбрасывает настройки Config Editor (<code>CoreEditorUserSettings.ResetWindows</code>).</li>
 <li>{editor} Welcome → Changelog говорит на языке редактора: перевод — это <code>CHANGELOG.&lt;language&gt;.md</code> рядом с <code><a class="el" href="_c_h_a_n_g_e_l_o_g_8md.html">CHANGELOG.md</a></code> с теми же заголовками (поставляется <code><a class="el" href="_c_h_a_n_g_e_l_o_g_8ru_8md.html">CHANGELOG.ru.md</a></code>), а пакет без него показывает английский текст (<code>KitChangelog.Entry.GetText(language)</code>). Отметка о непрочитанном и версия берутся из английского файла; изменение списка изменений вносится в оба файла.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1019"></a>
+<h2><a class="anchor" id="autotoc_md1030"></a>
 Сохранения</h2>
 <ul>
 <li>{core} Слот сохранения — папка файлов: основной <code>SaveData_&lt;Id&gt;.json</code> (счётчик id слота, <code>LocationCustomData</code>) и сколько угодно именованных дополнительных файлов <code>SaveFileData</code> (<code>Location_3.json</code>). Компонент с новым интерфейсом <code>ISaveGameFileComponent</code> указывает свой файл (<code>SaveFile</code>, пусто — основной), свой ключ в нём (<code>SaveKey</code>) и <code>LoadPriority</code>. <code>SaveSystem.Save</code> пишет основной файл и только файлы зарегистрированных компонентов — то, что загружено сейчас; остальные файлы слота не трогаются. <code>SaveFiles(files, includeMain)</code> сохраняет выбранные файлы, <code>LoadFile(name)</code> загружает один (<code>OnFileLoadingComplete</code>), <code>SaveSystem.SlotFolder</code> — откуда они читаются. При сохранении в другую папку (автосейв) незаписанные файлы слота переносятся туда же (<code>SaveData.AdditionalFiles</code>; другие файлы в папке не трогаются). <code>SaveData.DeleteSave</code> удаляет всю папку. Игра с одним файлом на слот работает как раньше.</li>
@@ -371,12 +478,12 @@ Render pipeline</h2>
 <li>{core} Файлы слота пишутся с <code>TypeNameHandling.Auto</code> (<code>$type</code> только там, где объявленный тип отличается) и биндером <code>SaveTypes</code>: <code>SaveTypes.Register&lt;T&gt;(alias, legacyNames)</code> пишет тип под алиасом и читает его по старым именам, так что переименование или перенос класса не ломает сохранения. Файлы с <code>$type</code> везде по-прежнему читаются.</li>
 <li>{core} <code>SaveSystem.SaveAuto</code> ротирует слоты автосейва <code>GlobalConfig.MaxAutoSaveSlots</code> (свободный, иначе самый старый; 0 выключает автосейв) — раньше настройка нигде не читалась. <code>SaveFileBase.GetDatas(Type)</code> / <code>GetDatas&lt;T&gt;()</code> / <code>GetData&lt;T&gt;()</code> / <code>GetData(saveKey)</code> — <code>GetData(Type)</code> возвращает только первую запись. <code>LocationData.AddID</code> больше не перебирает свободные id. Нечитаемый слот <code>GetSaveDatas</code> пропускает с ошибкой в логе, а не роняет весь список.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1020"></a>
+<h2><a class="anchor" id="autotoc_md1031"></a>
 UI</h2>
 <ul>
 <li>{ui} <code>CustomSlider</code>: красная зона в начале диапазона — <code>_useRedZone</code>, порог (ограничен диапазоном, <code>SetRedZone(float)</code>), <code>LocKey</code>, который показывается вместо значения внутри неё, и объект, растянутый на зону по ширине слайдера с учётом его min и max. <em>Show Postfix Only Current Value</em> убирает постфикс с подписей min и max. Неназначенные подписи пропускаются, а не бросают исключение.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1021"></a>
+<h2><a class="anchor" id="autotoc_md1032"></a>
 Исправления</h2>
 <ul>
 <li>{ui} Исправлено: <code>ExampleCustomTableItemView</code> бросал <code>NullReferenceException</code> при создании строки примера Custom Table, потому что его <code>Awake</code> выполнялся раньше <code>SetData</code>.</li>
@@ -398,10 +505,10 @@ UI</h2>
 <li>{localization} Исправлено: <code>LocalizationManager.Localize(LocalizeEnums.LANGUAGES)</code> давал каждому языку пустое имя — ассета <code>Languages</code> из 1.1.0 больше нет, а в <code>Core.csv</code> такого ключа нет, — и выбор языка, написанный для 1.1.0, показывал пустые пункты без предупреждения. Если в таблицах проекта ключа нет, это <code>Languages.GetNativeName</code> каждого языка; legacy-ключ, которого нет ни в одной таблице, один раз пишется в лог.</li>
 <li>{core} Исправлено: <code>SceneLoader.UnloadSceneAsync(scene, onSceneUnloaded)</code> подписывал колбэк на <code>SceneManager.sceneUnloaded</code> навсегда, и он срабатывал на каждую последующую выгрузку любой сцены. Теперь он срабатывает один раз и только для своей сцены.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md1022"></a>
+<h1><a class="anchor" id="autotoc_md1033"></a>
 1.1.0 — 2026-10-10</h1>
 <p>Ввод переходит на Input System Unity, ресурсы берутся из любого числа ассетов <code>PlayerResourceSettings</code>, а редактор перестроен на <a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit. Перед обновлением сделайте резервную копию проекта: конфиг ввода, поле <code>ResourceSettings</code> и старые окна редактора удалены.</p>
-<h2><a class="anchor" id="autotoc_md1023"></a>
+<h2><a class="anchor" id="autotoc_md1034"></a>
 Ввод</h2>
 <ul>
 <li>{input} Ввод построен на <b>Unity Input System</b>. Действия лежат в <code>Resources/InputSystem_Actions.inputactions</code>; Unity генерирует <code>GameInputActions</code>, <a class="el" href="namespace_c_o_r_e.html">CORE</a> генерирует флаг <code>InputGroups</code> на каждую карту действий и значение <code>InputEnums</code> на каждое действие (<code>PLAYER_JUMP</code>, <code>UI_SUBMIT</code>, <code>DEBUG_PAUSE</code>).</li>
@@ -409,7 +516,7 @@ UI</h2>
 <li>{input} Переназначение: <code>StartRebinding</code>, <code>ResetBindings</code>, <code>GetBindingDisplayString</code>. Пользовательские привязки хранятся как переопределения в <code>Settings.Controls</code> и применяются при загрузке.</li>
 <li>{input} Удалено: <code>Resources/Configs/input.json</code>, <code>InputConfig</code>, <code>GameInputSetting</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1024"></a>
+<h2><a class="anchor" id="autotoc_md1035"></a>
 Ресурсы</h2>
 <ul>
 <li>{resources} <code>ResourceSettings</code> загружает <b>каждый</b> ассет <code>PlayerResourceSettings</code> из папок Resources (любое имя файла, слияние в порядке имён ассетов) вместо единственного ассета с именем <code>PlayerResourceSettings</code>. Игра и каждый установленный пакет объявляют свои ресурсы в собственном ассете в собственной папке Resources; удаление папки забирает с собой её ресурсы.</li>
@@ -417,7 +524,7 @@ UI</h2>
 <li>{resources} <code>CodeGenerator</code> перечитывает все ассеты перед генерацией.</li>
 <li>{resources} Удалено: поле <code>_playerResourcesData</code> у <code>ResourceSettings</code> (в инспекторе больше нечего задавать) и приватный <code>Initialize</code> у <code>PlayerResourceSettings</code> (Unity его никогда не вызывал; ассеты загружаются лениво).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1025"></a>
+<h2><a class="anchor" id="autotoc_md1036"></a>
 Цвета</h2>
 <ul>
 <li>{ui} Цвета по <b>хешу палитры</b>, стабильному между проектами, в отличие от номеров сгенерированных <code>ColorEnums</code>. У <code>CustomUIGraphicComponent</code> (<code>ImageComponent</code>, <code>TextComponent</code>, <code>RawImageComponent</code>) есть поле <code>_colorHash</code>: когда оно задано и известно библиотеке, цвет берётся по хешу, а тег игнорируется; <code>SetColor(ColorEnums)</code> по-прежнему его переопределяет. Добавлены <code>SetColor(string colorHash)</code> и <code>ColorHash</code>.</li>
@@ -425,7 +532,7 @@ UI</h2>
 <li>{ui} <code>ColorLibrary</code>: <code>TryGetColor(string hash, out ColorCustom)</code>, <code>HasColor(string hash)</code>, <code>AddPalettes(IEnumerable&lt;PaletteData&gt;)</code>, <code>Refresh()</code>; <code>Colors</code> теперь свойство. <code>ColorCustom</code>: <code>Hash</code>, <code>Name</code>, <code>PaletteName</code>, <code>HasColorEnum</code>.</li>
 <li>{ui} Исправлено: каждый <code>PlayerColorLibraryData</code> в папке Resources добавляется в <code>ColorLibrary</code> при загрузке редактора и при старте игры. Раньше его <code>Initialize</code> никогда не вызывался. Палитра с хешем уже существующей в <code>ColorLibraryData</code> не дублируется.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1026"></a>
+<h2><a class="anchor" id="autotoc_md1037"></a>
 Редактор</h2>
 <ul>
 <li>{editor} Перестроен на <b><a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit</b> (<code>Assets/COREToolkit/EditorKit</code>, сборка <code>EditorKit_AD</code>): один вид, одна система текстов и один набор компонентов для каждого окна <a class="el" href="namespace_c_o_r_e.html">CORE</a> и построенных на нём пакетов. Кит зависит только от Unity и Newtonsoft Json; см. <code><a class="el" href="_assets_2_c_o_r_e_toolkit_2_editor_kit_2_r_e_a_d_m_e_8md.html">EditorKit/README.md</a></code> и <em>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a> → Editor Kit Gallery</em>.</li>
@@ -435,15 +542,15 @@ UI</h2>
 <li>{editor} Все пункты меню <a class="el" href="namespace_c_o_r_e.html">CORE</a> переехали из <em>Window → <a class="el" href="namespace_c_o_r_e.html">CORE</a></em> в <em>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a></em>.</li>
 <li>{editor} Удалено: старые IMGUI-окна Hello и Game и их вспомогательные классы.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1027"></a>
+<h2><a class="anchor" id="autotoc_md1038"></a>
 UI</h2>
 <ul>
 <li>{ui} <code>CustomImage</code> в режимах Sliced и Tiled учитывает Pixels Per Unit, как стандартный <code>Image</code>. Canvas Scaler с нестандартным <em>Reference Pixels Per Unit</em> теперь масштабирует границы; задайте <code>100</code> (значение <code>DefaultUICanvasPrefab</code>), чтобы сохранить их 1:1. Reference Pixels Per Unit, равный <code>5</code>, делал границы почти невидимыми.</li>
 <li>{ui} Исправлено: <em>Pixels Per Unit Multiplier</em> больше не перекрывает поля под ним при <em>Image Type: Simple</em>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md1028"></a>
+<h1><a class="anchor" id="autotoc_md1039"></a>
 1.0.134 — 2026-06-30</h1>
-<h2><a class="anchor" id="autotoc_md1029"></a>
+<h2><a class="anchor" id="autotoc_md1040"></a>
 Добавлено</h2>
 <ul>
 <li>{core} <b>SceneLoader</b>: <code>ScenesExtensions</code> с <code>ToSceneType(string sceneName)</code>; <code>OnSceneUnloadedEvent</code>; загружающиеся сцены сохраняются; <code>LoadDelay</code> для отложенной загрузки; предзагрузка, активируемая через <code>ActivatePreloadedScene()</code>.</li>
@@ -465,19 +572,19 @@ UI</h2>
 <li>{core} <b>Helper</b>: <code>FindAssetByName&lt;T&gt;(string name)</code>.</li>
 <li>{core} <b>Pool</b>: колбэк <code>_onClear</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1030"></a>
+<h2><a class="anchor" id="autotoc_md1041"></a>
 Изменено</h2>
 <ul>
 <li>{core} <code>FileManager.WriteFileJSONAsync</code> возвращает <code>UniTask</code> и принимает необязательные <code>JsonSerializerSettings</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1031"></a>
+<h2><a class="anchor" id="autotoc_md1042"></a>
 Исправлено</h2>
 <ul>
 <li>{editor} <code>DrawCanvasGroup</code> в инструментах редактора и другие ошибки.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md1032"></a>
+<h1><a class="anchor" id="autotoc_md1043"></a>
 1.0.93</h1>
-<h2><a class="anchor" id="autotoc_md1033"></a>
+<h2><a class="anchor" id="autotoc_md1044"></a>
 Добавлено</h2>
 <ul>
 <li>{configs} <code>ConfigVisual</code> для конфигов и модов: мододелы загружают ресурсы по общим правилам.</li>
@@ -493,7 +600,7 @@ UI</h2>
 <li>{steam} <code>SteamManager.WaitForSteamLaunch</code>: игра не стартует, пока Steam не инициализирован.</li>
 <li>{ui} Перемотка для <code>CustomTimer</code> (только в редакторе); валидация элементов вкладок в <code>TabsItemData</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1034"></a>
+<h2><a class="anchor" id="autotoc_md1045"></a>
 Изменено</h2>
 <ul>
 <li>{editor} Редактор state machine показывает имя целевого объекта; <code>StateMachineAttribute</code> принимает <code>Enum</code> и <code>bool</code>.</li>
@@ -503,7 +610,7 @@ UI</h2>
 <li>{core} В редакторе пользовательские данные сохраняются в отдельный файл <code>*Editor.json</code>.</li>
 <li>{ui} <code>GlobalVisual</code> проверяет canvas и подгоняет его под размер экрана по умолчанию из настроек игры.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1035"></a>
+<h2><a class="anchor" id="autotoc_md1046"></a>
 Исправлено</h2>
 <ul>
 <li>{ui} Зависания в <code>TextComponent</code> и выпадающем списке <code>CustomEnumPopupDrawer</code>.</li>
@@ -513,9 +620,9 @@ UI</h2>
 <li>{ui} <code>RectTransformTransition</code> влиял на неактивные объекты; некоторые состояния оставались изменёнными после выхода из Play Mode.</li>
 <li>{core} <code>SingletonMonoBehaviour</code> и <code>SingletonScriptableObject</code> на Unity 6 и новее.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md1036"></a>
+<h1><a class="anchor" id="autotoc_md1047"></a>
 1.0.42</h1>
-<h2><a class="anchor" id="autotoc_md1037"></a>
+<h2><a class="anchor" id="autotoc_md1048"></a>
 Добавлено</h2>
 <ul>
 <li>{core} Новый пример: Tower Defense (см. документацию).</li>
@@ -529,12 +636,12 @@ UI</h2>
 <li>{core} Конструктор <code>TimeSpan</code> для <code>Timer</code>; <code>SerializableVector2</code> конвертируется в <code>Vector3Int</code>; <code>EnumData.Value</code> возвращает истинное значение; <code>ConverterListConfigReference</code> для <code>List&lt;Config&gt;</code>.</li>
 <li>{core} Комментарии в коде.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1038"></a>
+<h2><a class="anchor" id="autotoc_md1049"></a>
 Изменено</h2>
 <ul>
 <li>{core} Загрузка уровня по нажатию клавиши выключена; включите её в <code>SaveSystem</code> (только в редакторе).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1039"></a>
+<h2><a class="anchor" id="autotoc_md1050"></a>
 Исправлено</h2>
 <ul>
 <li>{ui} Инвертированное состояние в булевой <code>StateMachine</code>.</li>

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -139,6 +139,12 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
+<tr class="memitem:a96ba0535a88e24131cc2fcd9440dfc24" id="r_a96ba0535a88e24131cc2fcd9440dfc24"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96ba0535a88e24131cc2fcd9440dfc24">EditorFolder</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a96ba0535a88e24131cc2fcd9440dfc24"><td class="mdescLeft">&#160;</td><td class="mdescRight">An editor-only asset — its class is in an editor assembly: kept in <code>&lt;EditorFolder&gt;/Resources/&lt;Directory&gt;</code>, under an Editor folder, so a build never carries an object it has no class for. A project path (<code>Assets/…/Editor</code>). Null — the asset lives in <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s runtime <a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_utils_1_1_resources.html">Resources</a>.  <br /></td></tr>
+<tr class="separator:a96ba0535a88e24131cc2fcd9440dfc24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a985b8d1141c0095571f6656c709454f5" id="r_a985b8d1141c0095571f6656c709454f5"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a985b8d1141c0095571f6656c709454f5">AssetFolder</a><code> [get]</code></td></tr>
+<tr class="memdesc:a985b8d1141c0095571f6656c709454f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The folder the package's asset is in and new ones are created in.  <br /></td></tr>
+<tr class="separator:a985b8d1141c0095571f6656c709454f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98a833a52e21b9e5dd7a6e73c4268c29" id="r_a98a833a52e21b9e5dd7a6e73c4268c29"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98a833a52e21b9e5dd7a6e73c4268c29">FilePath</a><code> [get]</code></td></tr>
 <tr class="separator:a98a833a52e21b9e5dd7a6e73c4268c29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a994b04b16a95ab769a70bb61a08b4e50" id="r_a994b04b16a95ab769a70bb61a08b4e50"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a994b04b16a95ab769a70bb61a08b4e50">PackageFileName</a><code> [get]</code></td></tr>
@@ -241,6 +247,54 @@ Properties</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Property Documentation</h2>
+<a id="a985b8d1141c0095571f6656c709454f5" name="a985b8d1141c0095571f6656c709454f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a985b8d1141c0095571f6656c709454f5">&#9670;&#160;</a></span>AssetFolder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string CORE.Shared.Utils.SingletonScriptableObjectAttribute.AssetFolder</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The folder the package's asset is in and new ones are created in. </p>
+
+</div>
+</div>
+<a id="a96ba0535a88e24131cc2fcd9440dfc24" name="a96ba0535a88e24131cc2fcd9440dfc24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96ba0535a88e24131cc2fcd9440dfc24">&#9670;&#160;</a></span>EditorFolder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string CORE.Shared.Utils.SingletonScriptableObjectAttribute.EditorFolder</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>An editor-only asset — its class is in an editor assembly: kept in <code>&lt;EditorFolder&gt;/Resources/&lt;Directory&gt;</code>, under an Editor folder, so a build never carries an object it has no class for. A project path (<code>Assets/…/Editor</code>). Null — the asset lives in <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s runtime <a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_utils_1_1_resources.html">Resources</a>. </p>
+
+</div>
+</div>
 <a id="a98a833a52e21b9e5dd7a6e73c4268c29" name="a98a833a52e21b9e5dd7a6e73c4268c29"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a98a833a52e21b9e5dd7a6e73c4268c29">&#9670;&#160;</a></span>FilePath</h2>
 

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,12 +106,119 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">Changelog</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md962"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md933"></a></p>
 <p>Every change starts with the part of <a class="el" href="namespace_c_o_r_e.html">CORE</a> it belongs to — <code>{audio}</code> here, a dot of the part's color in the Welcome window. Each part has a version of its own: major when a change breaks code or needs a migration, minor for a feature, patch for fixes.</p>
-<h1><a class="anchor" id="autotoc_md963"></a>
+<h1><a class="anchor" id="autotoc_md934"></a>
+1.4.8 — 2026-12-05</h1>
+<p><a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4 removes the systems obsoleted in 1.2 — the IngameDebugConsole shim, GameToolkit-Localization and the old audio API — and their migrators: a project still on them migrates on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 first.</p>
+<p><b>Before updating to 1.4:</b></p>
+<ol type="1">
+<li>Commit the project or make a backup.</li>
+<li>On 1.1, update to <b>1.3</b> first. 1.3 still has the migrators.</li>
+<li>On 1.3, open <em>Tools/CORE/Setup Wizard → Migrations</em> and run every migration (Localization, Audio, Console) until the page is empty.</li>
+<li>Fix every obsolete-API warning of your code: <code>LocalizeEnums</code> → <code>LocKeys</code>, <code>AudioSystem</code> → <code>IAudioService</code> + <code>AudioKey</code>, <code>[ConsoleMethod]</code> → <code>[ConsoleCommand]</code>. On 1.4 these calls no longer compile.</li>
+<li>Write down the services you added to <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>ProjectContext.prefab</code> and your edits in <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>global.json</code> / <code>settings.json</code> / <code>audio.json</code>. The update overwrites them; on 1.4 they go into <code>PlayerProjectContext</code> and an override file.</li>
+<li>Mods exported on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.1: migrate the mod project on 1.3 and export the mod again.</li>
+</ol>
+<p>After the update, run <em>Setup Wizard → Migrations</em> once more. It lists any leftovers and deletes the old folders.</p>
+<h2><a class="anchor" id="autotoc_md935"></a>
+Console</h2>
+<ul>
+<li>{console} The IngameDebugConsole shim is removed: <code>Assets/Plugins/IngameDebugConsole</code> is no longer in the package and <code>[IngameDebugConsole.ConsoleMethod]</code> no longer registers a command (a built mod still referencing <code>IngameDebugConsole.Runtime</code> loads, its old commands do not). Gone with it: <code>LegacyConsole</code>, <code>ConsoleScanner.LegacyAttribute</code>, <code>ConsoleCommand.IsLegacy</code> and the <code>isLegacy</code> parameter of <code>ConsoleCommand.FromMethod</code>, the script migrator, the <em>legacy</em> badge of the Debugger's console page and <code>IngameDebugConsole.Runtime.dll</code> among the mods' shared DLLs. An update leaves the old folder in a project, so the Setup Wizard check <em>Console: IngameDebugConsole leftovers</em> (Migrations) lists the game scripts still bound to the old namespace — rewrite them by hand, <code>[ConsoleMethod]</code> → <code>[ConsoleCommand]</code>, <code>using IngameDebugConsole</code> → <code>using <a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code> — and, once none is left, moves the folder to the trash. The Welcome window's "Removed in CORE 1.4" card no longer lists the console.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md936"></a>
+Localization</h2>
+<ul>
+<li>{localization} GameToolkit-Localization is removed: <code>ThirdParty/Localization</code> and <code>Resources/LocalizationSettings.asset</code> are no longer in the package, <a class="el" href="namespace_c_o_r_e.html">CORE</a> assemblies no longer reference it, and the localization reads only the CSV tables. Gone with it: <code>LegacyLocalization</code>, <code>LegacyLocalizationManifest</code>, <code>ILegacyLocalizationUpgrade</code>, the <code>LocalizedText</code> API of <code>LocalizationManager</code> (<code>Localize</code>, <code>None</code>, <code>AddLocalizations</code>, <code>RemoveLocalizations</code>, <code>GetText</code>, <code>ToLegacyLanguage</code>), the generated <code>LocalizeEnums</code> (<code><a class="el" href="_localized_enums_8cg_8cs.html">LocalizedEnums.cg.cs</a></code> ships empty, the generator no longer writes it nor the <code>LegacyTexts</code> list), <code>Localizator.GetControlInputSettingGroupLocalizeEnum</code>, <code>ControlInputSetting.Localize*Tag</code>, <code>GlobalConfig.HasLanguage(Language)</code>, the <code>LocalizationPrefs</code> component of <code>ProjectContext.prefab</code> and the migrator. An update leaves the old folder in a project, so the Setup Wizard check <em>Localization: GameToolkit leftovers</em> (Migrations) lists the <code>LocalizedText</code> assets still in it — <a class="el" href="namespace_c_o_r_e.html">CORE</a> no longer reads them: migrate them on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 first, or move the texts into tables by hand — and, once none is left, moves the folder and its settings asset to the trash. The Welcome window's "Removed in CORE 1.4" card now lists only the audio.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md937"></a>
+UI</h2>
+<ul>
+<li>{ui} The GameToolkit-era members of the UI are removed: the <code>LocalizeEnums</code> / <code>LocalizedText</code> fields, overloads and in-editor upgrade of <code>TextComponent</code>, <code>CustomSlider</code> and <code>DropdownOptionData</code>, <code>ConfirmationModalViewData.*LocalizeTag</code>, <code>InfoModalViewData.MessageLocalizeTag</code> / <code>LocalizedText</code>, and the <code>LocalizeEnums</code> constructor and <code>LocalizeText</code> of <code>CustomTableTextItemData</code> — use the <code>LocKey</code> ones.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md938"></a>
+Resources</h2>
+<ul>
+<li>{resources} <code>ResourceSettings.AssetData.Types.LocalizedText</code> and <code>Fillters.LocalizedText</code> are removed (the generator no longer writes <code>LocalizedText</code> loaders); an entry of that type left in a project's resource settings is ignored.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md939"></a>
+Mods</h2>
+<ul>
+<li>{mods} Mods no longer read GameToolkit-era texts: <code>ModData.Name</code> / <code>Author</code> / <code>Description</code> (<code>LocaleItem&lt;string&gt;[]</code>), <code>NameLocalized</code> &amp; co., <code>ImageData.Description</code> and <code>Mod.ModResourcesData.LocalizedTexts</code> are removed, the export no longer writes the old format, and the <code>LocalizedText</code> assets of a mod are not registered — a mod exported on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.1 loads without its texts until it is migrated on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 and re-exported. <code>Gametoolkit.Localization.*.dll</code> left the mods' shared DLLs.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md940"></a>
+Audio</h2>
+<ul>
+<li>{audio} The audio API before <code>IAudioService</code> is removed: <code>AudioSystem</code> and its sub-systems, <code>AudioLibrary</code> / <code>AudioClipData</code>, <code>LegacyAudio</code>, <code>ILegacyAudioUpgrade</code>, <code>BootBase._audioSystem</code>, the <code>ProjectInstaller.AudioSystem</code> field and binding, the <code>AudioSystem</code> object of <code>ProjectContext.prefab</code> (with its four <code>AudioSource</code>s), <code>AudioClipSettings.Group</code>, <code>AudioSelectionData.Groups</code> / <code>Clip</code> / <code>Version</code> and their play-mode upgrade, and the migrator with the Audio Editor's "Migrate legacy audio" button and problem. The Setup Wizard check <em>Audio: legacy leftovers</em> (Migrations, formerly <em>Audio: AudioKey</em>) lists the prefabs and scenes whose <code>AudioComponent</code> still names its sounds by the generated enums — <a class="el" href="namespace_c_o_r_e.html">CORE</a> no longer reads that data, so they are silent: migrate them on <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3 first, or set each state's <code>Key</code> by hand. The enums an <code>Audio</code> entry of the resource settings generates stay: they are the generic resource loaders.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md941"></a>
+Editor</h2>
+<ul>
+<li>{editor} The obsolete, empty <code>CORE.SharedEditor.Utils.DefineSymbols</code> is removed. The Welcome window's card is now "Removed in CORE 1.4": shown while a Setup Wizard migration still finds leftovers, it names the GameToolkit-Localization, the IngameDebugConsole shim and the old audio API with what replaces each. Manual: <em>Updating from 1.1</em> describes the path through <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.3, where the migrators are.</li>
+<li>{editor} The Audio part's feature list in the Welcome window no longer names the migration from <code>AudioSystem</code>; the skill's <code>Mod</code> members no longer list the removed <code>LocalizedTexts</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md942"></a>
+1.3.105 — 2026-12-05</h1>
+<p>A fix of 1.3.95: editor windows polished after review (console, Localization Editor, Audio Editor, Config Editor, Mod Exporter) and <code><a class="el" href="_game_enums_8cs.html">GameEnums.cs</a></code> made the one framework file a game edits.</p>
+<h2><a class="anchor" id="autotoc_md943"></a>
+Base</h2>
+<ul>
+<li>{core} <code><a class="el" href="_game_enums_8cs.html">Scripts/Shared/Utils/GameEnums.cs</a></code> is the one framework file a game edits directly — it holds the game's own enums (<code>ItemSteamTag</code>, <code>ClientWarning</code>, the <code>Quality</code> price helpers): append members at the end, never reorder or renumber (saves and Steam items keep the values), keep the edits in a patch to re-apply after an update. Said in the shipped skill (rule 1) and in <em>Tools/CORE/Settings → About</em> next to the package folder.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md944"></a>
+Steam</h2>
+<ul>
+<li>{steam} <code>ItemSteamTag</code>: <code>Halloween</code> and <code>Winter</code> appended after <code>Social</code> (values 3 and 4 — the ones games that added them themselves use, so their saves and Steam items keep their tags).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md945"></a>
+UI</h2>
+<ul>
+<li>{ui} The <code>TextComponent</code> inspector shows <em>Maskable</em> — the TMP text's own toggle, written to the linked <code>TextMeshProUGUI</code> (multi-selection too), so it is not lost below TMP's Extra Settings.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md946"></a>
+Localization</h2>
+<ul>
+<li>{localization} Table groups in the Localization Editor: a table is put into a group (a new one or an existing one) or taken out of it from its toolbar; the sidebar lists the tables outside every group as before, then a header per group; the overview's tables are ordered by group. Editor-only — kept by the table's GUID in <code>ProjectSettings/COREEditorSettings.asset</code>, so the file, its path, its keys and the game do not change, and every existing table simply stays outside a group.</li>
+<li>{localization} Localization Editor: <em>Save</em> is a labelled button that turns primary while anything is unsaved — already while a text is being typed — and commits the field being edited before saving.</li>
+<li>{localization} Localization Editor: the search of the table and asset toolbars has a real width instead of shrinking to its glyph (the filter next to it no longer stretches), and the <em>Problems</em> card with nothing to fix is one centred line.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md947"></a>
+Audio</h2>
+<ul>
+<li>{audio} Audio Editor: <em>Save</em> is labelled and turns primary while anything is unsaved; the <em>File</em> row of a sound shows the file's name, cut with an ellipsis in a narrow panel, the path in its tooltip, a click shows it in the Project window; the search of the toolbar keeps its width.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md948"></a>
+Configs</h2>
+<ul>
+<li>{configs} Config Editor: <em>Diff</em> switches itself off when nothing is unsaved — on opening the window, after a save or a revert — and its button waits for the first change, so the saved-version panel never opens and the button never stays lit without changes; the panel is built only for an entry that really has unsaved changes, and its column is hidden on opening too (the split folds nothing before it sets itself up, so an empty pane stayed): hidden by its own display and checked again after every layout.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md949"></a>
+Console</h2>
+<ul>
+<li>{console} The suggestions above the input: a command's description is drawn to the right of its name or signature, never over it; when it does not fit it is cut with an ellipsis at its end (it was clipped at its start in a narrow console), and left out when there is no room at all.</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md950"></a>
+Mods</h2>
+<ul>
+<li>{mods} <em>Tools/ModTool/Export Mod</em> is built on the <a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit: the export settings (their inspector as before) and a Controls card — preset picker with add and delete (now asks first), Save / Load, Prepare / Verify and Export Mod as the primary action; greyed out with a notice while Unity compiles, plays or exports. Same class, menu item and behaviour; <code>ModTool_Editor_AD</code> references <code>EditorKit_AD</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md951"></a>
+1.3.95 — 2026-12-02</h1>
+<p>A fix of 1.3.93: the Setup Wizard opened twice next to another package on the kit, and a build logged two serialization errors from the mod exporter's assets.</p>
+<h2><a class="anchor" id="autotoc_md952"></a>
+Editor</h2>
+<ul>
+<li>{editor} Setup Wizard: with <a class="el" href="namespace_c_o_r_e.html">CORE</a> and another package on the kit (Inventory) only one wizard opens at start — <code>KitSetupWizardWindow.OpenOnStartup&lt;T&gt;(isHost)</code> lets one through per editor session, <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s (it lists every package's checks) takes the place of a package's own; the <em>Open at start while a check fails</em> toggle moved to the right of the status bar (<code>BuildStatusBar</code>).</li>
+</ul>
+<h2><a class="anchor" id="autotoc_md953"></a>
+Mods</h2>
+<ul>
+<li>{mods} The exporter's <code>ExportSettings</code> and <code>ModExporter</code> assets moved from <code>Resources/ModTool</code> to <code>ModTool/Editor/Resources/ModTool</code>: their classes are editor-only, so a build carried two objects without a class and logged two serialization errors at start. A copy left in the runtime Resources by an update moves itself at editor start (<code>SingletonScriptableObjectAttribute.EditorFolder</code>, <code>SingletonScriptableObject&lt;T&gt;.RelocateEditorAsset</code>).</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md954"></a>
 1.3.93 — 2026-11-02</h1>
 <p>Full gamepad support comes in 1.3, stage by stage: input modes and device detection, UI navigation by layers, groups and elements, prompts and button icons, a virtual cursor, haptics, Steam Deck readability and local multiplayer — on top of the existing <code>InputSystem</code>, which keeps its API. This section grows with every stage.</p>
-<h2><a class="anchor" id="autotoc_md964"></a>
+<h2><a class="anchor" id="autotoc_md955"></a>
 Input</h2>
 <ul>
 <li>{input} <code>InputGamepadSettings</code> — the settings of the gamepad support: modes and device detection, navigation, virtual cursor, haptics, Steam Deck, button icons. <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s defaults are <code>Resources/CoreInputDefaults</code>; the game's own <code>Resources/CoreInputSettings</code>, created in <em>Tools/CORE/Settings → Input</em>, wins. Action references left empty fall back to <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>UI</code> and <code>VirtualCursor</code> maps by name.</li>
@@ -182,7 +289,7 @@ Input</h2>
 <li>{input} <code>UIInputDropdownNavigation</code> sorts the canvases of each item's hint (the selection frame) one order above the list's canvas, on its sorting layer — the frame kept its prefab's order (100) and was drawn under the list (30000).</li>
 <li>{input} Fixed: the icons of a prompt bar overlapped ("Select" over "Back" in the Widgets window of the Gamepad page). A layout group that does not control its children's width places them by their current size, before the icon's ContentSizeFitter catches up with a new label; <code>UIInputIcon</code> now sizes itself at once when its icon or label changes and lays its parent out again. The prompt bars of the example's Gamepad page control their children's width.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md965"></a>
+<h2><a class="anchor" id="autotoc_md956"></a>
 UI</h2>
 <ul>
 <li>{ui} Fixed: <code>CustomButton.EventClick</code> fired only for the mouse — Submit (Enter on a selected button, A of a gamepad, a <code>UIInputButton</code> shortcut) raised <code>onClick</code> alone. It fires <code>EventClick</code> too now.</li>
@@ -192,18 +299,18 @@ UI</h2>
 <li>{ui} <code>TabsItemData.Name</code> is serialized in every build — the player no longer warns about a different serialization layout when loading tabs.</li>
 <li>{ui} Fixed: <code>ColorLibraryData</code> held colours with the same hash in different palettes (palettes added by duplicating a list element), so a colour found by hash could be another one — <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s library gets unique hashes, and <code>ColorLibraryData.ValidatePalettes</code> (now returns whether it changed anything) makes palette and colour hashes unique across the whole library, keeps the first owner's hash and marks the asset dirty; <code>ColorLibrary</code> warns about a colour whose hash is already taken.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md966"></a>
+<h2><a class="anchor" id="autotoc_md957"></a>
 Base</h2>
 <ul>
 <li>{core} <code>GlobalUpdater.SubscribeLateUpdate</code> / <code>UnsubscribeLateUpdate</code> and <code>ILateUpdateListiner</code>: a <code>LateUpdate</code> with the same orders and pause rule as <code>Update</code>.</li>
 <li>{core} Quitting unloads the asset bundles without destroying their loaded assets — the scene is torn down after <code>OnApplicationQuit</code>, and its UI lost its materials and fonts (TMP threw in <code>OnDisable</code> on every exit of a build); <code>SaveSystem.DebugLoadByPress</code> is serialized in every build, so the player no longer warns about a different serialization layout.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md967"></a>
+<h2><a class="anchor" id="autotoc_md958"></a>
 Configs</h2>
 <ul>
 <li>{configs} Config Editor: overrides of <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s configs. A package update replaces <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>global.json</code>, <code>settings.json</code> and <code>audio.json</code>, so the game's values belong in a fragment of its own (<code>global.game.json</code> in the game's <code>Resources/Configs</code>). <em>Override file</em> next to <em>New values go to</em> creates one at a path you pick and sends new values into it; saving changes made to a <a class="el" href="namespace_c_o_r_e.html">CORE</a> file asks to move them into the override (the game's existing fragment, or a new file at a path you pick) — the merged config stays the same and <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s file stays as shipped; <em>Write into <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s file</em> keeps the old behaviour. <code>ConfigOverride</code> (<code>Diff</code>, <code>Apply</code>, <code>Check</code>), <code>ConfigWorkspace.GetOrCreateOverride</code> / <code>MoveIntoOverride</code>, <code>ConfigPackage.IsCore</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md968"></a>
+<h2><a class="anchor" id="autotoc_md959"></a>
 Editor</h2>
 <ul>
 <li>{editor} <em>Input Editor → Icons</em>: the icons of controls cover gamepad controls too, with the family each icon is for.</li>
@@ -224,10 +331,10 @@ Editor</h2>
 <li>{editor} Manual: a new chapter <b>Updating from 1.1</b> — the whole move from the Asset Store's 1.1.0 to 1.3 in one pass: what to save before importing (the generated enums, <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s project context, configs and audio defaults the update overwrites), the import, putting the files back, the Setup Wizard's fixes and the three migrations in order, <em>Generate</em> and the bundle rebuild, the obsolete calls, the optional gamepad support and mods.</li>
 <li>{editor} Manual: bold or italic around inline code (<b><code>Type</code></b>) showed the asterisks; markup now pairs up across a code span, and code inside a link label keeps the link.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md969"></a>
+<h1><a class="anchor" id="autotoc_md960"></a>
 1.2.119 — 2026-10-22</h1>
 <p>Asset bundles are built where the game reads them. Rebuild the bundles once after updating. Localization moves from GameToolkit-Localization to CSV tables: run <em>Tools/CORE/Setup Wizard → Migrations → Localization</em> once after updating — the old API still works, obsolete, and is removed in 1.4.0. The audio moves to <code>IAudioService</code> and <code>AudioKey</code>: run <em>Tools/CORE/Setup Wizard → Migrations → Audio</em> once as well — <code>AudioSystem</code> keeps working, obsolete, until 1.4.0. The in-game console is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own: <code>[ConsoleMethod]</code> commands still run, obsolete, until 1.4.0 — run <em>Tools/CORE/Setup Wizard → Migrations → Console</em> once. The update overwrites the generated files in <code>Scripts/Shared/CodeGenerated</code> with <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s: a game whose prefabs hold numbers of its own legacy enums restores its <code><a class="el" href="_localized_enums_8cg_8cs.html">LocalizedEnums.cg.cs</a></code> and <code><a class="el" href="_resources_audio_audio_clip_8cg_8cs.html">ResourcesAudioAudioClip.cg.cs</a></code> from before the update, then runs the migrations, then <em>Generate</em>. Starting with <b>1.4.0</b> <a class="el" href="namespace_c_o_r_e.html">CORE</a> is developed on <b>Unity 6</b>; from that release Unity 2022.3 and older are no longer guaranteed to work.</p>
-<h2><a class="anchor" id="autotoc_md970"></a>
+<h2><a class="anchor" id="autotoc_md961"></a>
 Localization</h2>
 <ul>
 <li>{localization} Localization is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own: CSV tables (<code>Key, Comment, en, ru, …</code>) in the folders of the <code>Localize</code> resource entry, one column per language, RFC 4180 with <code>,</code> <code>;</code> or tab, UTF-8 — Excel and Google Sheets exports work as they are. A text falls back to the parent language (<code>pt-BR</code> → <code>pt</code>) and then to the fallback language of the new <code>Resources/LanguageSettings</code>; a missing key is logged once and shown as <code>#Key#</code>. <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own texts are in <code>Bundles/Localization/Core.csv</code> and <code>Examples/Bundles/Localization/Examples.csv</code>.</li>
@@ -248,7 +355,7 @@ Localization</h2>
 <li>{localization} Renaming a key in the Localization Editor rewrites <code>LocKey</code> fields only — a <code>SerializedObject</code> traversal of prefabs, scenes and assets; an <code>AudioKey</code> or <code>LocAssetKey</code> with the same id is no longer touched, and inherited values of prefab instances are left to their prefab. Code generation escapes C# keywords (<code>_default</code>, <code>_class</code>) and names that would shadow <code>LocKey</code> / <code>LocAssetKey</code> or the enclosing class; two keys that make one identifier are reported with both names instead of dropping the second silently. The <code>LocalizedText</code> shims of the obsolete <code>LocalizationManager.Localize</code> are refilled in place when the tables change (what a 1.1 caller holds stays valid) and destroyed when the statics reset instead of leaking.</li>
 <li>{mods} A mod's <code>.csv</code> is registered as a localization table only when it has a <code>Key</code> column and a language column (a catalog code, a language of the loaded tables, or a BCP 47-shaped code); data tables are skipped with a warning instead of their columns becoming languages (<code>LocalizationCsv.IsTableHeader</code>).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md971"></a>
+<h2><a class="anchor" id="autotoc_md962"></a>
 Config Editor</h2>
 <ul>
 <li>{configs} New <b>Config Editor</b> (<code>Tools/CORE/Config Editor</code>, <code>CORE.Editor.Configs</code>): every json config of the project — <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s, each package's built on it, the game's — as entries with fields, merged from all their files and written back into the file each value belongs to. One sidebar group per package (<code>KitModule</code>), the game's own last; a package opens its group with <code>CoreConfigEditorWindow.OpenModule(id)</code>, an entry with <code>Open(type, id)</code>. Diff with the files on disk, undo, rename with every reference rewritten, problems checked after each change, unsaved changes kept across a script reload. Packages extend it with <code>ConfigEditorExtension</code> (checks, entry panels, templates, a create wizard, polymorphic json, glyphs, icons), <code>ConfigChoiceSource</code> and <code>ConfigIdChoiceSource</code>. Built from the inventory plugin's editor, which moves onto it.</li>
@@ -259,7 +366,7 @@ Config Editor</h2>
 <li>{core} Two config files of one name in different <code>Resources/Configs</code> folders (the game's <code>audio.json</code> beside <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s — a name reserved since 1.2, like <code>global</code> and <code>settings</code>) no longer throw at boot: the first one is loaded, the other is reported with both paths (<code>ConfigFileNames.ReportDuplicate</code>) and skipped.</li>
 <li>{configs} <code>ConfigList&lt;T&gt;.Insert</code> and <code>ConfigSingle&lt;T&gt;.Insert</code> take the json converters of a config (<code>IList&lt;JsonConverter&gt; converters</code>, may be null): a game reads its own types from json without a reference resolver of its own. The overloads without them stay.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md972"></a>
+<h2><a class="anchor" id="autotoc_md963"></a>
 Settings</h2>
 <ul>
 <li>{editor} Installing the Claude Code skills moved from the menu (<em>Tools/CORE/AI/Install Claude Code Skills</em>, removed) to a new <b>AI</b> page of Settings: the state of each packaged skill (installed, outdated, not installed), <em>Install</em> / <em>Update</em>, and the Editor Kit Gallery.</li>
@@ -267,12 +374,12 @@ Settings</h2>
 <li>{core} <code>ControlSettingsData</code> is <code>partial</code> with the same <code>OnValidated</code>, <code>OnApplying</code>, <code>OnSetData</code> and <code>OnCheckIdentity</code>, and <code>Settings</code> has <code>static partial void OnReading(ref SettingsData settings)</code>: called before <code>Settings.json</code> is read, it takes the player's settings from elsewhere — the file of an older game version — and with <code>SettingsData.RequiredReWrite</code> set they are written to <code>Settings.json</code> at once.</li>
 <li>{core} Fixed: <code>Settings.DefaultSettings</code> read the base <code>settings.json</code> alone, ignoring the <code>settings.&lt;part&gt;.json</code> fragments, so a new player and every settings page's Reset got <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s sample controls and the C# defaults of the game's <code>Game</code> fields instead of the game's values. It is now <code>SettingsData.FromConfig(SettingsConfig.Config)</code> — the merged config, fragments included — the same values <code>Validate</code> migrates an old <code>Settings.json</code> against.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md973"></a>
+<h2><a class="anchor" id="autotoc_md964"></a>
 Project context</h2>
 <ul>
 <li>{core} The game's project-wide services move out of <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s <code>ProjectContext.prefab</code>, which an update overwrites, into a prefab of the game's own: <code>Resources/PlayerProjectContext.prefab</code> with a <code>PlayerProjectContext</code> component on its root (<em>Assets/Create/CORE/Player Project Context</em>). <a class="el" href="namespace_c_o_r_e.html">CORE</a> instantiates it under its context before the container is built — its objects are injected and get <code>Awake</code> after injection — and installs it after <code>ProjectInstaller</code>: components in <b>Bindings</b> are bound to their type and interfaces, <b>Installers</b> of the prefab and installer assets run after <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s. New optional Setup Wizard check <b>ProjectContext</b>: warns while <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s prefab holds scripts of the game (and creates <code>PlayerProjectContext</code>), fails on a second <code>Resources/ProjectContext</code> prefab, with which Zenject does not start.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md974"></a>
+<h2><a class="anchor" id="autotoc_md965"></a>
 Asset bundles</h2>
 <ul>
 <li>{resources} The game reads bundles only from <code>Assets/StreamingAssets/Bundles/&lt;Target&gt;</code> (<code>Bundles/StandaloneWindows</code> on Windows). The path is defined in one place, <code>AssetBundlesManager.GetBundlesFolder(platform)</code>, used by the game and by the build; added <code>AssetBundlesManager.CurrentPlatform</code>.</li>
@@ -283,14 +390,14 @@ Asset bundles</h2>
 <li>{resources} When the bundles folder does not exist, or bundles are not supported on the platform (anything but Windows), the game logs one clear error naming the expected folder instead of a failed load per bundle.</li>
 <li>{resources} Fixed: closing the <b>Browse</b> folder dialog of the build no longer logs <em>EndLayoutGroup: BeginLayoutGroup must be called first</em>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md975"></a>
+<h2><a class="anchor" id="autotoc_md966"></a>
 Render pipeline</h2>
 <ul>
 <li>{core} <a class="el" href="namespace_c_o_r_e.html">CORE</a> imports into a URP project without compile errors. <code>Game_Shared_AD.asmdef</code> references <code>Unity.RenderPipelines.Universal.Runtime</code> and <code>Unity.RenderPipelines.Core.Runtime</code> (Unity ignores them without URP) and defines <code>ENABLED_URP</code> / <code>ENABLED_HDRP</code> as version defines — exactly while the package is installed.</li>
 <li>{core} <code>DefineSymbols</code> (<code>CORE.SharedEditor.Utils</code>), which wrote these defines to Player Settings of the selected build target only, is an empty obsolete class until 1.4.0 — it ships empty so an update overwrites the 1.1.0 copy, which would keep writing the defines. Once per project the old defines are removed from Player Settings of every build target; code of your own that relied on them needs its own version define.</li>
 <li>{core} New Setup Wizard check <b>Render pipeline</b>: fails when URP/HDRP is installed but <code>Game_Shared_AD.asmdef</code> is not set up for it, or when Player Settings still define <code>ENABLED_URP</code> / <code>ENABLED_HDRP</code> without the package; <b>Fix</b> sets up the asmdef, removes the defines and recompiles. The check lives in its own editor assembly, so while the editor is loaded a pipeline compile error in <code>Game_Shared_AD</code> also offers the fix in a dialog.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md976"></a>
+<h2><a class="anchor" id="autotoc_md967"></a>
 Audio</h2>
 <ul>
 <li>{audio} Volume sliders follow the perceptual curve: <code>AudioSettingsData.GetAudioVolume</code> maps 0–100 to <code>20·log10(value/100)</code> dB (100 is 0 dB, 50 about −6 dB, 0 is silence) instead of a straight line from −80 to +20 dB, which made the lower half of a slider nearly silent and clipped at the top. Mixes tuned to the old curve sound louder below 100 and quieter at 100.</li>
@@ -319,7 +426,7 @@ Audio</h2>
 <li>{audio} A sound that follows a destroyed object stops (before, it kept playing at the last position — a loop forever): <code>AudioPlayOptions.FollowEnd</code> — <code>Stop</code> for a loop, <code>Keep</code> for a one-shot (it finishes at the last position) unless set — with <code>FollowEndFade</code> seconds of fade-out, and <code>StopWhenFollowInactive</code> for an object disabled in the hierarchy, like an <code>AudioSource</code> on it. Unity and FMOD backends alike.</li>
 <li>{audio} A settings screen is heard before Apply: <code>IAudioService.PreviewSettings(copy)</code> plays with the volumes of the copy the screen edits (call it after every slider move) until <code>EndPreview()</code> or until the applied settings change, which ends the preview by itself; <code>IsPreviewing</code>. The legacy <code>AudioSystem.Apply(copy)</code> forwards to it instead of doing nothing. <code>IAudioService</code> gains the three members: a game's own implementation of the interface adds them.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md977"></a>
+<h2><a class="anchor" id="autotoc_md968"></a>
 Input</h2>
 <ul>
 <li>{input} Actions owned by the game: an <b><code>InputProjectSettings</code></b> asset in any <code>Resources</code> folder lists the game's own <code>.inputactions</code> (<code>Create/CORE/Input/Input Project Settings</code>; any number — a game and every package declare their own, all are merged like <code>PlayerResourceSettings</code>; <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s asset is always included). <code>InputSystem</code> serves every map of every asset through a runtime copy (<code>GameAssets</code>, <code>FindActionMap</code>); code generation writes <code>InputGroups</code> / <code>InputEnums</code> for the game's maps too, existing members keep their values, a map name used twice is generated once and warned about. New Setup Wizard check <b>Input: project settings</b> creates <code>Assets/Resources/InputProjectSettings</code> with an empty <code>Assets/Settings/Input/GameInputActions.inputactions</code>, warns about duplicate map names and about a package asset listed by the game. <code><a class="el" href="_input_enums_8cg_8cs.html">InputEnums.cg.cs</a></code> stays <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s generated file: run <em>Generate</em> once after a package update.</li>
@@ -329,7 +436,7 @@ Input</h2>
 <li>{input} Key icons by the current binding: <code>GetBindingIcon(input, bindingIndex, InputSizes)</code> is the <code>Input</code> sprite of the binding's control path, the user's override included; <code>GetBindingPath</code>, <code>GetBindingKeyCode</code>, <code>GetControlBindingIndexes</code>. <code>InputControlPaths.ToControlPath(KeyCode)</code> / <code>ToKeyCode(path)</code> — the table behind it, and the one-time migration of a game's <code>KeyCode</code> data into bindings.</li>
 <li>{input} The game's controls: <code>Controls.ControlSettings</code> of a <code>settings.&lt;part&gt;.json</code> fragment replaces <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s sample controls (an array in a fragment replaces the base one; <code>"ControlSettings+"</code> appends). The samples have localization keys in <code>Core.csv</code> instead of <code>Test_Name</code>. The demo scene's <b>Inputs</b> page adds the examples' own <code>Example</code> map (<code>Examples/Inputs/ExampleInputActions.inputactions</code>, listed by <code>Examples/Resources/InputProjectExamples</code>): Boost on press / release, Move and Zoom polled, the binding's icon, an interactive rebind kept in the settings.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md978"></a>
+<h2><a class="anchor" id="autotoc_md969"></a>
 Console</h2>
 <ul>
 <li>{console} The in-game console is <a class="el" href="namespace_c_o_r_e.html">CORE</a>'s own (<code>Assets/COREToolkit/Console</code>, <code><a class="el" href="namespace_c_o_r_e_1_1_console.html">CORE.Console</a></code>): drops down from the top of the screen, full width, resized from its bottom edge; the Unity log with Log / Warn / Err filters and counts, search, collapse, timestamps, stack traces, copy and <code>logs.save</code>; a command line with Tab completion, signatures of the typed command, history across runs. Commands are static methods, properties and fields with <code>[ConsoleCommand("name", "description")]</code> — aliases, <code>[ConsoleCommandPrefix]</code>, <code>[ConsoleDescription]</code>, <code>[ConsolePlatform]</code>, overloads by argument count, optional parameters, printed results, awaited <code>Task</code> / <code>UniTask</code>, <code>IEnumerator</code> coroutines; arguments of every primitive, enums, vectors, <code>Quaternion</code>, <code>Color</code>, <code>Type</code>, arrays and lists, <code>GameObject</code> and components by name, and any <code>[ConsoleParser]</code> <code>IConsoleParser&lt;T&gt;</code>. Drawn with IMGUI from an object it creates itself — no canvas, EventSystem, input package or DI, so it is there when the game failed to boot — and one <em>Scale</em> (automatic by screen height or DPI × a multiplier) drives font, rows, buttons and markers. Built-in <code>help</code> / <code>help &lt;name&gt;</code> / <code>help &lt;prefix&gt;</code>, <code>clear</code>, <code>echo</code>, <code>history</code>, <code>quit</code>, <code>time.*</code>, <code>scene.*</code>, <code>prefs.*</code>, <code>logs.*</code>.</li>
@@ -341,7 +448,7 @@ Console</h2>
 <li>{console} <code>ConsoleHub</code> is the game's entry point: <code>IsOpen</code>, <code>OpenChanged</code>, <code>Open</code> / <code>Close</code> / <code>Toggle</code>, <code>Execute</code>, <code>Print</code>, <code>RegisterAssembly</code>, <code>Register(object)</code>. <code>InputSystem</code> restricts every input group while the console is open and the scene's uGUI <code>EventSystem</code> is disabled (found by name) so clicks on the window do not reach the game's UI; a mod's assemblies are registered on load and removed on unload; <code>UniTask</code> results through <code>ConsoleUniTaskConverter</code>. The IngameDebugConsole prefab left <code>ProjectContext.prefab</code>.</li>
 <li>{console} Obsolete, removed in <b>1.4.0</b> (<code>LegacyConsole.RemovedIn</code>): <code>[IngameDebugConsole.ConsoleMethod]</code> — still read by the new console, so existing commands and built mods keep working. <code>Assets/Plugins/IngameDebugConsole</code> is a shim (the asmdefs and the attribute; every other script an empty stub, prefab and sprites gone): <code>DebugLogManager</code>, <code>DebugLogConsole</code> (<code>AddCommand</code> &amp; co.), <code>DebugLogEntry</code> and <code>[ConsoleCustomTypeParser]</code> are no more — the replacements are <code>ConsoleHub.Open</code> / <code>Close</code> / <code>IsOpen</code>, <code>ConsoleHub.Register(object)</code> and <code>[ConsoleParser]</code> + <code>IConsoleParser&lt;T&gt;</code>. <em>Tools/CORE/Setup Wizard → Migrations → Console</em> (and the wizard fix) rewrites the game's scripts to <code>[ConsoleCommand]</code> (the parameter names of <code>[ConsoleMethod("name", "description", "x", "y")]</code> are a constructor of the new attribute too, shown in <code>help</code>), references <code>ConsoleApi_AD</code> from their assembly definitions and lists the scripts that still use the removed API; instances of the old prefab in scenes are listed to remove by hand.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md979"></a>
+<h2><a class="anchor" id="autotoc_md970"></a>
 Editor</h2>
 <ul>
 <li>{editor} Welcome: a yellow-framed card at the bottom of the overview lists what <a class="el" href="namespace_c_o_r_e.html">CORE</a> 1.4.0 removes — the GameToolkit-era localization, the old audio API, the IngameDebugConsole shim — with a button to the Setup Wizard.</li>
@@ -360,7 +467,7 @@ Editor</h2>
 <li>{editor} Setup Wizard: the legacy localization, audio and console scans are cached until the project changes, <em>Check again</em> or a fix — reopening the wizard or the Welcome window no longer reads every prefab, scene and script, and a scan that cannot read a file reports a warning (<code>KitSetupCheck.Rescan</code> / <code>RequestRescan</code>, <code>EvaluateSafely</code>). The Optional and Migrations summaries have texts of their own; <em>Fix all</em> and <em>Fix</em> count only the checks that pass afterwards, so a cancelled migration no longer toasts <em>Fixed</em>. The <code>PlayerResourceSettings</code> check finds the asset under any name, as the game does since 1.1. Welcome: the <em>Removed in 1.4.0</em> card shows only while a migration is still open. Settings: <em>Reset</em> of <em>Editor windows</em> no longer resets the Config Editor settings (<code>CoreEditorUserSettings.ResetWindows</code>).</li>
 <li>{editor} Welcome → Changelog speaks the editor language: a translation is <code>CHANGELOG.&lt;language&gt;.md</code> next to <code><a class="el" href="_c_h_a_n_g_e_l_o_g_8md.html">CHANGELOG.md</a></code> with the same headings (<code><a class="el" href="_c_h_a_n_g_e_l_o_g_8ru_8md.html">CHANGELOG.ru.md</a></code> ships), and a package without one shows the English text (<code>KitChangelog.Entry.GetText(language)</code>). The unseen mark and the version follow the English file; a changelog change is made in both files.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md980"></a>
+<h2><a class="anchor" id="autotoc_md971"></a>
 Saves</h2>
 <ul>
 <li>{core} A save slot is a folder of files: the main <code>SaveData_&lt;Id&gt;.json</code> (the id counter of the slot, <code>LocationCustomData</code>) and any number of named additional files <code>SaveFileData</code> (<code>Location_3.json</code>). A component that implements the new <code>ISaveGameFileComponent</code> names its file (<code>SaveFile</code>, empty — the main file), its key in it (<code>SaveKey</code>) and its <code>LoadPriority</code>. <code>SaveSystem.Save</code> writes the main file and the files of the registered components only — what is loaded now; the other files of the slot stay untouched. <code>SaveFiles(files, includeMain)</code> saves chosen files, <code>LoadFile(name)</code> loads one (<code>OnFileLoadingComplete</code>), <code>SaveSystem.SlotFolder</code> is where they are read from. Saving into another folder (an autosave) brings the slot's files that were not written along (<code>SaveData.AdditionalFiles</code>; other files in the folder are never touched). <code>SaveData.DeleteSave</code> deletes the whole folder. A game with one file per slot works as before.</li>
@@ -371,12 +478,12 @@ Saves</h2>
 <li>{core} Slot files are written with <code>TypeNameHandling.Auto</code> (<code>$type</code> only where the declared type differs) and the <code>SaveTypes</code> binder: <code>SaveTypes.Register&lt;T&gt;(alias, legacyNames)</code> writes a type by an alias and reads it from old names, so renaming or moving a class keeps saves. Files written with <code>$type</code> everywhere still read.</li>
 <li>{core} <code>SaveSystem.SaveAuto</code> rotates the autosave slots of <code>GlobalConfig.MaxAutoSaveSlots</code> (a free one, else the oldest; 0 turns autosave off) — the setting was never read before. <code>SaveFileBase.GetDatas(Type)</code> / <code>GetDatas&lt;T&gt;()</code> / <code>GetData&lt;T&gt;()</code> / <code>GetData(saveKey)</code> — <code>GetData(Type)</code> returns the first only. <code>LocationData.AddID</code> no longer scans the free ids. A slot that can't be read is skipped by <code>GetSaveDatas</code> with its error instead of failing the list.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md981"></a>
+<h2><a class="anchor" id="autotoc_md972"></a>
 UI</h2>
 <ul>
 <li>{ui} <code>CustomSlider</code>: a red zone at the low end of the range — <code>_useRedZone</code>, the threshold (clamped to the range, <code>SetRedZone(float)</code>), a <code>LocKey</code> shown instead of the value inside it, and an object stretched over the zone, sized from the slider's width and its min and max. <em>Show Postfix Only Current Value</em> leaves the postfix off the min and max labels. Unassigned labels are skipped instead of throwing.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md982"></a>
+<h2><a class="anchor" id="autotoc_md973"></a>
 Fixes</h2>
 <ul>
 <li>{ui} Fixed: <code>ExampleCustomTableItemView</code> threw a <code>NullReferenceException</code> when a row of the Custom Table example was created, because its <code>Awake</code> ran before <code>SetData</code>.</li>
@@ -398,10 +505,10 @@ Fixes</h2>
 <li>{localization} Fixed: <code>LocalizationManager.Localize(LocalizeEnums.LANGUAGES)</code> gave every language an empty name — the <code>Languages</code> asset of 1.1.0 is gone and <code>Core.csv</code> has no such key — so a language picker written for 1.1.0 showed empty items without a warning. Unless a table of the project has the key, it is each language's <code>Languages.GetNativeName</code>; a legacy key that no table has is logged once.</li>
 <li>{core} Fixed: <code>SceneLoader.UnloadSceneAsync(scene, onSceneUnloaded)</code> subscribed the callback to <code>SceneManager.sceneUnloaded</code> forever, so it ran on every later unload of any scene. It now runs once, for that scene only.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md983"></a>
+<h1><a class="anchor" id="autotoc_md974"></a>
 1.1.0 — 2026-10-10</h1>
 <p>Input moves to Unity's Input System, resources come from any number of <code>PlayerResourceSettings</code> assets, and the editor is rebuilt on the <a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit. Back up the project before updating: the input config, a field of <code>ResourceSettings</code> and the old editor windows are gone.</p>
-<h2><a class="anchor" id="autotoc_md984"></a>
+<h2><a class="anchor" id="autotoc_md975"></a>
 Input</h2>
 <ul>
 <li>{input} Input is built on the <b>Unity Input System</b>. Actions live in <code>Resources/InputSystem_Actions.inputactions</code>; Unity generates <code>GameInputActions</code>, <a class="el" href="namespace_c_o_r_e.html">CORE</a> generates an <code>InputGroups</code> flag per action map and an <code>InputEnums</code> value per action (<code>PLAYER_JUMP</code>, <code>UI_SUBMIT</code>, <code>DEBUG_PAUSE</code>).</li>
@@ -409,7 +516,7 @@ Input</h2>
 <li>{input} Rebinding: <code>StartRebinding</code>, <code>ResetBindings</code>, <code>GetBindingDisplayString</code>. User bindings are stored as overrides in <code>Settings.Controls</code> and applied on load.</li>
 <li>{input} Removed: <code>Resources/Configs/input.json</code>, <code>InputConfig</code>, <code>GameInputSetting</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md985"></a>
+<h2><a class="anchor" id="autotoc_md976"></a>
 Resources</h2>
 <ul>
 <li>{resources} <code>ResourceSettings</code> loads <b>every</b> <code>PlayerResourceSettings</code> asset from the Resources folders (any file name, merged in the order of asset names) instead of the single asset named <code>PlayerResourceSettings</code>. A game and every installed package declare their resources in an asset of their own, in their own Resources folder; deleting the folder takes its resources with it.</li>
@@ -417,7 +524,7 @@ Resources</h2>
 <li>{resources} <code>CodeGenerator</code> re-reads all the assets before generating.</li>
 <li>{resources} Removed: the <code>_playerResourcesData</code> field of <code>ResourceSettings</code> (nothing to set in the inspector any more), and the private <code>Initialize</code> of <code>PlayerResourceSettings</code> (never called by Unity; the assets are loaded lazily).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md986"></a>
+<h2><a class="anchor" id="autotoc_md977"></a>
 Colors</h2>
 <ul>
 <li>{ui} Colors by <b>palette hash</b>, stable across projects unlike the numbers of the generated <code>ColorEnums</code>. <code>CustomUIGraphicComponent</code> (<code>ImageComponent</code>, <code>TextComponent</code>, <code>RawImageComponent</code>) has a <code>_colorHash</code> field: when set and known to the library, the color is taken by hash and the tag is ignored; <code>SetColor(ColorEnums)</code> still overrides it. Added <code>SetColor(string colorHash)</code> and <code>ColorHash</code>.</li>
@@ -425,7 +532,7 @@ Colors</h2>
 <li>{ui} <code>ColorLibrary</code>: <code>TryGetColor(string hash, out ColorCustom)</code>, <code>HasColor(string hash)</code>, <code>AddPalettes(IEnumerable&lt;PaletteData&gt;)</code>, <code>Refresh()</code>; <code>Colors</code> is now a property. <code>ColorCustom</code>: <code>Hash</code>, <code>Name</code>, <code>PaletteName</code>, <code>HasColorEnum</code>.</li>
 <li>{ui} Fixed: every <code>PlayerColorLibraryData</code> under a Resources folder is added to <code>ColorLibrary</code> when the editor loads and when the game starts. Before, its <code>Initialize</code> was never called. A palette with the hash of one in <code>ColorLibraryData</code> is not duplicated.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md987"></a>
+<h2><a class="anchor" id="autotoc_md978"></a>
 Editor</h2>
 <ul>
 <li>{editor} Rebuilt on the <b><a class="el" href="namespace_c_o_r_e.html">CORE</a> Editor Kit</b> (<code>Assets/COREToolkit/EditorKit</code>, assembly <code>EditorKit_AD</code>): one look, one text system and one set of components for every window of <a class="el" href="namespace_c_o_r_e.html">CORE</a> and of the packages built on it. The kit depends on nothing but Unity and Newtonsoft Json; see <code><a class="el" href="_assets_2_c_o_r_e_toolkit_2_editor_kit_2_r_e_a_d_m_e_8md.html">EditorKit/README.md</a></code> and <em>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a> → Editor Kit Gallery</em>.</li>
@@ -435,15 +542,15 @@ Editor</h2>
 <li>{editor} Every <a class="el" href="namespace_c_o_r_e.html">CORE</a> menu item moved from <em>Window → <a class="el" href="namespace_c_o_r_e.html">CORE</a></em> to <em>Tools → <a class="el" href="namespace_c_o_r_e.html">CORE</a></em>.</li>
 <li>{editor} Removed: the old IMGUI Hello and Game windows and their helpers.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md988"></a>
+<h2><a class="anchor" id="autotoc_md979"></a>
 UI</h2>
 <ul>
 <li>{ui} <code>CustomImage</code> in Sliced and Tiled mode respects Pixels Per Unit, as the stock <code>Image</code> does. A Canvas Scaler with a non-default <em>Reference Pixels Per Unit</em> now scales the borders; set it to <code>100</code> (the value of <code>DefaultUICanvasPrefab</code>) to keep them 1:1. A Reference Pixels Per Unit of <code>5</code> made borders nearly invisible.</li>
 <li>{ui} Fixed: <em>Pixels Per Unit Multiplier</em> no longer overlaps the fields below it under <em>Image Type: Simple</em>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md989"></a>
+<h1><a class="anchor" id="autotoc_md980"></a>
 1.0.134 — 2026-06-30</h1>
-<h2><a class="anchor" id="autotoc_md990"></a>
+<h2><a class="anchor" id="autotoc_md981"></a>
 Added</h2>
 <ul>
 <li>{core} <b>SceneLoader</b>: <code>ScenesExtensions</code> with <code>ToSceneType(string sceneName)</code>; <code>OnSceneUnloadedEvent</code>; loading scene processes are preserved; <code>LoadDelay</code> for deferred loading; preloading, activated with <code>ActivatePreloadedScene()</code>.</li>
@@ -465,19 +572,19 @@ Added</h2>
 <li>{core} <b>Helper</b>: <code>FindAssetByName&lt;T&gt;(string name)</code>.</li>
 <li>{core} <b>Pool</b>: an <code>_onClear</code> callback.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md991"></a>
+<h2><a class="anchor" id="autotoc_md982"></a>
 Changed</h2>
 <ul>
 <li>{core} <code>FileManager.WriteFileJSONAsync</code> returns <code>UniTask</code> and takes optional <code>JsonSerializerSettings</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md992"></a>
+<h2><a class="anchor" id="autotoc_md983"></a>
 Fixed</h2>
 <ul>
 <li>{editor} <code>DrawCanvasGroup</code> in the editor tools, and other bugs.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md993"></a>
+<h1><a class="anchor" id="autotoc_md984"></a>
 1.0.93</h1>
-<h2><a class="anchor" id="autotoc_md994"></a>
+<h2><a class="anchor" id="autotoc_md985"></a>
 Added</h2>
 <ul>
 <li>{configs} <code>ConfigVisual</code> for configs and mods: modders load resources by common rules.</li>
@@ -493,7 +600,7 @@ Added</h2>
 <li>{steam} <code>SteamManager.WaitForSteamLaunch</code>: the game does not start until Steam is initialized.</li>
 <li>{ui} Fast-forward for <code>CustomTimer</code> (editor only); validation of tab elements in <code>TabsItemData</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md995"></a>
+<h2><a class="anchor" id="autotoc_md986"></a>
 Changed</h2>
 <ul>
 <li>{editor} The state machine editor shows the name of the target object; <code>StateMachineAttribute</code> takes <code>Enum</code> and <code>bool</code>.</li>
@@ -503,7 +610,7 @@ Changed</h2>
 <li>{core} In the editor user data is saved to a separate <code>*Editor.json</code> file.</li>
 <li>{ui} <code>GlobalVisual</code> validates the canvas and fits it to the default screen size of the game settings.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md996"></a>
+<h2><a class="anchor" id="autotoc_md987"></a>
 Fixed</h2>
 <ul>
 <li>{ui} Freezes in <code>TextComponent</code> and the <code>CustomEnumPopupDrawer</code> dropdown.</li>
@@ -513,9 +620,9 @@ Fixed</h2>
 <li>{ui} <code>RectTransformTransition</code> affected inactive objects; some states stayed changed after leaving Play Mode.</li>
 <li>{core} <code>SingletonMonoBehaviour</code> and <code>SingletonScriptableObject</code> on Unity 6 and newer.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md997"></a>
+<h1><a class="anchor" id="autotoc_md988"></a>
 1.0.42</h1>
-<h2><a class="anchor" id="autotoc_md998"></a>
+<h2><a class="anchor" id="autotoc_md989"></a>
 Added</h2>
 <ul>
 <li>{core} A new example: Tower Defense (see the documentation).</li>
@@ -529,12 +636,12 @@ Added</h2>
 <li>{core} A <code>TimeSpan</code> constructor for <code>Timer</code>; <code>SerializableVector2</code> converts to <code>Vector3Int</code>; <code>EnumData.Value</code> returns the true value; <code>ConverterListConfigReference</code> for <code>List&lt;Config&gt;</code>.</li>
 <li>{core} Comments in the code.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md999"></a>
+<h2><a class="anchor" id="autotoc_md990"></a>
 Changed</h2>
 <ul>
 <li>{core} Loading a level with a key press is off; turn it on in <code>SaveSystem</code> (editor only).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md1000"></a>
+<h2><a class="anchor" id="autotoc_md991"></a>
 Fixed</h2>
 <ul>
 <li>{ui} Inverted state in the boolean <code>StateMachine</code>.</li>

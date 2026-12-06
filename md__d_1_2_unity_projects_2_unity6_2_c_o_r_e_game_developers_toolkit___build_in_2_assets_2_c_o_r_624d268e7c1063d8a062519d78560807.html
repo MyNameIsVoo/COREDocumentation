@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.3.93</span>
+   <div id="projectname">CORE Game Developers Toolkit<span id="projectnumber">&#160;v1.4.8</span>
    </div>
   </td>
     <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,9 +106,9 @@ $(function(){initNavTree('md__d_1_2_unity_projects_2_unity6_2_c_o_r_e_game_devel
   <div class="headertitle"><div class="title">VVM, DI, update loop, boot</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md942"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md913"></a></p>
 <p>Namespaces: <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_u_i_1_1_visual_view.html">CORE.Shared.UI.VisualView</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_d_i.html">CORE.Shared.DI</a></code>, <code><a class="el" href="namespace_c_o_r_e_1_1_shared.html">CORE.Shared</a></code>. Source: <code>Assets/COREToolkit/Scripts/Shared/UI/VisualView/</code>, <code>DI/</code>, <code><a class="el" href="_global_updater_8cs.html">GlobalUpdater.cs</a></code>, <code><a class="el" href="_pause_system_8cs.html">PauseSystem.cs</a></code>, <code><a class="el" href="_game_application_8cs.html">GameApplication.cs</a></code>, <code><a class="el" href="_boot_base_8cs.html">BootBase.cs</a></code>.</p>
-<h1><a class="anchor" id="autotoc_md943"></a>
+<h1><a class="anchor" id="autotoc_md914"></a>
 The pattern</h1>
 <p>VVM = <b>Visual</b> (MonoBehaviour: scene references only, zero logic) + <b>View</b> (plain C# class: all logic, constructed through Zenject).</p>
 <div class="fragment"><div class="line"><span class="comment">// Visual — holds inspector references, creates the View, nothing else.</span></div>
@@ -129,7 +129,7 @@ The pattern</h1>
 <div class="line"><span class="comment">// View — logic. Constructor arg order must match the object[] passed to Instantiate.</span></div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">class </span>MyScreenView : View&lt;MyScreenVisual&gt;</div>
 <div class="line">{</div>
-<div class="line">    [Zenject.Inject] <span class="keyword">private</span> AudioSystem _audioSystem;   <span class="comment">// extra deps come from the container</span></div>
+<div class="line">    [Zenject.Inject] <span class="keyword">private</span> IAudioService _audio;   <span class="comment">// extra deps come from the container</span></div>
 <div class="line"> </div>
 <div class="line">    <span class="keyword">public</span> MyScreenView(MyScreenVisual visual) : base(visual) { }</div>
 <div class="line"> </div>
@@ -158,7 +158,7 @@ The pattern</h1>
 <div class="line">    <span class="keyword">private</span> <span class="keywordtype">void</span> OnCloseClicked(CustomButton button) { }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><code>base.X()</code> calls matter: <code>View.Awake()</code> sets <code>HasBeenAwakened</code>, <code>Sleep()</code> clears it, <code>OnHide()</code> bumps <code>_openId</code>, <code>Subscribe</code>/<code>Unsubscribe</code> register with <code>GlobalVisual</code>. Always call the base.</p>
-<h1><a class="anchor" id="autotoc_md944"></a>
+<h1><a class="anchor" id="autotoc_md915"></a>
 Exact lifecycle</h1>
 <p>Read <code><a class="el" href="_visual_8cs.html">Visual.cs</a></code> + <code>GlobalVisual.AddView</code> if you need to be sure. The order is:</p>
 <table class="markdownTable">
@@ -182,11 +182,11 @@ Exact lifecycle</h1>
 <li><b><code>View.FixedUpdate()</code> is never called by <a class="el" href="namespace_c_o_r_e.html">CORE</a>.</b> <code>GlobalVisual.DoUpdate</code> only calls <code>Update()</code>. To get fixed updates, implement <code>IFixedUpdateListiner</code> on the View and call <code>_globalUpdater.SubscribeFixedUpdate(this, data)</code> / <code>UnsubscribeFixedUpdate</code> yourself.</li>
 <li><b><code>View.Destroy()</code> never fires on application quit</b> (the <code>AppQuit</code> guard in <code>Visual.OnDestroy</code>). Do not rely on it to flush data — use <code>GameApplication.OnAppQuit</code>.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md945"></a>
+<h1><a class="anchor" id="autotoc_md916"></a>
 Visual knobs</h1>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">override</span> VisualNames Name { <span class="keyword">get</span>; } = VisualNames.SETTINGS;  <span class="comment">// enables GlobalVisual.Show/Hide by name</span></div>
 <div class="line"><span class="keyword">public</span> <span class="keyword">override</span> <span class="keywordtype">bool</span> InitializedIfDisable { <span class="keyword">get</span>; } = <span class="keyword">true</span>;         <span class="comment">// create the View even if the GO starts inactive</span></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md946"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md917"></a>
 Visual fields are a non-null contract</h2>
 <p>A serialized reference on a <code>Visual</code> — <code>GameObject</code>, <code>Transform</code>, <code>RectTransform</code>, <code>CustomButton</code>, <code>TextComponent</code>, another <code>Visual</code>, anything wired in the prefab — is <b>guaranteed non-null</b>. The <code>View</code> must never check it.</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>ContextMenuVisual : Visual</div>
@@ -220,7 +220,7 @@ Visual fields are a non-null contract</h2>
 <p>The same contract applies in the other direction: do not <code>[CanBeNull]</code> a field just to silence a warning. If it is optional, the View must handle both branches meaningfully; if it is not, wire it in the prefab.</p>
 <p><code>VisualNames</code> is generated into <code><a class="el" href="_visuals_8cg_8cs.html">Scripts/Shared/CodeGenerated/Visuals.cg.cs</a></code> from prefab names: prefabs named <code>UI_&lt;NAME&gt;_...</code> containing <code>Screen</code> or <code>Modal</code> produce <code>VisualNames.&lt;NAME&gt;</code>. Adding a new named screen requires re-running code generation.</p>
 <p>Other <code>Visual</code> members: <code>View</code>, <code>IsActive</code>, <code>DidAwake</code>, <code>ForceCreate()</code>, <code>Show()</code>, <code>Hide()</code>, <code>Destroy()</code>.</p>
-<h1><a class="anchor" id="autotoc_md947"></a>
+<h1><a class="anchor" id="autotoc_md918"></a>
 View variants</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -240,7 +240,7 @@ View variants</h1>
 <li><code>PauseDependent</code> (default <code>true</code>) — set <code>false</code> so <code>Update()</code> keeps running while paused.</li>
 <li><code>UpdateOnDisabled</code> (default <code>false</code>) — keep updating while the GameObject is inactive.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md948"></a>
+<h1><a class="anchor" id="autotoc_md919"></a>
 GlobalVisual</h1>
 <p><code>GlobalVisual</code> is the registry of all live Visual/View pairs and the thing that drives <code>View.Update()</code>. It is bound in <code>ProjectInstaller</code> and injected into every <code>View&lt;T&gt;</code> as <code>_globalVisual</code>.</p>
 <div class="fragment"><div class="line">[Zenject.Inject] <span class="keyword">private</span> GlobalVisual _globalVisual;</div>
@@ -257,18 +257,18 @@ GlobalVisual</h1>
 <div class="line">_screen = <span class="keyword">new</span> CashedVisualValue&lt;MyScreenVisual&gt;(_globalVisual);</div>
 <div class="line">_screen.Visual.Show();</div>
 </div><!-- fragment --><p><code>GlobalVisual</code> also implements <code>IModSupportVisual</code> (<code><a class="el" href="_global_mod_visual_8cs.html">GlobalModVisual.cs</a></code>) — see <a class="el" href="mods_8md.html">mods.md</a>.</p>
-<h1><a class="anchor" id="autotoc_md949"></a>
+<h1><a class="anchor" id="autotoc_md920"></a>
 Dependency injection (Zenject / Extenject)</h1>
 <ul>
 <li><code>DiContainerInstaller</code> publishes the container to the static <code>DiContainerRef.Container</code> (plus <code>DiContainerRef.OnInitted</code>).</li>
-<li><code>ProjectInstaller</code> binds the core singletons with <code>BindInterfacesAndSelfTo&lt;T&gt;()</code>: <code>GlobalUpdater</code>, <code>GlobalVisual</code>, <code>AudioSystem</code>, <code>SaveSystem</code>, <code>CustomCursor</code>, <code>SaveComponentsManager</code>, <code>Dispatcher</code>, <code>UIScaler</code> <code>.FromInstance(...)</code> (fields on the prefab); <code>InputSystem</code> <code>.FromNew()</code> (plain class, no prefab field).</li>
+<li><code>ProjectInstaller</code> binds the core singletons with <code>BindInterfacesAndSelfTo&lt;T&gt;()</code>: <code>GlobalUpdater</code>, <code>GlobalVisual</code>, <code>SaveSystem</code>, <code>CustomCursor</code>, <code>SaveComponentsManager</code>, <code>Dispatcher</code>, <code>UIScaler</code> <code>.FromInstance(...)</code> (fields on the prefab); <code>AudioService</code> (<code>IAudioService</code>) <code>.AsSingle().NonLazy()</code>; <code>InputSystem</code> <code>.FromNew()</code> (plain class, no prefab field).</li>
 <li>The game's project-wide bindings go into <code>Resources/PlayerProjectContext.prefab</code> (<code>PlayerProjectContext</code>: Bindings, Installers), installed after <code>ProjectInstaller</code> — see <a class="el" href="setup_8md.html">setup.md</a>.</li>
 <li>Field injection is the house style: <code>[Zenject.Inject] private SaveSystem _saveSystem;</code> (fully-qualified attribute, no <code>using Zenject;</code>). <a class="el" href="namespace_c_o_r_e.html">CORE</a> uses this in MonoBehaviours, Views and plain classes alike.</li>
 <li>Constructing a non-MonoBehaviour with dependencies: <code>DiContainerRef.Container.Instantiate&lt;T&gt;(new object[] { ctorArg0, ctorArg1 })</code>.</li>
 <li>To bind your own systems, add a <code>MonoInstaller</code> like <code><a class="el" href="_boot_installer_d_i_8cs.html">Examples/Scripts/BootInstallerDI.cs</a></code> and attach it to the scene context.</li>
 </ul>
 <p><code>DiContainerRef.Container</code> is null until the installer runs. Anything touching it in a <code>RuntimeInitializeOnLoadMethod</code> or a very early <code>Awake</code> must guard or wait (<code>GlobalVisual.Start</code> does <code>yield return new WaitUntil(...)</code>).</p>
-<h2><a class="anchor" id="autotoc_md950"></a>
+<h2><a class="anchor" id="autotoc_md921"></a>
 Creating things through the container</h2>
 <p><b>Everything new goes through the container.</b> <code>new</code> on a type with injected members and <code>Object.Instantiate</code> on a prefab both skip injection — the object is created, <code>[Zenject.Inject]</code> fields stay null, and the failure shows up later as a <code>NullReferenceException</code> far from the cause.</p>
 <table class="markdownTable">
@@ -319,7 +319,7 @@ Creating things through the container</h2>
 <li>Anything already returned by a generated <code>Load*</code> method or by <code>ResourceComponent</code> — injection happened inside the loader.</li>
 </ul>
 <p>A <code>Visual</code> created with raw <code>Object.Instantiate</code> still appears to work, because its <code>View</code> is built from the static <code>DiContainerRef</code> inside <code>Create</code>. That is luck, not correctness: the moment anyone adds an <code>[Zenject.Inject]</code> field to that <code>Visual</code> or to any component on its prefab, it silently stays null. Use the container from the start.</p>
-<h1><a class="anchor" id="autotoc_md951"></a>
+<h1><a class="anchor" id="autotoc_md922"></a>
 GlobalUpdater, PauseSystem, GameTime</h1>
 <p><code>GlobalUpdater</code> replaces per-MonoBehaviour <code>Update()</code> for framework-managed objects.</p>
 <div class="fragment"><div class="line"><span class="keyword">public</span> <span class="keyword">class </span>MySystem : MonoBehaviour, IUpdateListiner</div>
@@ -344,7 +344,7 @@ GlobalUpdater, PauseSystem, GameTime</h1>
 <p><code>PauseSystem</code> is static: <code>PauseSystem.IsPaused</code>, <code>PauseSystem.SetPause(bool)</code>, <code>PauseSystem.OnChanged</code>.</p>
 <p><code>GameTime</code> (<code><a class="el" href="namespace_c_o_r_e_1_1_shared_1_1_utils.html">CORE.Shared.Utils</a></code>) is the pause-aware clock: <code>GameTime.Time</code> (accumulated unpaused seconds), <code>GameTime.Now</code>, <code>GameTime.Utc</code>. Prefer it over <code>Time.time</code> for gameplay timing.</p>
 <p><code>Dispatcher</code> marshals work onto the main thread and hosts global coroutines: <code>Dispatcher.Enqueue(action, delayCall)</code>, <code>Dispatcher.StartCoroutineGlobal(routine)</code>, <code>Dispatcher.StopCoroutineGlobal(routine)</code>.</p>
-<h1><a class="anchor" id="autotoc_md952"></a>
+<h1><a class="anchor" id="autotoc_md923"></a>
 Boot sequence</h1>
 <p><code>GameApplication.Awake()</code> (<code><a class="el" href="_game_application_8cs.html">Scripts/Shared/GameApplication.cs</a></code>) runs, in order:</p>
 <ol type="1">
